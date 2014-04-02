@@ -18,6 +18,10 @@
     %global have_usbredir 0
 %endif
 
+%ifnarch s390 s390x
+    %global have_librdma 1
+%endif
+
 %ifnarch x86_64
     %global build_only_sub 1
     %global debug_package %{nil}
@@ -70,7 +74,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 19%{?dist}
+Release: 60%{?dist}
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -80,7 +84,7 @@ URL: http://www.qemu.org/
 %if %{rhev}
 ExclusiveArch: x86_64
 %endif
-Requires: seabios-bin
+Requires: seabios-bin >= 1.7.2.2-5
 Requires: sgabios-bin
 Requires: seavgabios-bin
 Requires: ipxe-roms-qemu
@@ -118,6 +122,9 @@ Source14: rhel6-virtio.rom
 Source15: rhel6-pcnet.rom
 Source16: rhel6-rtl8139.rom
 Source17: rhel6-ne2k_pci.rom
+Source18: bios-256k.bin
+Source19: README.rhel6-gpxe-source
+Source20: rhel6-e1000.rom
 
 # libcacard build fixes (heading upstream)
 Patch1: 0000-libcacard-fix-missing-symbols-in-libcacard.so.patch
@@ -1027,6 +1034,1176 @@ Patch485: kvm-qapi-qapi-visit.py-native-list-support.patch
 Patch486: kvm-qapi-enable-generation-of-native-list-code.patch
 # For bz#848203 - MAC Programming for virtio over macvtap - qemu-kvm support
 Patch487: kvm-net-add-support-of-mac-programming-over-macvtap-in-Q.patch
+# For bz#1029539 - Machine type rhel6.1.0 and  balloon device cause migration fail from RHEL6.5 host to RHEL7.0 host
+Patch488: kvm-pc-drop-virtio-balloon-pci-event_idx-compat-property.patch
+# For bz#922463 - qemu-kvm core dump when virtio-net multi queue guest hot-unpluging vNIC
+Patch489: kvm-virtio-net-only-delete-bh-that-existed.patch
+# For bz#1029370 - [whql][netkvm][wlk] Virtio-net device handles RX multicast filtering improperly
+Patch490: kvm-virtio-net-broken-RX-filtering-logic-fixed.patch
+# For bz#1025138 - Read/Randread/Randrw performance regression
+Patch491: kvm-block-Avoid-unecessary-drv-bdrv_getlength-calls.patch
+# For bz#1025138 - Read/Randread/Randrw performance regression
+Patch492: kvm-block-Round-up-total_sectors.patch
+# For bz#1016952 - qemu-kvm man page guide wrong path for qemu-bridge-helper
+Patch493: kvm-doc-fix-hardcoded-helper-path.patch
+# For bz#971933 - QMP: add RHEL's vendor extension prefix
+Patch494: kvm-introduce-RFQDN_REDHAT-RHEL-6-7-fwd.patch
+# For bz#971938 - QMP: Add error reason to BLOCK_IO_ERROR event
+Patch495: kvm-error-reason-in-BLOCK_IO_ERROR-BLOCK_JOB_ERROR-event.patch
+# For bz#895041 - QMP: forward port I/O error debug messages
+Patch496: kvm-improve-debuggability-of-BLOCK_IO_ERROR-BLOCK_JOB_ER.patch
+# For bz#1029275 - Guest only find one 82576 VF(function 0) while use multifunction
+Patch497: kvm-vfio-pci-Fix-multifunction-on.patch
+# For bz#1026739 - qcow2: Switch to compat=1.1 default for new images
+Patch498: kvm-qcow2-Change-default-for-new-images-to-compat-1.1.patch
+# For bz#1026739 - qcow2: Switch to compat=1.1 default for new images
+Patch499: kvm-qcow2-change-default-for-new-images-to-compat-1.1-pa.patch
+# For bz#1032862 - virtio-rng-egd: repeatedly read same random data-block w/o considering the buffer offset
+Patch500: kvm-rng-egd-offset-the-point-when-repeatedly-read-from-t.patch
+# For bz#1007334 - CVE-2013-4344 qemu-kvm: qemu: buffer overflow in scsi_target_emulate_report_luns [rhel-7.0]
+Patch501: kvm-scsi-Allocate-SCSITargetReq-r-buf-dynamically-CVE-20.patch
+# For bz#1033810 - memory leak in using object_get_canonical_path()
+Patch502: kvm-virtio-net-fix-the-memory-leak-in-rxfilter_notify.patch
+# For bz#1033810 - memory leak in using object_get_canonical_path()
+Patch503: kvm-qom-Fix-memory-leak-in-object_property_set_link.patch
+# For bz#1036537 - Cross version migration from RHEL6.5 host to RHEL7.0 host with sound device failed.
+Patch504: kvm-fix-intel-hda-live-migration.patch
+# For bz#1029743 - qemu-kvm core dump after hot plug/unplug 82576 PF about 100 times
+Patch505: kvm-vfio-pci-Release-all-MSI-X-vectors-when-disabled.patch
+# For bz#921490 - qemu-kvm core dumped after hot plugging more than 11 VF through vfio-pci
+Patch506: kvm-Query-KVM-for-available-memory-slots.patch
+# For bz#1039501 - [provisioning] discard=on broken
+Patch507: kvm-block-Dont-ignore-previously-set-bdrv_flags.patch
+# For bz#997832 - Backport trace fixes proactively to avoid confusion and silly conflicts
+Patch508: kvm-cleanup-trace-events.pl-New.patch
+# For bz#997832 - Backport trace fixes proactively to avoid confusion and silly conflicts
+Patch509: kvm-slavio_misc-Fix-slavio_led_mem_readw-_writew-tracepo.patch
+# For bz#997832 - Backport trace fixes proactively to avoid confusion and silly conflicts
+Patch510: kvm-milkymist-minimac2-Fix-minimac2_read-_write-tracepoi.patch
+# For bz#997832 - Backport trace fixes proactively to avoid confusion and silly conflicts
+Patch511: kvm-trace-events-Drop-unused-events.patch
+# For bz#997832 - Backport trace fixes proactively to avoid confusion and silly conflicts
+Patch512: kvm-trace-events-Fix-up-source-file-comments.patch
+# For bz#997832 - Backport trace fixes proactively to avoid confusion and silly conflicts
+Patch513: kvm-trace-events-Clean-up-with-scripts-cleanup-trace-eve.patch
+# For bz#997832 - Backport trace fixes proactively to avoid confusion and silly conflicts
+Patch514: kvm-trace-events-Clean-up-after-removal-of-old-usb-host-.patch
+# For bz#1027571 - [virtio-win]win8.1 guest network can not resume automatically after do "set_link tap1 on"
+Patch515: kvm-net-Update-netdev-peer-on-link-change.patch
+# For bz#1003773 - When virtio-blk-pci device with dataplane is failed to be added, the drive cannot be released.
+Patch516: kvm-qdev-monitor-Unref-device-when-device_add-fails.patch
+# For bz#1003773 - When virtio-blk-pci device with dataplane is failed to be added, the drive cannot be released.
+Patch517: kvm-qdev-Drop-misleading-qdev_free-function.patch
+# For bz#1003773 - When virtio-blk-pci device with dataplane is failed to be added, the drive cannot be released.
+Patch518: kvm-blockdev-fix-drive_init-opts-and-bs_opts-leaks.patch
+# For bz#1003773 - When virtio-blk-pci device with dataplane is failed to be added, the drive cannot be released.
+Patch519: kvm-libqtest-rename-qmp-to-qmp_discard_response.patch
+# For bz#1003773 - When virtio-blk-pci device with dataplane is failed to be added, the drive cannot be released.
+Patch520: kvm-libqtest-add-qmp-fmt-.-QDict-function.patch
+# For bz#1003773 - When virtio-blk-pci device with dataplane is failed to be added, the drive cannot be released.
+Patch521: kvm-blockdev-test-add-test-case-for-drive_add-duplicate-.patch
+# For bz#1003773 - When virtio-blk-pci device with dataplane is failed to be added, the drive cannot be released.
+Patch522: kvm-qdev-monitor-test-add-device_add-leak-test-cases.patch
+# For bz#1003773 - When virtio-blk-pci device with dataplane is failed to be added, the drive cannot be released.
+Patch523: kvm-qtest-Use-display-none-by-default.patch
+# For bz#1034876 - export acpi tables to guests
+Patch524: kvm-range-add-Range-structure.patch
+# For bz#1034876 - export acpi tables to guests
+Patch525: kvm-range-add-Range-to-typedefs.patch
+# For bz#1034876 - export acpi tables to guests
+Patch526: kvm-range-add-min-max-operations-on-ranges.patch
+# For bz#1034876 - export acpi tables to guests
+Patch527: kvm-qdev-Add-SIZE-type-to-qdev-properties.patch
+# For bz#1034876 - export acpi tables to guests
+Patch528: kvm-qapi-make-visit_type_size-fallback-to-type_int.patch
+# For bz#1034876 - export acpi tables to guests
+Patch529: kvm-pc-move-IO_APIC_DEFAULT_ADDRESS-to-include-hw-i386-i.patch
+# For bz#1034876 - export acpi tables to guests
+Patch530: kvm-pci-add-helper-to-retrieve-the-64-bit-range.patch
+# For bz#1034876 - export acpi tables to guests
+Patch531: kvm-pci-fix-up-w64-size-calculation-helper.patch
+# For bz#1034876 - export acpi tables to guests
+Patch532: kvm-refer-to-FWCfgState-explicitly.patch
+# For bz#1034876 - export acpi tables to guests
+Patch533: kvm-fw_cfg-move-typedef-to-qemu-typedefs.h.patch
+# For bz#1034876 - export acpi tables to guests
+Patch534: kvm-arch_init-align-MR-size-to-target-page-size.patch
+# For bz#1034876 - export acpi tables to guests
+Patch535: kvm-loader-store-FW-CFG-ROM-files-in-RAM.patch
+# For bz#1034876 - export acpi tables to guests
+Patch536: kvm-pci-store-PCI-hole-ranges-in-guestinfo-structure.patch
+# For bz#1034876 - export acpi tables to guests
+Patch537: kvm-pc-pass-PCI-hole-ranges-to-Guests.patch
+# For bz#1034876 - export acpi tables to guests
+Patch538: kvm-pc-replace-i440fx_common_init-with-i440fx_init.patch
+# For bz#1034876 - export acpi tables to guests
+Patch539: kvm-pc-don-t-access-fw-cfg-if-NULL.patch
+# For bz#1034876 - export acpi tables to guests
+Patch540: kvm-pc-add-I440FX-QOM-cast-macro.patch
+# For bz#1034876 - export acpi tables to guests
+Patch541: kvm-pc-limit-64-bit-hole-to-2G-by-default.patch
+# For bz#1034876 - export acpi tables to guests
+Patch542: kvm-q35-make-pci-window-address-size-match-guest-cfg.patch
+# For bz#1034876 - export acpi tables to guests
+Patch543: kvm-q35-use-64-bit-window-programmed-by-guest.patch
+# For bz#1034876 - export acpi tables to guests
+Patch544: kvm-piix-use-64-bit-window-programmed-by-guest.patch
+# For bz#1034876 - export acpi tables to guests
+Patch545: kvm-pc-fix-regression-for-64-bit-PCI-memory.patch
+# For bz#1034876 - export acpi tables to guests
+Patch546: kvm-cleanup-object.h-include-error.h-directly.patch
+# For bz#1034876 - export acpi tables to guests
+Patch547: kvm-qom-cleanup-struct-Error-references.patch
+# For bz#1034876 - export acpi tables to guests
+Patch548: kvm-qom-add-pointer-to-int-property-helpers.patch
+# For bz#1034876 - export acpi tables to guests
+Patch549: kvm-fw_cfg-interface-to-trigger-callback-on-read.patch
+# For bz#1034876 - export acpi tables to guests
+Patch550: kvm-loader-support-for-unmapped-ROM-blobs.patch
+# For bz#1034876 - export acpi tables to guests
+Patch551: kvm-pcie_host-expose-UNMAPPED-macro.patch
+# For bz#1034876 - export acpi tables to guests
+Patch552: kvm-pcie_host-expose-address-format.patch
+# For bz#1034876 - export acpi tables to guests
+Patch553: kvm-q35-use-macro-for-MCFG-property-name.patch
+# For bz#1034876 - export acpi tables to guests
+Patch554: kvm-q35-expose-mmcfg-size-as-a-property.patch
+# For bz#1034876 - export acpi tables to guests
+Patch555: kvm-i386-add-ACPI-table-files-from-seabios.patch
+# For bz#1034876 - export acpi tables to guests
+Patch556: kvm-acpi-add-rules-to-compile-ASL-source.patch
+# For bz#1034876 - export acpi tables to guests
+Patch557: kvm-acpi-pre-compiled-ASL-files.patch
+# For bz#1034876 - export acpi tables to guests
+Patch558: kvm-acpi-ssdt-pcihp-updat-generated-file.patch
+# For bz#1034876 - export acpi tables to guests
+Patch559: kvm-loader-use-file-path-size-from-fw_cfg.h.patch
+# For bz#1034876 - export acpi tables to guests
+Patch560: kvm-i386-add-bios-linker-loader.patch
+# For bz#1034876 - export acpi tables to guests
+Patch561: kvm-loader-allow-adding-ROMs-in-done-callbacks.patch
+# For bz#1034876 - export acpi tables to guests
+Patch562: kvm-i386-define-pc-guest-info.patch
+# For bz#1034876 - export acpi tables to guests
+Patch563: kvm-acpi-piix-add-macros-for-acpi-property-names.patch
+# For bz#1034876 - export acpi tables to guests
+Patch564: kvm-piix-APIs-for-pc-guest-info.patch
+# For bz#1034876 - export acpi tables to guests
+Patch565: kvm-ich9-APIs-for-pc-guest-info.patch
+# For bz#1034876 - export acpi tables to guests
+Patch566: kvm-pvpanic-add-API-to-access-io-port.patch
+# For bz#1034876 - export acpi tables to guests
+Patch567: kvm-hpet-add-API-to-find-it.patch
+# For bz#1034876 - export acpi tables to guests
+Patch568: kvm-hpet-fix-build-with-CONFIG_HPET-off.patch
+# For bz#1034876 - export acpi tables to guests
+Patch569: kvm-acpi-add-interface-to-access-user-installed-tables.patch
+# For bz#1034876 - export acpi tables to guests
+Patch570: kvm-pc-use-new-api-to-add-builtin-tables.patch
+# For bz#1034876 - export acpi tables to guests
+Patch571: kvm-i386-ACPI-table-generation-code-from-seabios.patch
+# For bz#1034876 - export acpi tables to guests
+Patch572: kvm-ssdt-fix-PBLK-length.patch
+# For bz#1034876 - export acpi tables to guests
+Patch573: kvm-ssdt-proc-update-generated-file.patch
+# For bz#1034876 - export acpi tables to guests
+Patch574: kvm-pc-disable-pci-info.patch
+# For bz#1034876 - export acpi tables to guests
+Patch575: kvm-acpi-build-fix-build-on-glib-2.22.patch
+# For bz#1034876 - export acpi tables to guests
+Patch576: kvm-acpi-build-fix-build-on-glib-2.14.patch
+# For bz#1034876 - export acpi tables to guests
+Patch577: kvm-acpi-build-fix-support-for-glib-2.22.patch
+# For bz#1034876 - export acpi tables to guests
+Patch578: kvm-acpi-build-Fix-compiler-warning-missing-gnu_printf-f.patch
+# For bz#1034876 - export acpi tables to guests
+Patch579: kvm-exec-Fix-prototype-of-phys_mem_set_alloc-and-related.patch
+# For bz#1034876 - export acpi tables to guests
+Patch580: kvm-hw-i386-Makefile.obj-use-PYTHON-to-run-.py-scripts-c.patch
+# For bz#1026314
+Patch581: kvm-seccomp-add-kill-to-the-syscall-whitelist.patch
+Patch582: kvm-json-parser-fix-handling-of-large-whole-number-value.patch
+Patch583: kvm-qapi-add-QMP-input-test-for-large-integers.patch
+Patch584: kvm-qapi-fix-visitor-serialization-tests-for-numbers-dou.patch
+Patch585: kvm-qapi-add-native-list-coverage-for-visitor-serializat.patch
+Patch586: kvm-qapi-add-native-list-coverage-for-QMP-output-visitor.patch
+Patch587: kvm-qapi-add-native-list-coverage-for-QMP-input-visitor-.patch
+Patch588: kvm-qapi-lack-of-two-commas-in-dict.patch
+Patch589: kvm-tests-QAPI-schema-parser-tests.patch
+Patch590: kvm-tests-Use-qapi-schema-test.json-as-schema-parser-tes.patch
+Patch591: kvm-qapi.py-Restructure-lexer-and-parser.patch
+Patch592: kvm-qapi.py-Decent-syntax-error-reporting.patch
+Patch593: kvm-qapi.py-Reject-invalid-characters-in-schema-file.patch
+Patch594: kvm-qapi.py-Fix-schema-parser-to-check-syntax-systematic.patch
+Patch595: kvm-qapi.py-Fix-diagnosing-non-objects-at-a-schema-s-top.patch
+Patch596: kvm-qapi.py-Rename-expr_eval-to-expr-in-parse_schema.patch
+Patch597: kvm-qapi.py-Permit-comments-starting-anywhere-on-the-lin.patch
+Patch598: kvm-scripts-qapi.py-Avoid-syntax-not-supported-by-Python.patch
+Patch599: kvm-tests-Fix-schema-parser-test-for-in-tree-build.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch600: kvm-add-a-header-file-for-atomic-operations.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch601: kvm-savevm-Fix-potential-memory-leak.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch602: kvm-migration-Fail-migration-on-bdrv_flush_all-error.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch603: kvm-rdma-add-documentation.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch604: kvm-rdma-introduce-qemu_update_position.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch605: kvm-rdma-export-yield_until_fd_readable.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch606: kvm-rdma-export-throughput-w-MigrationStats-QMP.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch607: kvm-rdma-introduce-qemu_file_mode_is_not_valid.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch608: kvm-rdma-introduce-qemu_ram_foreach_block.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch609: kvm-rdma-new-QEMUFileOps-hooks.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch610: kvm-rdma-introduce-capability-x-rdma-pin-all.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch611: kvm-rdma-update-documentation-to-reflect-new-unpin-suppo.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch612: kvm-rdma-bugfix-ram_control_save_page.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch613: kvm-rdma-introduce-ram_handle_compressed.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch614: kvm-rdma-core-logic.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch615: kvm-rdma-send-pc.ram.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch616: kvm-rdma-allow-state-transitions-between-other-states-be.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch617: kvm-rdma-introduce-MIG_STATE_NONE-and-change-MIG_STATE_S.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch618: kvm-rdma-account-for-the-time-spent-in-MIG_STATE_SETUP-t.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch619: kvm-rdma-bugfix-make-IPv6-support-work.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch620: kvm-rdma-forgot-to-turn-off-the-debugging-flag.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch621: kvm-rdma-correct-newlines-in-error-statements.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch622: kvm-rdma-don-t-use-negative-index-to-array.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch623: kvm-rdma-qemu_rdma_post_send_control-uses-wrongly-RDMA_W.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch624: kvm-rdma-use-DRMA_WRID_READY.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch625: kvm-rdma-memory-leak-RDMAContext-host.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch626: kvm-rdma-use-resp.len-after-validation-in-qemu_rdma_regi.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch627: kvm-rdma-validate-RDMAControlHeader-len.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch628: kvm-rdma-check-if-RDMAControlHeader-len-match-transferre.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch629: kvm-rdma-proper-getaddrinfo-handling.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch630: kvm-rdma-IPv6-over-Ethernet-RoCE-is-broken-in-linux-work.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch631: kvm-rdma-remaining-documentation-fixes.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch632: kvm-rdma-silly-ipv6-bugfix.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch633: kvm-savevm-fix-wrong-initialization-by-ram_control_load_.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch634: kvm-arch_init-right-return-for-ram_save_iterate.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch635: kvm-rdma-clean-up-of-qemu_rdma_cleanup.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch636: kvm-rdma-constify-ram_chunk_-index-start-end.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch637: kvm-migration-Fix-debug-print-type.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch638: kvm-arch_init-make-is_zero_page-accept-size.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch639: kvm-migration-ram_handle_compressed.patch
+# For bz#1011720 - [HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM
+Patch640: kvm-migration-fix-spice-migration.patch
+# For bz#678368 - RFE: Support more than 8 assigned devices
+Patch641: kvm-pci-assign-cap-number-of-devices-that-can-be-assigne.patch
+# For bz#678368 - RFE: Support more than 8 assigned devices
+Patch642: kvm-vfio-cap-number-of-devices-that-can-be-assigned.patch
+# For bz#1039513 - backport remote wakeup for ehci
+Patch643: kvm-Revert-usb-tablet-Don-t-claim-wakeup-capability-for-.patch
+# For bz#1026554 - qemu: mempath: prefault pages manually
+Patch644: kvm-mempath-prefault-pages-manually-v4.patch
+# For bz#1007710 - [RFE] Enable qemu-img to support VMDK version 3
+# For bz#1029852 - qemu-img fails to convert vmdk image with "qemu-img: Could not open 'image.vmdk'"
+Patch645: kvm-vmdk-Allow-read-only-open-of-VMDK-version-3.patch
+# For bz#1035132 - fail to boot and call trace with x-data-plane=on specified for rhel6.5 guest
+Patch646: kvm-virtio_pci-fix-level-interrupts-with-irqfd.patch
+# For bz#889051 - Commands "__com.redhat_drive_add/del" don' t exist in RHEL7.0
+Patch647: kvm-QMP-Forward-port-__com.redhat_drive_del-from-RHEL-6.patch
+# For bz#889051 - Commands "__com.redhat_drive_add/del" don' t exist in RHEL7.0
+Patch648: kvm-QMP-Forward-port-__com.redhat_drive_add-from-RHEL-6.patch
+# For bz#889051 - Commands "__com.redhat_drive_add/del" don' t exist in RHEL7.0
+Patch649: kvm-HMP-Forward-port-__com.redhat_drive_add-from-RHEL-6.patch
+# For bz#889051 - Commands "__com.redhat_drive_add/del" don' t exist in RHEL7.0
+Patch650: kvm-QMP-Document-throttling-parameters-of-__com.redhat_d.patch
+# For bz#889051 - Commands "__com.redhat_drive_add/del" don' t exist in RHEL7.0
+Patch651: kvm-HMP-Disable-drive_add-for-Red-Hat-Enterprise-Linux.patch
+Patch652: kvm-Revert-HMP-Disable-drive_add-for-Red-Hat-Enterprise-2.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch653: kvm-block-change-default-of-.has_zero_init-to-0.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch654: kvm-iscsi-factor-out-sector-conversions.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch655: kvm-iscsi-add-logical-block-provisioning-information-to-.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch656: kvm-iscsi-add-.bdrv_get_block_status.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch657: kvm-iscsi-split-discard-requests-in-multiple-parts.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch658: kvm-block-make-BdrvRequestFlags-public.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch659: kvm-block-add-flags-to-bdrv_-_write_zeroes.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch660: kvm-block-introduce-BDRV_REQ_MAY_UNMAP-request-flag.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch661: kvm-block-add-logical-block-provisioning-info-to-BlockDr.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch662: kvm-block-add-wrappers-for-logical-block-provisioning-in.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch663: kvm-block-iscsi-add-.bdrv_get_info.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch664: kvm-block-add-BlockLimits-structure-to-BlockDriverState.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch665: kvm-block-raw-copy-BlockLimits-on-raw_open.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch666: kvm-block-honour-BlockLimits-in-bdrv_co_do_write_zeroes.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch667: kvm-block-honour-BlockLimits-in-bdrv_co_discard.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch668: kvm-iscsi-set-limits-in-BlockDriverState.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch669: kvm-iscsi-simplify-iscsi_co_discard.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch670: kvm-iscsi-add-bdrv_co_write_zeroes.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch671: kvm-block-introduce-bdrv_make_zero.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch672: kvm-block-get_block_status-fix-BDRV_BLOCK_ZERO-for-unall.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch673: kvm-qemu-img-add-support-for-fully-allocated-images.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch674: kvm-qemu-img-conditionally-zero-out-target-on-convert.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch675: kvm-block-generalize-BlockLimits-handling-to-cover-bdrv_.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch676: kvm-block-add-flags-to-BlockRequest.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch677: kvm-block-add-flags-argument-to-bdrv_co_write_zeroes-tra.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch678: kvm-block-add-bdrv_aio_write_zeroes.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch679: kvm-block-handle-ENOTSUP-from-discard-in-generic-code.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch680: kvm-block-make-bdrv_co_do_write_zeroes-stricter-in-produ.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch681: kvm-vpc-vhdx-add-get_info.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch682: kvm-block-drivers-add-discard-write_zeroes-properties-to.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch683: kvm-block-drivers-expose-requirement-for-write-same-alig.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch684: kvm-block-iscsi-remove-.bdrv_has_zero_init.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch685: kvm-block-iscsi-updated-copyright.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch686: kvm-block-iscsi-check-WRITE-SAME-support-differently-dep.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch687: kvm-scsi-disk-catch-write-protection-errors-in-UNMAP.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch688: kvm-scsi-disk-reject-ANCHOR-1-for-UNMAP-and-WRITE-SAME-c.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch689: kvm-scsi-disk-correctly-implement-WRITE-SAME.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch690: kvm-scsi-disk-fix-WRITE-SAME-with-large-non-zero-payload.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch691: kvm-raw-posix-implement-write_zeroes-with-MAY_UNMAP-for-.patch.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch692: kvm-raw-posix-implement-write_zeroes-with-MAY_UNMAP-for-.patch.patch.patch.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch693: kvm-raw-posix-add-support-for-write_zeroes-on-XFS-and-bl.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch694: kvm-qemu-iotests-033-is-fast.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch695: kvm-qemu-img-add-support-for-skipping-zeroes-in-input-du.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch696: kvm-qemu-img-fix-usage-instruction-for-qemu-img-convert.patch.patch
+# For bz#1007815 - fix WRITE SAME support
+Patch697: kvm-block-iscsi-set-bdi-cluster_size.patch.patch
+# For bz#1039557 - optimize qemu-img for thin provisioned images
+Patch698: kvm-block-add-opt_transfer_length-to-BlockLimits.patch.patch
+# For bz#1039557 - optimize qemu-img for thin provisioned images
+Patch699: kvm-block-iscsi-set-bs-bl.opt_transfer_length.patch.patch
+# For bz#1039557 - optimize qemu-img for thin provisioned images
+Patch700: kvm-qemu-img-dynamically-adjust-iobuffer-size-during-con.patch.patch
+# For bz#1039557 - optimize qemu-img for thin provisioned images
+Patch701: kvm-qemu-img-round-down-request-length-to-an-aligned-sec.patch.patch
+# For bz#1039557 - optimize qemu-img for thin provisioned images
+Patch702: kvm-qemu-img-decrease-progress-update-interval-on-conver.patch.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch703: kvm-block-qemu-iotests-for-vhdx-read-sample-dynamic-imag.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch704: kvm-block-qemu-iotests-add-quotes-to-TEST_IMG-usage-io-p.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch705: kvm-block-qemu-iotests-fix-_make_test_img-to-work-with-s.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch706: kvm-block-qemu-iotests-add-quotes-to-TEST_IMG.base-usage.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch707: kvm-block-qemu-iotests-add-quotes-to-TEST_IMG-usage-in-0.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch708: kvm-block-qemu-iotests-removes-duplicate-double-quotes-i.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch709: kvm-block-vhdx-minor-comments-and-typo-correction.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch710: kvm-block-vhdx-add-header-update-capability.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch711: kvm-block-vhdx-code-movement-VHDXMetadataEntries-and-BDR.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch712: kvm-block-vhdx-log-support-struct-and-defines.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch713: kvm-block-vhdx-break-endian-translation-functions-out.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch714: kvm-block-vhdx-update-log-guid-in-header-and-first-write.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch715: kvm-block-vhdx-code-movement-move-vhdx_close-above-vhdx_.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch716: kvm-block-vhdx-log-parsing-replay-and-flush-support.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch717: kvm-block-vhdx-add-region-overlap-detection-for-image-fi.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch718: kvm-block-vhdx-add-log-write-support.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch719: kvm-block-vhdx-write-support.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch720: kvm-block-vhdx-remove-BAT-file-offset-bit-shifting.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch721: kvm-block-vhdx-move-more-endian-translations-to-vhdx-end.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch722: kvm-block-vhdx-break-out-code-operations-to-functions.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch723: kvm-block-vhdx-fix-comment-typos-in-header-fix-incorrect.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch724: kvm-block-vhdx-add-.bdrv_create-support.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch725: kvm-block-vhdx-update-_make_test_img-to-filter-out-vhdx-.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch726: kvm-block-qemu-iotests-for-vhdx-add-write-test-support.patch
+# For bz#879234 - [RFE] qemu-img: Add/improve support for VHDX format
+Patch727: kvm-block-vhdx-qemu-iotest-log-replay-of-data-sector.patch
+# For bz#965636 - streaming with no backing file should not do anything
+Patch728: kvm-block-stream-Don-t-stream-unbacked-devices.patch
+# For bz#1004347 - Backport qcow2 corruption prevention patches
+Patch729: kvm-qemu-io-Let-open-pass-options-to-block-driver.patch
+# For bz#1004347 - Backport qcow2 corruption prevention patches
+Patch730: kvm-qcow2.py-Subcommand-for-changing-header-fields.patch
+# For bz#1004347 - Backport qcow2 corruption prevention patches
+Patch731: kvm-qemu-iotests-Remaining-error-propagation-adjustments.patch
+# For bz#1004347 - Backport qcow2 corruption prevention patches
+Patch732: kvm-qemu-iotests-Add-test-for-inactive-L2-overlap.patch
+# For bz#1004347 - Backport qcow2 corruption prevention patches
+Patch733: kvm-qemu-iotests-Adjust-test-result-039.patch
+# For bz#1048671 - virtio-net: mac_table change isn't recovered in error state
+Patch734: kvm-virtio-net-don-t-update-mac_table-in-error-state.patch
+# For bz#1032904 - qemu-img can not create libiscsi qcow2_v3 image
+Patch735: kvm-qcow2-Zero-initialise-first-cluster-for-new-images.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch736: kvm-option-Add-assigned-flag-to-QEMUOptionParameter.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch737: kvm-qcow2-refcount-Snapshot-update-for-zero-clusters.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch738: kvm-qemu-iotests-Snapshotting-zero-clusters.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch739: kvm-block-Image-file-option-amendment.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch740: kvm-qcow2-cache-Empty-cache.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch741: kvm-qcow2-cluster-Expand-zero-clusters.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch742: kvm-qcow2-Save-refcount-order-in-BDRVQcowState.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch743: kvm-qcow2-Implement-bdrv_amend_options.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch744: kvm-qcow2-Correct-bitmap-size-in-zero-expansion.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch745: kvm-qcow2-Free-only-newly-allocated-clusters-on-error.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch746: kvm-qcow2-Add-missing-space-in-error-message.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch747: kvm-qemu-iotest-qcow2-image-option-amendment.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch748: kvm-qemu-iotests-New-test-case-in-061.patch
+# For bz#1033490 - Cannot upgrade/downgrade qcow2 images
+Patch749: kvm-qemu-iotests-Preallocated-zero-clusters-in-061.patch
+# For bz#972773 - RHEL7: Clarify support statement in KVM help
+Patch750: kvm-Add-support-statement-to-help-output.patch
+# For bz#903910 - RHEL7 does not have equivalent functionality for __com.redhat_qxl_screendump
+Patch751: kvm-__com.redhat_qxl_screendump-add-docs.patch
+# For bz#999836 - -m 1 crashes
+Patch752: kvm-vl-Round-memory-sizes-below-2MiB-up-to-2MiB.patch
+# For bz#1044845 - QEMU seccomp sandbox - exit if seccomp_init() fails
+Patch753: kvm-seccomp-exit-if-seccomp_init-fails.patch
+# For bz#1034876 - export acpi tables to guests
+Patch754: kvm-configure-make-iasl-option-actually-work.patch
+# For bz#1034876 - export acpi tables to guests
+Patch755: kvm-acpi-build-disable-with-no-acpi.patch
+# For bz#1039513 - backport remote wakeup for ehci
+Patch756: kvm-ehci-implement-port-wakeup.patch
+# For bz#1026712 - Qemu core dumpd when boot guest with driver name as "virtio-pci"
+# For bz#1046007 - qemu-kvm aborted when hot plug PCI device to guest with romfile and rombar=0
+Patch757: kvm-qdev-monitor-Fix-crash-when-device_add-is-called-wit.patch
+# For bz#1035001 - VHDX: journal log should not be replayed by default, but rather via qemu-img check -r all
+Patch758: kvm-block-vhdx-improve-error-message-and-.bdrv_check-imp.patch
+# For bz#1017650 - need to update qemu-img man pages on "VHDX" format
+Patch759: kvm-docs-updated-qemu-img-man-page-and-qemu-doc-to-refle.patch
+# For bz#1052340 - pvticketlocks: default on
+Patch760: kvm-enable-pvticketlocks-by-default.patch
+# For bz#997817 - -boot order and -boot once regressed since RHEL-6
+Patch761: kvm-fix-boot-strict-regressed-in-commit-6ef4716.patch
+# For bz#997817 - -boot order and -boot once regressed since RHEL-6
+Patch762: kvm-vl-make-boot_strict-variable-static-not-used-outside.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch763: kvm-bitmap-use-long-as-index.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch764: kvm-memory-cpu_physical_memory_set_dirty_flags-result-is.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch765: kvm-memory-cpu_physical_memory_set_dirty_range-return-vo.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch766: kvm-exec-use-accessor-function-to-know-if-memory-is-dirt.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch767: kvm-memory-create-function-to-set-a-single-dirty-bit.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch768: kvm-exec-drop-useless-if.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch769: kvm-exec-create-function-to-get-a-single-dirty-bit.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch770: kvm-memory-make-cpu_physical_memory_is_dirty-return-bool.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch771: kvm-memory-all-users-of-cpu_physical_memory_get_dirty-us.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch772: kvm-memory-set-single-dirty-flags-when-possible.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch773: kvm-memory-cpu_physical_memory_set_dirty_range-always-di.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch774: kvm-memory-cpu_physical_memory_mask_dirty_range-always-c.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch775: kvm-memory-use-bit-2-for-migration.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch776: kvm-memory-make-sure-that-client-is-always-inside-range.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch777: kvm-memory-only-resize-dirty-bitmap-when-memory-size-inc.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch778: kvm-memory-cpu_physical_memory_clear_dirty_flag-result-i.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch779: kvm-bitmap-Add-bitmap_zero_extend-operation.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch780: kvm-memory-split-dirty-bitmap-into-three.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch781: kvm-memory-unfold-cpu_physical_memory_clear_dirty_flag-i.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch782: kvm-memory-unfold-cpu_physical_memory_set_dirty-in-its-o.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch783: kvm-memory-unfold-cpu_physical_memory_set_dirty_flag.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch784: kvm-memory-make-cpu_physical_memory_get_dirty-the-main-f.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch785: kvm-memory-cpu_physical_memory_get_dirty-is-used-as-retu.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch786: kvm-memory-s-mask-clear-cpu_physical_memory_mask_dirty_r.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch787: kvm-memory-use-find_next_bit-to-find-dirty-bits.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch788: kvm-memory-cpu_physical_memory_set_dirty_range-now-uses-.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch789: kvm-memory-cpu_physical_memory_clear_dirty_range-now-use.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch790: kvm-memory-s-dirty-clean-in-cpu_physical_memory_is_dirty.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch791: kvm-memory-make-cpu_physical_memory_reset_dirty-take-a-l.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch792: kvm-exec-Remove-unused-global-variable-phys_ram_fd.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch793: kvm-memory-cpu_physical_memory_set_dirty_tracking-should.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch794: kvm-memory-move-private-types-to-exec.c.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch795: kvm-memory-split-cpu_physical_memory_-functions-to-its-o.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch796: kvm-memory-unfold-memory_region_test_and_clear.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch797: kvm-use-directly-cpu_physical_memory_-api-for-tracki.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch798: kvm-refactor-start-address-calculation.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch799: kvm-memory-move-bitmap-synchronization-to-its-own-functi.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch800: kvm-memory-syncronize-kvm-bitmap-using-bitmaps-operation.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch801: kvm-ram-split-function-that-synchronizes-a-range.patch
+# For bz#997559 - Improve live migration bitmap handling
+Patch802: kvm-migration-synchronize-memory-bitmap-64bits-at-a-time.patch
+# For bz#947785 - In rhel6.4 guest  sound recorder doesn't work when  playing audio
+Patch803: kvm-intel-hda-fix-position-buffer.patch
+# For bz#1003467 - Backport migration fixes from post qemu 1.6
+Patch804: kvm-The-calculation-of-bytes_xfer-in-qemu_put_buffer-is-.patch
+# For bz#1003467 - Backport migration fixes from post qemu 1.6
+Patch805: kvm-migration-Fix-rate-limit.patch
+# For bz#1017636 - PATCH: fix qemu using 50% host cpu when audio is playing
+Patch806: kvm-audio-honor-QEMU_AUDIO_TIMER_PERIOD-instead-of-wakin.patch
+# For bz#1017636 - PATCH: fix qemu using 50% host cpu when audio is playing
+Patch807: kvm-audio-Lower-default-wakeup-rate-to-100-times-second.patch
+# For bz#1017636 - PATCH: fix qemu using 50% host cpu when audio is playing
+Patch808: kvm-audio-adjust-pulse-to-100Hz-wakeup-rate.patch
+# For bz#918907 - provide backwards-compatible RHEL specific machine types in QEMU - CPU features
+Patch809: kvm-pc-Fix-rhel6.-3dnow-3dnowext-compat-bits.patch
+# For bz#1038603 - make seabios 256k for rhel7 machine types
+Patch810: kvm-add-firmware-to-machine-options.patch
+# For bz#1038603 - make seabios 256k for rhel7 machine types
+Patch811: kvm-switch-rhel7-machine-types-to-big-bios.patch
+# For bz#1034518 - boot order wrong with q35
+Patch812: kvm-pci-fix-pci-bridge-fw-path.patch
+# For bz#1031098 - Disable device smbus-eeprom
+Patch813: kvm-hw-cannot_instantiate_with_device_add_yet-due-to-poi.patch
+# For bz#1031098 - Disable device smbus-eeprom
+Patch814: kvm-qdev-Document-that-pointer-properties-kill-device_ad.patch
+# For bz#1044742 - Cannot create guest on remote RHEL7 host using F20 virt-manager, libvirt's qemu -no-hpet detection is broken
+Patch815: kvm-Add-back-no-hpet-but-ignore-it.patch
+# For bz#669524 - Confusing error message from -device <unknown dev>
+Patch816: kvm-Revert-qdev-monitor-Fix-crash-when-device_add-is-cal.patch
+# For bz#669524 - Confusing error message from -device <unknown dev>
+Patch817: kvm-Revert-qdev-Do-not-let-the-user-try-to-device_add-wh.patch
+# For bz#669524 - Confusing error message from -device <unknown dev>
+Patch818: kvm-qdev-monitor-Clean-up-qdev_device_add-variable-namin.patch
+# For bz#669524 - Confusing error message from -device <unknown dev>
+Patch819: kvm-qdev-monitor-Fix-crash-when-device_add-is-called.2.patch.patch
+# For bz#669524 - Confusing error message from -device <unknown dev>
+Patch820: kvm-qdev-monitor-Avoid-qdev-as-variable-name.patch
+# For bz#669524 - Confusing error message from -device <unknown dev>
+Patch821: kvm-qdev-monitor-Inline-qdev_init-for-device_add.patch
+# For bz#669524 - Confusing error message from -device <unknown dev>
+Patch822: kvm-qdev-Do-not-let-the-user-try-to-device_add-when-it.2.patch.patch
+# For bz#669524 - Confusing error message from -device <unknown dev>
+Patch823: kvm-qdev-monitor-Avoid-device_add-crashing-on-non-device.patch
+# For bz#669524 - Confusing error message from -device <unknown dev>
+Patch824: kvm-qdev-monitor-Improve-error-message-for-device-nonexi.patch
+# For bz#1003535 - qemu-kvm core dump when boot vm with more than 32 virtio disks/nics
+Patch825: kvm-exec-change-well-known-physical-sections-to-macros.patch
+# For bz#1003535 - qemu-kvm core dump when boot vm with more than 32 virtio disks/nics
+Patch826: kvm-exec-separate-sections-and-nodes-per-address-space.patch
+# For bz#1053699 - Backport Cancelled race condition fixes
+Patch827: kvm-avoid-a-bogus-COMPLETED-CANCELLED-transition.patch
+# For bz#1053699 - Backport Cancelled race condition fixes
+Patch828: kvm-introduce-MIG_STATE_CANCELLING-state.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch829: kvm-vvfat-use-bdrv_new-to-allocate-BlockDriverState.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch830: kvm-block-implement-reference-count-for-BlockDriverState.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch831: kvm-block-make-bdrv_delete-static.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch832: kvm-migration-omit-drive-ref-as-we-have-bdrv_ref-now.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch833: kvm-xen_disk-simplify-blk_disconnect-with-refcnt.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch834: kvm-nbd-use-BlockDriverState-refcnt.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch835: kvm-block-use-BDS-ref-for-block-jobs.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch836: kvm-block-Make-BlockJobTypes-const.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch837: kvm-blockjob-rename-BlockJobType-to-BlockJobDriver.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch838: kvm-qapi-Introduce-enum-BlockJobType.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch839: kvm-qapi-make-use-of-new-BlockJobType.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch840: kvm-mirror-Don-t-close-target.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch841: kvm-mirror-Move-base-to-MirrorBlockJob.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch842: kvm-block-Add-commit_active_start.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch843: kvm-commit-Support-commit-active-layer.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch844: kvm-qemu-iotests-prefill-some-data-to-test-image.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch845: kvm-qemu-iotests-Update-test-cases-for-commit-active.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch846: kvm-commit-Remove-unused-check.patch
+# For bz#921890 - Core dump when block mirror with "sync" is "none" and mode is "absolute-paths"
+Patch847: kvm-blockdev-use-bdrv_getlength-in-qmp_drive_mirror.patch
+# For bz#921890 - Core dump when block mirror with "sync" is "none" and mode is "absolute-paths"
+Patch848: kvm-qemu-iotests-make-assert_no_active_block_jobs-common.patch
+# For bz#921890 - Core dump when block mirror with "sync" is "none" and mode is "absolute-paths"
+Patch849: kvm-block-drive-mirror-Check-for-NULL-backing_hd.patch
+# For bz#921890 - Core dump when block mirror with "sync" is "none" and mode is "absolute-paths"
+Patch850: kvm-qemu-iotests-Extend-041-for-unbacked-mirroring.patch
+# For bz#921890 - Core dump when block mirror with "sync" is "none" and mode is "absolute-paths"
+Patch851: kvm-qapi-schema-Update-description-for-NewImageMode.patch
+# For bz#921890 - Core dump when block mirror with "sync" is "none" and mode is "absolute-paths"
+Patch852: kvm-block-drive-mirror-Reuse-backing-HD-for-sync-none.patch
+# For bz#921890 - Core dump when block mirror with "sync" is "none" and mode is "absolute-paths"
+Patch853: kvm-qemu-iotests-Fix-test-041.patch
+# For bz#1035644 - rhel7.0host + windows guest + virtio-win + 'chkdsk' in the guest gives qemu assertion in scsi_dma_complete
+Patch854: kvm-scsi-bus-fix-transfer-length-and-direction-for-VERIF.patch
+# For bz#1035644 - rhel7.0host + windows guest + virtio-win + 'chkdsk' in the guest gives qemu assertion in scsi_dma_complete
+Patch855: kvm-scsi-disk-fix-VERIFY-emulation.patch
+# For bz#1041301 - live snapshot merge (commit) of the active layer
+Patch856: kvm-block-ensure-bdrv_drain_all-works-during-bdrv_delete.patch
+# For bz#998708 - qemu-kvm: maximum vcpu should be recommended maximum
+Patch857: kvm-use-recommended-max-vcpu-count.patch
+# For bz#1049706 - MIss CPUID_EXT_X2APIC in Westmere cpu model
+Patch858: kvm-pc-Create-pc_compat_rhel-functions.patch
+# For bz#1049706 - MIss CPUID_EXT_X2APIC in Westmere cpu model
+Patch859: kvm-pc-Enable-x2apic-by-default-on-more-recent-CPU-model.patch
+# For bz#1019221 - Iscsi miss id sub-option in help output
+Patch860: kvm-help-add-id-suboption-to-iscsi.patch
+# For bz#1037503 - fix thin provisioning support for block device backends
+Patch861: kvm-scsi-disk-add-UNMAP-limits-to-block-limits-VPD-page.patch
+# For bz#1034876 - export acpi tables to guests
+Patch862: kvm-qdev-Fix-32-bit-compilation-in-print_size.patch
+# For bz#1034876 - export acpi tables to guests
+Patch863: kvm-qdev-Use-clz-in-print_size.patch
+# For bz#1026548 - i386: pc: align gpa<->hpa on 1GB boundary
+Patch864: kvm-piix-gigabyte-alignment-for-ram.patch
+# For bz#1026548 - i386: pc: align gpa<->hpa on 1GB boundary
+Patch865: kvm-pc_piix-document-gigabyte_align.patch
+# For bz#1026548 - i386: pc: align gpa<->hpa on 1GB boundary
+Patch866: kvm-q35-gigabyle-alignment-for-ram.patch
+# For bz#983344 - QEMU core dump and host will reboot when do hot-unplug a virtio-blk disk which use  the switch behind switch
+Patch867: kvm-virtio-bus-remove-vdev-field.patch
+# For bz#983344 - QEMU core dump and host will reboot when do hot-unplug a virtio-blk disk which use  the switch behind switch
+Patch868: kvm-virtio-pci-remove-vdev-field.patch
+# For bz#983344 - QEMU core dump and host will reboot when do hot-unplug a virtio-blk disk which use  the switch behind switch
+Patch869: kvm-virtio-bus-cleanup-plug-unplug-interface.patch
+# For bz#983344 - QEMU core dump and host will reboot when do hot-unplug a virtio-blk disk which use  the switch behind switch
+Patch870: kvm-virtio-blk-switch-exit-callback-to-VirtioDeviceClass.patch
+# For bz#983344 - QEMU core dump and host will reboot when do hot-unplug a virtio-blk disk which use  the switch behind switch
+Patch871: kvm-virtio-serial-switch-exit-callback-to-VirtioDeviceCl.patch
+# For bz#983344 - QEMU core dump and host will reboot when do hot-unplug a virtio-blk disk which use  the switch behind switch
+Patch872: kvm-virtio-net-switch-exit-callback-to-VirtioDeviceClass.patch
+# For bz#983344 - QEMU core dump and host will reboot when do hot-unplug a virtio-blk disk which use  the switch behind switch
+Patch873: kvm-virtio-scsi-switch-exit-callback-to-VirtioDeviceClas.patch
+# For bz#983344 - QEMU core dump and host will reboot when do hot-unplug a virtio-blk disk which use  the switch behind switch
+Patch874: kvm-virtio-balloon-switch-exit-callback-to-VirtioDeviceC.patch
+# For bz#983344 - QEMU core dump and host will reboot when do hot-unplug a virtio-blk disk which use  the switch behind switch
+Patch875: kvm-virtio-rng-switch-exit-callback-to-VirtioDeviceClass.patch
+# For bz#983344 - QEMU core dump and host will reboot when do hot-unplug a virtio-blk disk which use  the switch behind switch
+Patch876: kvm-virtio-pci-add-device_unplugged-callback.patch
+# For bz#1051438 - Error message contains garbled characters when unable to open image due to bad permissions (permission denied).
+Patch877: kvm-block-use-correct-filename-for-error-report.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch878: kvm-Partially-revert-rhel-Drop-cfi.pflash01-and-isa-ide-.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch879: kvm-Revert-pc-Disable-the-use-flash-device-for-BIOS-unle.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch880: kvm-memory-Replace-open-coded-memory_region_is_romd.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch881: kvm-memory-Rename-readable-flag-to-romd_mode.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch882: kvm-isapc-Fix-non-KVM-qemu-boot-read-write-memory-for-is.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch883: kvm-add-kvm_readonly_mem_enabled.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch884: kvm-support-using-KVM_MEM_READONLY-flag-for-regions.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch885: kvm-pc_sysfw-allow-flash-pflash-memory-to-be-used-with-K.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch886: kvm-fix-double-free-the-memslot-in-kvm_set_phys_mem.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch887: kvm-sysfw-remove-read-only-pc_sysfw_flash_vs_rom_bug_com.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch888: kvm-pc_sysfw-remove-the-rom_only-property.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch889: kvm-pc_sysfw-do-not-make-it-a-device-anymore.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch890: kvm-hw-i386-pc_sysfw-support-two-flash-drives.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch891: kvm-i440fx-test-qtest_start-should-be-paired-with-qtest_.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch892: kvm-i440fx-test-give-each-GTest-case-its-own-qtest.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch893: kvm-i440fx-test-generate-temporary-firmware-blob.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch894: kvm-i440fx-test-verify-firmware-under-4G-and-1M-both-bio.patch
+# For bz#1032346 - basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables)
+Patch895: kvm-piix-fix-32bit-pci-hole.patch
+# For bz#1041564 - [NFR] qemu: Returning the watermark for all the images opened for writing
+Patch896: kvm-qapi-Add-backing-to-BlockStats.patch
+# For bz#918907 - provide backwards-compatible RHEL specific machine types in QEMU - CPU features
+Patch897: kvm-pc-Disable-RDTSCP-unconditionally-on-rhel6.-machine-.patch
+# For bz#1056428 - "rdtscp" flag defined on Opteron_G5 model and cann't be exposed to guest
+# For bz#874400 - "rdtscp" flag defined on Opteron_G5 model and cann't be exposed to guest
+Patch898: kvm-pc-Disable-RDTSCP-on-AMD-CPU-models.patch
+# For bz#1030301 - qemu-img can not merge live snapshot to backing file(r/w backing file via libiscsi)
+Patch899: kvm-block-add-.bdrv_reopen_prepare-stub-for-iscsi.patch
+# For bz#1044815 - vfio initfn succeeds even if IOMMU mappings fail
+Patch900: kvm-vfio-pci-Fail-initfn-on-DMA-mapping-errors.patch
+# For bz#1052030 - src qemu-kvm core dump after hotplug/unhotplug GPU device and do local migration
+Patch901: kvm-vfio-Destroy-memory-regions.patch
+# For bz#1048092 - manpage of qemu-img contains error statement about compat option
+Patch902: kvm-docs-qcow2-compat-1.1-is-now-the-default.patch
+# For bz#947812 - There's a shot voice after  'system_reset'  during playing music inside rhel6 guest w/ intel-hda device
+Patch903: kvm-hda-codec-disable-streams-on-reset.patch
+# For bz#1009297 - RHEL7.0 guest gui can not be used in dest host after migration
+Patch904: kvm-QEMUBH-make-AioContext-s-bh-re-entrant.patch
+# For bz#1009297 - RHEL7.0 guest gui can not be used in dest host after migration
+Patch905: kvm-qxl-replace-pipe-signaling-with-bottom-half.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch906: kvm-block-fix-backing-file-segfault.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch907: kvm-block-Move-initialisation-of-BlockLimits-to-bdrv_ref.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch908: kvm-raw-Fix-BlockLimits-passthrough.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch909: kvm-block-Inherit-opt_transfer_length.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch910: kvm-block-Update-BlockLimits-when-they-might-have-change.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch911: kvm-qemu_memalign-Allow-small-alignments.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch912: kvm-block-Detect-unaligned-length-in-bdrv_qiov_is_aligne.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch913: kvm-block-Don-t-use-guest-sector-size-for-qemu_blockalig.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch914: kvm-block-rename-buffer_alignment-to-guest_block_size.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch915: kvm-raw-Probe-required-direct-I-O-alignment.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch916: kvm-block-Introduce-bdrv_aligned_preadv.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch917: kvm-block-Introduce-bdrv_co_do_preadv.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch918: kvm-block-Introduce-bdrv_aligned_pwritev.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch919: kvm-block-write-Handle-COR-dependency-after-I-O-throttli.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch920: kvm-block-Introduce-bdrv_co_do_pwritev.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch921: kvm-block-Switch-BdrvTrackedRequest-to-byte-granularity.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch922: kvm-block-Allow-waiting-for-overlapping-requests-between.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch923: kvm-block-use-DIV_ROUND_UP-in-bdrv_co_do_readv.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch924: kvm-block-Make-zero-after-EOF-work-with-larger-alignment.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch925: kvm-block-Generalise-and-optimise-COR-serialisation.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch926: kvm-block-Make-overlap-range-for-serialisation-dynamic.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch927: kvm-block-Fix-32-bit-truncation-in-mark_request_serialis.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch928: kvm-block-Allow-wait_serialising_requests-at-any-point.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch929: kvm-block-Align-requests-in-bdrv_co_do_pwritev.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch930: kvm-lock-Fix-memory-leaks-in-bdrv_co_do_pwritev.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch931: kvm-block-Assert-serialisation-assumptions-in-pwritev.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch932: kvm-block-Change-coroutine-wrapper-to-byte-granularity.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch933: kvm-block-Make-bdrv_pread-a-bdrv_prwv_co-wrapper.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch934: kvm-block-Make-bdrv_pwrite-a-bdrv_prwv_co-wrapper.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch935: kvm-iscsi-Set-bs-request_alignment.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch936: kvm-blkdebug-Make-required-alignment-configurable.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch937: kvm-blkdebug-Don-t-leak-bs-file-on-failure.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch938: kvm-qemu-io-New-command-sleep.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch939: kvm-qemu-iotests-Filter-out-qemu-io-prompt.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch940: kvm-qemu-iotests-Test-pwritev-RMW-logic.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch941: kvm-block-bdrv_aligned_pwritev-Assert-overlap-range.patch
+# For bz#748906 - qemu fails on disk with 4k sectors and cache=off
+Patch942: kvm-block-Don-t-call-ROUND_UP-with-negative-values.patch
+# For bz#1026314 - qemu-kvm hang when use '-sandbox on'+'vnc'+'hda'
+Patch943: kvm-seccomp-add-mkdir-and-fchmod-to-the-whitelist.patch
+# For bz#1026314 - qemu-kvm hang when use '-sandbox on'+'vnc'+'hda'
+Patch944: kvm-seccomp-add-some-basic-shared-memory-syscalls-to-the.patch
+# For bz#1004143 - "test unit ready failed" on LUN 0 delays boot when a virtio-scsi target does not have any disk on LUN 0
+Patch945: kvm-scsi-Support-TEST-UNIT-READY-in-the-dummy-LUN0.patch
+# For bz#1039530 - add support for microsoft os descriptors
+Patch946: kvm-usb-add-vendor-request-defines.patch
+# For bz#1039530 - add support for microsoft os descriptors
+Patch947: kvm-usb-move-usb_-hi-lo-helpers-to-header-file.patch
+# For bz#1039530 - add support for microsoft os descriptors
+Patch948: kvm-usb-add-support-for-microsoft-os-descriptors.patch
+# For bz#1039530 - add support for microsoft os descriptors
+Patch949: kvm-usb-add-microsoft-os-descriptors-compat-property.patch
+# For bz#1039530 - add support for microsoft os descriptors
+Patch950: kvm-usb-hid-add-microsoft-os-descriptor-support.patch
+# For bz#1044182 - Relax qemu-kvm stack protection to -fstack-protector-strong
+Patch951: kvm-configure-add-option-to-disable-fstack-protect.patch
+# For bz#1004197 - Cannot hot-plug nic in windows VM when the vmem is larger
+Patch952: kvm-exec-always-use-MADV_DONTFORK.patch
+# For bz#1048080 - Qemu-kvm NUMA emulation failed
+Patch953: kvm-pc-Save-size-of-RAM-below-4GB.patch
+# For bz#1048080 - Qemu-kvm NUMA emulation failed
+Patch954: kvm-acpi-Fix-PCI-hole-handling-on-build_srat.patch
+# For bz#1017096 - Fail to migrate while the size of migrate-compcache less then 4096
+Patch955: kvm-Add-check-for-cache-size-smaller-than-page-size.patch
+# For bz#1047448 - qemu-kvm core  dump in src host when do migration with "migrate_set_capability xbzrle on and migrate_set_cache_size 10000G"
+Patch956: kvm-XBZRLE-cache-size-should-not-be-larger-than-guest-me.patch
+# For bz#1047448 - qemu-kvm core  dump in src host when do migration with "migrate_set_capability xbzrle on and migrate_set_cache_size 10000G"
+Patch957: kvm-Don-t-abort-on-out-of-memory-when-creating-page-cach.patch
+# For bz#1047448 - qemu-kvm core  dump in src host when do migration with "migrate_set_capability xbzrle on and migrate_set_cache_size 10000G"
+Patch958: kvm-Don-t-abort-on-memory-allocation-error.patch
+# For bz#1038540 - qemu-kvm aborted while cancel migration then restart it (with page delta compression)
+Patch959: kvm-Set-xbzrle-buffers-to-NULL-after-freeing-them-to-avo.patch
+# For bz#1038540 - qemu-kvm aborted while cancel migration then restart it (with page delta compression)
+Patch960: kvm-migration-fix-free-XBZRLE-decoded_buf-wrong.patch
+# For bz#1047254 - qemu-img failed to commit image
+Patch961: kvm-block-resize-backing-file-image-during-offline-commi.patch
+# For bz#1047254 - qemu-img failed to commit image
+Patch962: kvm-block-resize-backing-image-during-active-layer-commi.patch
+# For bz#1047254 - qemu-img failed to commit image
+Patch963: kvm-block-update-block-commit-documentation-regarding-im.patch
+# For bz#1047254 - qemu-img failed to commit image
+Patch964: kvm-block-Fix-bdrv_commit-return-value.patch
+# For bz#1047254 - qemu-img failed to commit image
+Patch965: kvm-block-remove-QED-.bdrv_make_empty-implementation.patch
+# For bz#1047254 - qemu-img failed to commit image
+Patch966: kvm-block-remove-qcow2-.bdrv_make_empty-implementation.patch
+# For bz#997878 - Kill -SIGUSR1 `pidof qemu-img convert` can not get progress of qemu-img
+Patch967: kvm-qemu-progress-Drop-unused-include.patch
+# For bz#997878 - Kill -SIGUSR1 `pidof qemu-img convert` can not get progress of qemu-img
+Patch968: kvm-qemu-progress-Fix-progress-printing-on-SIGUSR1.patch
+# For bz#997878 - Kill -SIGUSR1 `pidof qemu-img convert` can not get progress of qemu-img
+Patch969: kvm-Documentation-qemu-img-Mention-SIGUSR1-progress-repo.patch
+# For bz#1063942 - configure qemu-kvm with --disable-qom-cast-debug
+Patch970: kvm-fix-guest-physical-bits-to-match-host-to-go-beyond-1.patch
+# For bz#1065225 - QMP socket breaks on unexpected close
+Patch971: kvm-monitor-Cleanup-mon-outbuf-on-write-error.patch
+# For bz#1012365 - xhci usb storage lost in guest after wakeup from S3
+Patch972: kvm-xhci-add-support-for-suspend-resume.patch
+# For bz#1049176 - qemu-img core dump when using "-o preallocation=metadata,cluster_size=2048k" to create image of libiscsi lun
+Patch973: kvm-qcow2-remove-n_start-and-n_end-of-qcow2_alloc_cluste.patch
+# For bz#1049176 - qemu-img core dump when using "-o preallocation=metadata,cluster_size=2048k" to create image of libiscsi lun
+Patch974: kvm-qcow2-fix-offset-overflow-in-qcow2_alloc_clusters_at.patch
+# For bz#1055848 - qemu-img core dumped when cluster size is larger than the default value with opreallocation=metadata specified
+Patch975: kvm-qcow2-check-for-NULL-l2meta.patch
+# For bz#1055848 - qemu-img core dumped when cluster size is larger than the default value with opreallocation=metadata specified
+Patch976: kvm-qemu-iotests-add-test-for-qcow2-preallocation-with-d.patch
+# For bz#1069039 - -mem-prealloc option behaviour is opposite to expected
+Patch977: kvm-mempath-prefault-fix-off-by-one-error.patch
+# For bz#1065873 - qemu-img silently ignores options with multiple -o parameters
+Patch978: kvm-qemu-option-has_help_option-and-is_valid_option_list.patch
+# For bz#1065873 - qemu-img silently ignores options with multiple -o parameters
+Patch979: kvm-qemu-img-create-Support-multiple-o-options.patch
+# For bz#1065873 - qemu-img silently ignores options with multiple -o parameters
+Patch980: kvm-qemu-img-convert-Support-multiple-o-options.patch
+# For bz#1065873 - qemu-img silently ignores options with multiple -o parameters
+Patch981: kvm-qemu-img-amend-Support-multiple-o-options.patch
+# For bz#1065873 - qemu-img silently ignores options with multiple -o parameters
+Patch982: kvm-qemu-img-Allow-o-help-with-incomplete-argument-list.patch
+# For bz#1065873 - qemu-img silently ignores options with multiple -o parameters
+Patch983: kvm-qemu-iotests-Check-qemu-img-command-line-parsing.patch
+# For bz#1026184 - QMP: querying -drive option returns a NULL parameter list
+Patch984: kvm-qmp-access-the-local-QemuOptsLists-for-drive-option.patch
+# For bz#751937 - qxl triggers assert during iofuzz test
+Patch985: kvm-qxl-add-sanity-check.patch
+# For bz#1063417 - google stressapptest vs Migration
+Patch986: kvm-Fix-two-XBZRLE-corruption-issues.patch
+# For bz#1037956 - bnx2x: boot one guest to do vfio-pci with all PFs assigned in same group meet QEMU segmentation fault (Broadcom BCM57810 card)
+Patch987: kvm-qdev-monitor-set-DeviceState-opts-before-calling-rea.patch
+# For bz#1037956 - bnx2x: boot one guest to do vfio-pci with all PFs assigned in same group meet QEMU segmentation fault (Broadcom BCM57810 card)
+Patch988: kvm-vfio-blacklist-loading-of-unstable-roms.patch
+# For bz#1072339 - RHEV: Cannot start VMs that have more than 23 snapshots.
+Patch989: kvm-block-Set-block-filename-sizes-to-PATH_MAX-instead-o.patch
+# For bz#1004773 - Hyper-V guest OS id and hypercall MSRs not migrated
+Patch990: kvm-target-i386-Move-hyperv_-static-globals-to-X86CPU.patch
+# For bz#1057173 - KVM Hyper-V Enlightenment - New feature - hv-time (QEMU)
+Patch991: kvm-Fix-uninitialized-cpuid_data.patch
+# For bz#1004773 - Hyper-V guest OS id and hypercall MSRs not migrated
+Patch992: kvm-fix-coexistence-of-KVM-and-Hyper-V-leaves.patch
+# For bz#1004773 - Hyper-V guest OS id and hypercall MSRs not migrated
+Patch993: kvm-make-availability-of-Hyper-V-enlightenments-depe.patch
+# For bz#1004773 - Hyper-V guest OS id and hypercall MSRs not migrated
+Patch994: kvm-make-hyperv-hypercall-and-guest-os-id-MSRs-migra.patch
+# For bz#1004773 - Hyper-V guest OS id and hypercall MSRs not migrated
+Patch995: kvm-make-hyperv-vapic-assist-page-migratable.patch
+# For bz#1057173 - KVM Hyper-V Enlightenment - New feature - hv-time (QEMU)
+Patch996: kvm-target-i386-Convert-hv_relaxed-to-static-property.patch
+# For bz#1057173 - KVM Hyper-V Enlightenment - New feature - hv-time (QEMU)
+Patch997: kvm-target-i386-Convert-hv_vapic-to-static-property.patch
+# For bz#1057173 - KVM Hyper-V Enlightenment - New feature - hv-time (QEMU)
+Patch998: kvm-target-i386-Convert-hv_spinlocks-to-static-property.patch
+# For bz#1004773 - Hyper-V guest OS id and hypercall MSRs not migrated
+Patch999: kvm-target-i386-Convert-check-and-enforce-to-static-prop.patch
+# For bz#1057173 - KVM Hyper-V Enlightenment - New feature - hv-time (QEMU)
+Patch1000: kvm-target-i386-Cleanup-foo-feature-handling.patch
+# For bz#1057173 - KVM Hyper-V Enlightenment - New feature - hv-time (QEMU)
+Patch1001: kvm-add-support-for-hyper-v-timers.patch
+# For bz#1069541 - Segmentation fault when boot guest with dataplane=on
+Patch1002: kvm-dataplane-Fix-startup-race.patch
+# For bz#1057471 - fail to do hot-plug with "discard = on" with "Invalid parameter 'discard'" error
+Patch1003: kvm-QMP-Relax-__com.redhat_drive_add-parameter-checking.patch
+# For bz#993429 - kvm: test maximum number of vcpus supported (rhel7)
+Patch1004: kvm-all-exit-in-case-max-vcpus-exceeded.patch
+# For bz#1031526 - Can not commit snapshot when disk is using glusterfs:native backend
+Patch1005: kvm-block-gluster-code-movements-state-storage-changes.patch
+# For bz#1031526 - Can not commit snapshot when disk is using glusterfs:native backend
+Patch1006: kvm-block-gluster-add-reopen-support.patch
+# For bz#990989 - backport inline header virtio-net optimization
+Patch1007: kvm-virtio-net-add-feature-bit-for-any-header-s-g.patch
+# For bz#1073774 - e1000 ROM cause migrate fail  from RHEL6.5 host to RHEL7.0 host
+Patch1008: kvm-pc-Add-RHEL6-e1000-gPXE-image.patch
+# For bz#1064018 - abort from conflicting genroms
+# For bz#1064018#c6 - abort from conflicting genroms
+Patch1009: kvm-loader-rename-in_ram-has_mr.patch
+# For bz#1064018 - abort from conflicting genroms
+# For bz#1064018#c6 - abort from conflicting genroms
+Patch1010: kvm-pc-avoid-duplicate-names-for-ROM-MRs.patch
+# For bz#1073728 - progress bar doesn't display when converting with -p
+Patch1011: kvm-qemu-img-convert-Fix-progress-output.patch
+# For bz#1073728 - progress bar doesn't display when converting with -p
+Patch1012: kvm-qemu-iotests-Test-progress-output-for-conversion.patch
+# For bz#1067784 - qemu-kvm: block.c:850: bdrv_open_common: Assertion `bs->request_alignment != 0' failed. Aborted (core dumped)
+Patch1013: kvm-iscsi-Use-bs-sg-for-everything-else-than-disks.patch
+# For bz#1067784 - qemu-kvm: block.c:850: bdrv_open_common: Assertion `bs->request_alignment != 0' failed. Aborted (core dumped)
+Patch1014: kvm-block-Fix-bs-request_alignment-assertion-for-bs-sg-1.patch
+# For bz#1005103 - Migration should fail when migrate guest offline to a file which is specified to a readonly directory.
+Patch1015: kvm-qemu_file-use-fwrite-correctly.patch
+# For bz#1005103 - Migration should fail when migrate guest offline to a file which is specified to a readonly directory.
+Patch1016: kvm-qemu_file-Fix-mismerge-of-use-fwrite-correctly.patch
+# For bz#1046248 - qemu-kvm crash when send "info qtree" after hot plug a device with invalid addr
+Patch1017: kvm-qdev-monitor-Set-properties-after-parent-is-assigned.patch
+# For bz#1048575 - Segmentation fault occurs after migrate guest(use scsi disk and add stress) to des machine
+Patch1018: kvm-block-Update-image-size-in-bdrv_invalidate_cache.patch
+# For bz#1048575 - Segmentation fault occurs after migrate guest(use scsi disk and add stress) to des machine
+Patch1019: kvm-qcow2-Keep-option-in-qcow2_invalidate_cache.patch
+# For bz#1048575 - Segmentation fault occurs after migrate guest(use scsi disk and add stress) to des machine
+Patch1020: kvm-qcow2-Check-bs-drv-in-copy_sectors.patch
+# For bz#1048575 - Segmentation fault occurs after migrate guest(use scsi disk and add stress) to des machine
+Patch1021: kvm-block-bs-drv-may-be-NULL-in-bdrv_debug_resume.patch
+# For bz#1048575 - Segmentation fault occurs after migrate guest(use scsi disk and add stress) to des machine
+Patch1022: kvm-iotests-Test-corruption-during-COW-request.patch
+# For bz#1058173 - qemu-kvm core dump booting guest with scsi-generic disk attached when using built-in iscsi driver
+Patch1023: kvm-scsi-Change-scsi-sense-buf-size-to-252.patch
+# For bz#1058173 - qemu-kvm core dump booting guest with scsi-generic disk attached when using built-in iscsi driver
+Patch1024: kvm-scsi-Fix-migration-of-scsi-sense-data.patch
+# For bz#1078809 - can not boot qemu-kvm-rhev with rbd image
+Patch1025: kvm-configure-Fix-bugs-preventing-Ceph-inclusion.patch
+# For bz#1078308 - EMBARGOED CVE-2014-0150 qemu: virtio-net: fix guest-triggerable buffer overrun [rhel-7.0]
+Patch1026: kvm-virtio-net-fix-guest-triggerable-buffer-overrun.patch
+# For bz#1080170 - Default CPU model for rhel6.* machine-types is different from RHEL-6
+Patch1027: kvm-pc-Use-cpu64-rhel6-CPU-model-by-default-on-rhel6-mac.patch
+# For bz#1078607 - intel 82576 VF not work in windows 2008 x86 - Code 12 [TestOnly]
+# For bz#1080170 - Default CPU model for rhel6.* machine-types is different from RHEL-6
+Patch1028: kvm-target-i386-Copy-cpu64-rhel6-definition-into-qemu64.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1029: kvm-qemu-iotests-add-.-check-cloop-support.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1030: kvm-qemu-iotests-add-cloop-input-validation-tests.patch
+# For bz#1079455 - CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0]
+Patch1031: kvm-block-cloop-validate-block_size-header-field-CVE-201.patch
+# For bz#1079320 - CVE-2014-0143 qemu-kvm: Qemu: block: multiple integer overflow flaws [rhel-7.0]
+Patch1032: kvm-block-cloop-prevent-offsets_size-integer-overflow-CV.patch
+# For bz#1079455 - CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0]
+Patch1033: kvm-block-cloop-refuse-images-with-huge-offsets-arrays-C.patch
+# For bz#1079455 - CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0]
+Patch1034: kvm-block-cloop-refuse-images-with-bogus-offsets-CVE-201.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1035: kvm-size-off-by-one.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1036: kvm-qemu-iotests-Support-for-bochs-format.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1037: kvm-bochs-Unify-header-structs-and-make-them-QEMU_PACKED.patch
+# For bz#1079339 - CVE-2014-0147 qemu-kvm: Qemu: block: possible crash due signed types or logic error [rhel-7.0]
+Patch1038: kvm-bochs-Use-unsigned-variables-for-offsets-and-sizes-C.patch
+# For bz#1079320 - CVE-2014-0143 qemu-kvm: Qemu: block: multiple integer overflow flaws [rhel-7.0]
+Patch1039: kvm-bochs-Check-catalog_size-header-field-CVE-2014-0143.patch
+# For bz#1079315 - CVE-2014-0142 qemu-kvm: qemu: crash by possible division by zero [rhel-7.0]
+Patch1040: kvm-bochs-Check-extent_size-header-field-CVE-2014-0142.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1041: kvm-bochs-Fix-bitmap-offset-calculation.patch
+# For bz#1079455 - CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0]
+Patch1042: kvm-vpc-vhd-add-bounds-check-for-max_table_entries-and-b.patch
+# For bz#1079315 - CVE-2014-0142 qemu-kvm: qemu: crash by possible division by zero [rhel-7.0]
+Patch1043: kvm-vpc-Validate-block-size-CVE-2014-0142.patch
+# For bz#1079455 - CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0]
+Patch1044: kvm-vdi-add-bounds-checks-for-blocks_in_image-and-disk_s.patch
+# For bz#1079346 - CVE-2014-0148 qemu-kvm: Qemu: vhdx: bounds checking for block_size and logical_sector_size [rhel-7.0]
+Patch1045: kvm-vhdx-Bounds-checking-for-block_size-and-logical_sect.patch
+# For bz#1079455 - CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0]
+Patch1046: kvm-curl-check-data-size-before-memcpy-to-local-buffer.-.patch
+# For bz#1079455 - CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0]
+Patch1047: kvm-qcow2-Check-header_length-CVE-2014-0144.patch
+# For bz#1079455 - CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0]
+Patch1048: kvm-qcow2-Check-backing_file_offset-CVE-2014-0144.patch
+# For bz#1079455 - CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0]
+Patch1049: kvm-qcow2-Check-refcount-table-size-CVE-2014-0144.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1050: kvm-qcow2-Validate-refcount-table-offset.patch
+# For bz#1079455 - CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0]
+Patch1051: kvm-qcow2-Validate-snapshot-table-offset-size-CVE-2014-0.patch
+# For bz#1079455 - CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0]
+Patch1052: kvm-qcow2-Validate-active-L1-table-offset-and-size-CVE-2.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1053: kvm-qcow2-Fix-backing-file-name-length-check.patch
+# For bz#1079339 - CVE-2014-0147 qemu-kvm: Qemu: block: possible crash due signed types or logic error [rhel-7.0]
+Patch1054: kvm-qcow2-Don-t-rely-on-free_cluster_index-in-alloc_refc.patch
+# For bz#1079320 - CVE-2014-0143 qemu-kvm: Qemu: block: multiple integer overflow flaws [rhel-7.0]
+Patch1055: kvm-qcow2-Avoid-integer-overflow-in-get_refcount-CVE-201.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1056: kvm-qcow2-Check-new-refcount-table-size-on-growth.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1057: kvm-qcow2-Fix-types-in-qcow2_alloc_clusters-and-alloc_cl.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1058: kvm-qcow2-Protect-against-some-integer-overflows-in-bdrv.patch
+# For bz#1079320 - CVE-2014-0143 qemu-kvm: Qemu: block: multiple integer overflow flaws [rhel-7.0]
+Patch1059: kvm-qcow2-Fix-new-L1-table-size-check-CVE-2014-0143.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1060: kvm-dmg-coding-style-and-indentation-cleanup.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1061: kvm-dmg-prevent-out-of-bounds-array-access-on-terminator.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1062: kvm-dmg-drop-broken-bdrv_pread-loop.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1063: kvm-dmg-use-appropriate-types-when-reading-chunks.patch
+# For bz#1079325 - CVE-2014-0145 qemu-kvm: Qemu: prevent possible buffer overflows [rhel-7.0]
+Patch1064: kvm-dmg-sanitize-chunk-length-and-sectorcount-CVE-2014-0.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1065: kvm-dmg-use-uint64_t-consistently-for-sectors-and-length.patch
+# For bz#1079325 - CVE-2014-0145 qemu-kvm: Qemu: prevent possible buffer overflows [rhel-7.0]
+Patch1066: kvm-dmg-prevent-chunk-buffer-overflow-CVE-2014-0145.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1067: kvm-block-vdi-bounds-check-qemu-io-tests.patch
+# For bz#1079320 - CVE-2014-0143 qemu-kvm: Qemu: block: multiple integer overflow flaws [rhel-7.0]
+Patch1068: kvm-block-Limit-request-size-CVE-2014-0143.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1069: kvm-qcow2-Fix-copy_sectors-with-VM-state.patch
+# For bz#1079333 - CVE-2014-0146 qemu-kvm: Qemu: qcow2: NULL dereference in qcow2_open() error path [rhel-7.0]
+Patch1070: kvm-qcow2-Fix-NULL-dereference-in-qcow2_open-error-path-.patch
+# For bz#1079325 - CVE-2014-0145 qemu-kvm: Qemu: prevent possible buffer overflows [rhel-7.0]
+Patch1071: kvm-qcow2-Fix-L1-allocation-size-in-qcow2_snapshot_load_.patch
+# For bz#1079320 - CVE-2014-0143 qemu-kvm: Qemu: block: multiple integer overflow flaws [rhel-7.0]
+Patch1072: kvm-qcow2-Check-maximum-L1-size-in-qcow2_snapshot_load_t.patch
+# For bz#1066691 - qemu-kvm: include leftover patches from block layer security audit
+Patch1073: kvm-qcow2-Limit-snapshot-table-size.patch
+# For bz#1079320 - CVE-2014-0143 qemu-kvm: Qemu: block: multiple integer overflow flaws [rhel-7.0]
+Patch1074: kvm-parallels-Fix-catalog-size-integer-overflow-CVE-2014.patch
+# For bz#1079315 - CVE-2014-0142 qemu-kvm: qemu: crash by possible division by zero [rhel-7.0]
+Patch1075: kvm-parallels-Sanity-check-for-s-tracks-CVE-2014-0142.patch
+# For bz#740107 - [Hitachi 7.0 FEAT]  KVM: MCA Recovery for KVM guest OS memory
+Patch1076: kvm-fix-machine-check-propagation.patch
+# For bz#1081793 - qemu-img core dumped when creating a qcow2 image base on block device(iscsi or libiscsi)
+Patch1077: kvm-qcow2-fix-dangling-refcount-table-entry.patch
+# For bz#1081393 - qemu-img will prompt that 'leaked clusters were found' while creating images with '-o preallocation=metadata,cluster_size<=1024'
+Patch1078: kvm-qcow2-link-all-L2-meta-updates-in-preallocate.patch
+
 
 BuildRequires: zlib-devel
 BuildRequires: SDL-devel
@@ -1037,6 +2214,7 @@ BuildRequires: cyrus-sasl-devel
 BuildRequires: libtool
 BuildRequires: libaio-devel
 BuildRequires: rsync
+BuildRequires: python
 BuildRequires: pciutils-devel
 BuildRequires: pulseaudio-libs-devel
 BuildRequires: libiscsi-devel
@@ -1088,6 +2266,16 @@ BuildRequires: pixman-devel
 # Documentation requirement
 BuildRequires: perl-podlators
 BuildRequires: texinfo
+# For rdma
+%if 0%{?have_librdma:1}
+BuildRequires: librdmacm-devel
+%endif
+# iasl and cpp for acpi generation (not a hard requirement as we can use
+# pre-compiled files, but it's better to use this)
+%ifarch %{ix86} x86_64
+BuildRequires: iasl
+BuildRequires: cpp
+%endif
 
 %if 0%{!?build_only_sub:1}
 Requires: qemu-img = %{epoch}:%{version}-%{release}
@@ -1103,25 +2291,21 @@ Requires: qemu-img = %{epoch}:%{version}-%{release}
 %define qemudocdir %{_docdir}/%{pkgname}
 
 %description
-QEMU is a generic and open source processor emulator which achieves a good
-emulation speed by using dynamic translation. QEMU has two operating modes:
+qemu-kvm is an open source virtualizer that provides hardware emulation for
+the KVM hypervisor. qemu-kvm acts as a virtual machine monitor together with
+the KVM kernel modules, and emulates the hardware for a full system such as
+a PC and its assocated peripherals.
 
- * Full system emulation. In this mode, QEMU emulates a full system (for
-   example a PC), including a processor and various peripherials. It can be
-   used to launch different Operating Systems without rebooting the PC or
-   to debug system code.
- * User mode emulation. In this mode, QEMU can launch Linux processes compiled
-   for one CPU on another CPU.
+As qemu-kvm requires no host kernel patches to run, it is safe and easy to use.
 
-As QEMU requires no host kernel patches to run, it is safe and easy to use.
-%if !%{rhev}
-%package -n qemu-img
+%package -n qemu-img%{?pkgsuffix}
 Summary: QEMU command line tool for manipulating disk images
 Group: Development/Tools
 
-%description -n qemu-img
-This package provides a command line tool for manipulating disk images
-%endif
+%rhel_rhev_conflicts qemu-img
+
+%description -n qemu-img%{?pkgsuffix}
+This package provides a command line tool for manipulating disk images.
 
 %if 0%{!?build_only_sub:1}
 %package -n qemu-kvm-common%{?pkgsuffix}
@@ -1134,13 +2318,14 @@ Requires(post): systemd-units
 Requires(preun): systemd-units
 Requires(postun): systemd-units
 
-%description -n qemu-kvm-common%{?pkgsuffix}
-QEMU is a generic and open source processor emulator which achieves a good
-emulation speed by using dynamic translation.
-
-This package provides the common files needed by all QEMU targets
-
 %rhel_rhev_conflicts qemu-kvm-common
+
+%description -n qemu-kvm-common%{?pkgsuffix}
+qemu-kvm is an open source virtualizer that provides hardware emulation for
+the KVM hypervisor. 
+
+This package provides documentation and auxiliary programs used with qemu-kvm.
+
 %endif
 
 %if %{with guest_agent}
@@ -1152,8 +2337,8 @@ Requires(preun): systemd-units
 Requires(postun): systemd-units
 
 %description -n qemu-guest-agent
-QEMU is a generic and open source processor emulator which achieves a good
-emulation speed by using dynamic translation.
+qemu-kvm is an open source virtualizer that provides hardware emulation for
+the KVM hypervisor. 
 
 This package provides an agent to run inside guests, which communicates
 with the host over a virtio-serial channel named "org.qemu.guest_agent.0"
@@ -1171,45 +2356,52 @@ This package does not need to be installed on the host OS.
 
 %endif
 
-%if !%{rhev}
-    %if 0%{!?build_only_sub:1}
-%package tools
+%if 0%{!?build_only_sub:1}
+%package -n qemu-kvm-tools%{?pkgsuffix}
 Summary: KVM debugging and diagnostics tools
 Group: Development/Tools
 
-%description tools
+%rhel_rhev_conflicts qemu-kvm-tools
+
+%description -n qemu-kvm-tools%{?pkgsuffix}
 This package contains some diagnostics and debugging tools for KVM,
 such as kvm_stat.
-    %endif
+%endif
 
-%package -n libcacard
+%package -n libcacard%{?pkgsuffix}
 Summary:        Common Access Card (CAC) Emulation
 Group:          Development/Libraries
 
-%description -n libcacard
+%rhel_rhev_conflicts libcacard
+
+%description -n libcacard%{?pkgsuffix}
 Common Access Card (CAC) emulation library.
 
-%package -n libcacard-tools
+%package -n libcacard-tools%{?pkgsuffix}
 Summary:        CAC Emulation tools
 Group:          Development/Libraries
 Requires:       libcacard = %{epoch}:%{version}-%{release}
 # older qemu-img has vscclient which is now in libcacard-tools
 Requires:       qemu-img >= 3:1.3.0-5
 
-%description -n libcacard-tools
+%rhel_rhev_conflicts libcacard-tools
+
+%description -n libcacard-tools%{?pkgsuffix}
 CAC emulation tools.
 
-%package -n libcacard-devel
+%package -n libcacard-devel%{?pkgsuffix}
 Summary:        CAC Emulation devel
 Group:          Development/Libraries
 Requires:       libcacard = %{epoch}:%{version}-%{release}
 
-%description -n libcacard-devel
+%rhel_rhev_conflicts libcacard-devel
+
+%description -n libcacard-devel%{?pkgsuffix}
 CAC emulation development files.
-%endif
 
 %prep
 %setup -q -n qemu-%{version}
+cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1 -p1
 #%%patch2 -p1
 #%%patch3 -p1
@@ -1700,6 +2892,597 @@ CAC emulation development files.
 %patch485 -p1
 %patch486 -p1
 %patch487 -p1
+%patch488 -p1
+%patch489 -p1
+%patch490 -p1
+%patch491 -p1
+%patch492 -p1
+%patch493 -p1
+%patch494 -p1
+%patch495 -p1
+%patch496 -p1
+%patch497 -p1
+%patch498 -p1
+%patch499 -p1
+%patch500 -p1
+%patch501 -p1
+%patch502 -p1
+%patch503 -p1
+%patch504 -p1
+%patch505 -p1
+%patch506 -p1
+%patch507 -p1
+%patch508 -p1
+%patch509 -p1
+%patch510 -p1
+%patch511 -p1
+%patch512 -p1
+%patch513 -p1
+%patch514 -p1
+%patch515 -p1
+%patch516 -p1
+%patch517 -p1
+%patch518 -p1
+%patch519 -p1
+%patch520 -p1
+%patch521 -p1
+%patch522 -p1
+%patch523 -p1
+%patch524 -p1
+%patch525 -p1
+%patch526 -p1
+%patch527 -p1
+%patch528 -p1
+%patch529 -p1
+%patch530 -p1
+%patch531 -p1
+%patch532 -p1
+%patch533 -p1
+%patch534 -p1
+%patch535 -p1
+%patch536 -p1
+%patch537 -p1
+%patch538 -p1
+%patch539 -p1
+%patch540 -p1
+%patch541 -p1
+%patch542 -p1
+%patch543 -p1
+%patch544 -p1
+%patch545 -p1
+%patch546 -p1
+%patch547 -p1
+%patch548 -p1
+%patch549 -p1
+%patch550 -p1
+%patch551 -p1
+%patch552 -p1
+%patch553 -p1
+%patch554 -p1
+%patch555 -p1
+%patch556 -p1
+%patch557 -p1
+%patch558 -p1
+%patch559 -p1
+%patch560 -p1
+%patch561 -p1
+%patch562 -p1
+%patch563 -p1
+%patch564 -p1
+%patch565 -p1
+%patch566 -p1
+%patch567 -p1
+%patch568 -p1
+%patch569 -p1
+%patch570 -p1
+%patch571 -p1
+%patch572 -p1
+%patch573 -p1
+%patch574 -p1
+%patch575 -p1
+%patch576 -p1
+%patch577 -p1
+%patch578 -p1
+%patch579 -p1
+%patch580 -p1
+%patch581 -p1
+%patch582 -p1
+%patch583 -p1
+%patch584 -p1
+%patch585 -p1
+%patch586 -p1
+%patch587 -p1
+%patch588 -p1
+%patch589 -p1
+%patch590 -p1
+%patch591 -p1
+%patch592 -p1
+%patch593 -p1
+%patch594 -p1
+%patch595 -p1
+%patch596 -p1
+%patch597 -p1
+%patch598 -p1
+%patch599 -p1
+%patch600 -p1
+%patch601 -p1
+%patch602 -p1
+%patch603 -p1
+%patch604 -p1
+%patch605 -p1
+%patch606 -p1
+%patch607 -p1
+%patch608 -p1
+%patch609 -p1
+%patch610 -p1
+%patch611 -p1
+%patch612 -p1
+%patch613 -p1
+%patch614 -p1
+%patch615 -p1
+%patch616 -p1
+%patch617 -p1
+%patch618 -p1
+%patch619 -p1
+%patch620 -p1
+%patch621 -p1
+%patch622 -p1
+%patch623 -p1
+%patch624 -p1
+%patch625 -p1
+%patch626 -p1
+%patch627 -p1
+%patch628 -p1
+%patch629 -p1
+%patch630 -p1
+%patch631 -p1
+%patch632 -p1
+%patch633 -p1
+%patch634 -p1
+%patch635 -p1
+%patch636 -p1
+%patch637 -p1
+%patch638 -p1
+%patch639 -p1
+%patch640 -p1
+%patch641 -p1
+%patch642 -p1
+%patch643 -p1
+%patch644 -p1
+%patch645 -p1
+%patch646 -p1
+%patch647 -p1
+%patch648 -p1
+%patch649 -p1
+%patch650 -p1
+%patch651 -p1
+%patch652 -p1
+%patch653 -p1
+%patch654 -p1
+%patch655 -p1
+%patch656 -p1
+%patch657 -p1
+%patch658 -p1
+%patch659 -p1
+%patch660 -p1
+%patch661 -p1
+%patch662 -p1
+%patch663 -p1
+%patch664 -p1
+%patch665 -p1
+%patch666 -p1
+%patch667 -p1
+%patch668 -p1
+%patch669 -p1
+%patch670 -p1
+%patch671 -p1
+%patch672 -p1
+%patch673 -p1
+%patch674 -p1
+%patch675 -p1
+%patch676 -p1
+%patch677 -p1
+%patch678 -p1
+%patch679 -p1
+%patch680 -p1
+%patch681 -p1
+%patch682 -p1
+%patch683 -p1
+%patch684 -p1
+%patch685 -p1
+%patch686 -p1
+%patch687 -p1
+%patch688 -p1
+%patch689 -p1
+%patch690 -p1
+%patch691 -p1
+%patch692 -p1
+%patch693 -p1
+%patch694 -p1
+%patch695 -p1
+%patch696 -p1
+%patch697 -p1
+%patch698 -p1
+%patch699 -p1
+%patch700 -p1
+%patch701 -p1
+%patch702 -p1
+%patch703 -p1
+%patch704 -p1
+%patch705 -p1
+%patch706 -p1
+%patch707 -p1
+%patch708 -p1
+%patch709 -p1
+%patch710 -p1
+%patch711 -p1
+%patch712 -p1
+%patch713 -p1
+%patch714 -p1
+%patch715 -p1
+%patch716 -p1
+%patch717 -p1
+%patch718 -p1
+%patch719 -p1
+%patch720 -p1
+%patch721 -p1
+%patch722 -p1
+%patch723 -p1
+%patch724 -p1
+%patch725 -p1
+%patch726 -p1
+%patch727 -p1
+%patch728 -p1
+%patch729 -p1
+%patch730 -p1
+%patch731 -p1
+%patch732 -p1
+%patch733 -p1
+%patch734 -p1
+%patch735 -p1
+%patch736 -p1
+%patch737 -p1
+%patch738 -p1
+%patch739 -p1
+%patch740 -p1
+%patch741 -p1
+%patch742 -p1
+%patch743 -p1
+%patch744 -p1
+%patch745 -p1
+%patch746 -p1
+%patch747 -p1
+%patch748 -p1
+%patch749 -p1
+%patch750 -p1
+%patch751 -p1
+%patch752 -p1
+%patch753 -p1
+%patch754 -p1
+%patch755 -p1
+%patch756 -p1
+%patch757 -p1
+%patch758 -p1
+%patch759 -p1
+%patch760 -p1
+%patch761 -p1
+%patch762 -p1
+%patch763 -p1
+%patch764 -p1
+%patch765 -p1
+%patch766 -p1
+%patch767 -p1
+%patch768 -p1
+%patch769 -p1
+%patch770 -p1
+%patch771 -p1
+%patch772 -p1
+%patch773 -p1
+%patch774 -p1
+%patch775 -p1
+%patch776 -p1
+%patch777 -p1
+%patch778 -p1
+%patch779 -p1
+%patch780 -p1
+%patch781 -p1
+%patch782 -p1
+%patch783 -p1
+%patch784 -p1
+%patch785 -p1
+%patch786 -p1
+%patch787 -p1
+%patch788 -p1
+%patch789 -p1
+%patch790 -p1
+%patch791 -p1
+%patch792 -p1
+%patch793 -p1
+%patch794 -p1
+%patch795 -p1
+%patch796 -p1
+%patch797 -p1
+%patch798 -p1
+%patch799 -p1
+%patch800 -p1
+%patch801 -p1
+%patch802 -p1
+%patch803 -p1
+%patch804 -p1
+%patch805 -p1
+%patch806 -p1
+%patch807 -p1
+%patch808 -p1
+%patch809 -p1
+%patch810 -p1
+%patch811 -p1
+%patch812 -p1
+%patch813 -p1
+%patch814 -p1
+%patch815 -p1
+%patch816 -p1
+%patch817 -p1
+%patch818 -p1
+%patch819 -p1
+%patch820 -p1
+%patch821 -p1
+%patch822 -p1
+%patch823 -p1
+%patch824 -p1
+%patch825 -p1
+%patch826 -p1
+%patch827 -p1
+%patch828 -p1
+%patch829 -p1
+%patch830 -p1
+%patch831 -p1
+%patch832 -p1
+%patch833 -p1
+%patch834 -p1
+%patch835 -p1
+%patch836 -p1
+%patch837 -p1
+%patch838 -p1
+%patch839 -p1
+%patch840 -p1
+%patch841 -p1
+%patch842 -p1
+%patch843 -p1
+%patch844 -p1
+%patch845 -p1
+%patch846 -p1
+%patch847 -p1
+%patch848 -p1
+%patch849 -p1
+%patch850 -p1
+%patch851 -p1
+%patch852 -p1
+%patch853 -p1
+%patch854 -p1
+%patch855 -p1
+%patch856 -p1
+%patch857 -p1
+%patch858 -p1
+%patch859 -p1
+%patch860 -p1
+%patch861 -p1
+%patch862 -p1
+%patch863 -p1
+%patch864 -p1
+%patch865 -p1
+%patch866 -p1
+%patch867 -p1
+%patch868 -p1
+%patch869 -p1
+%patch870 -p1
+%patch871 -p1
+%patch872 -p1
+%patch873 -p1
+%patch874 -p1
+%patch875 -p1
+%patch876 -p1
+%patch877 -p1
+%patch878 -p1
+%patch879 -p1
+%patch880 -p1
+%patch881 -p1
+%patch882 -p1
+%patch883 -p1
+%patch884 -p1
+%patch885 -p1
+%patch886 -p1
+%patch887 -p1
+%patch888 -p1
+%patch889 -p1
+%patch890 -p1
+%patch891 -p1
+%patch892 -p1
+%patch893 -p1
+%patch894 -p1
+%patch895 -p1
+%patch896 -p1
+%patch897 -p1
+%patch898 -p1
+%patch899 -p1
+%patch900 -p1
+%patch901 -p1
+%patch902 -p1
+%patch903 -p1
+%patch904 -p1
+%patch905 -p1
+%patch906 -p1
+%patch907 -p1
+%patch908 -p1
+%patch909 -p1
+%patch910 -p1
+%patch911 -p1
+%patch912 -p1
+%patch913 -p1
+%patch914 -p1
+%patch915 -p1
+%patch916 -p1
+%patch917 -p1
+%patch918 -p1
+%patch919 -p1
+%patch920 -p1
+%patch921 -p1
+%patch922 -p1
+%patch923 -p1
+%patch924 -p1
+%patch925 -p1
+%patch926 -p1
+%patch927 -p1
+%patch928 -p1
+%patch929 -p1
+%patch930 -p1
+%patch931 -p1
+%patch932 -p1
+%patch933 -p1
+%patch934 -p1
+%patch935 -p1
+%patch936 -p1
+%patch937 -p1
+%patch938 -p1
+%patch939 -p1
+%patch940 -p1
+%patch941 -p1
+%patch942 -p1
+%patch943 -p1
+%patch944 -p1
+%patch945 -p1
+%patch946 -p1
+%patch947 -p1
+%patch948 -p1
+%patch949 -p1
+%patch950 -p1
+%patch951 -p1
+%patch952 -p1
+%patch953 -p1
+%patch954 -p1
+%patch955 -p1
+%patch956 -p1
+%patch957 -p1
+%patch958 -p1
+%patch959 -p1
+%patch960 -p1
+%patch961 -p1
+%patch962 -p1
+%patch963 -p1
+%patch964 -p1
+%patch965 -p1
+%patch966 -p1
+%patch967 -p1
+%patch968 -p1
+%patch969 -p1
+%patch970 -p1
+%patch971 -p1
+%patch972 -p1
+%patch973 -p1
+%patch974 -p1
+%patch975 -p1
+%patch976 -p1
+%patch977 -p1
+%patch978 -p1
+%patch979 -p1
+%patch980 -p1
+%patch981 -p1
+%patch982 -p1
+%patch983 -p1
+%patch984 -p1
+%patch985 -p1
+%patch986 -p1
+%patch987 -p1
+%patch988 -p1
+%patch989 -p1
+%patch990 -p1
+%patch991 -p1
+%patch992 -p1
+%patch993 -p1
+%patch994 -p1
+%patch995 -p1
+%patch996 -p1
+%patch997 -p1
+%patch998 -p1
+%patch999 -p1
+%patch1000 -p1
+%patch1001 -p1
+%patch1002 -p1
+%patch1003 -p1
+%patch1004 -p1
+%patch1005 -p1
+%patch1006 -p1
+%patch1007 -p1
+%patch1008 -p1
+%patch1009 -p1
+%patch1010 -p1
+%patch1011 -p1
+%patch1012 -p1
+%patch1013 -p1
+%patch1014 -p1
+%patch1015 -p1
+%patch1016 -p1
+%patch1017 -p1
+%patch1018 -p1
+%patch1019 -p1
+%patch1020 -p1
+%patch1021 -p1
+%patch1022 -p1
+%patch1023 -p1
+%patch1024 -p1
+%patch1025 -p1
+%patch1026 -p1
+%patch1027 -p1
+%patch1028 -p1
+%patch1029 -p1
+%patch1030 -p1
+%patch1031 -p1
+%patch1032 -p1
+%patch1033 -p1
+%patch1034 -p1
+%patch1035 -p1
+%patch1036 -p1
+%patch1037 -p1
+%patch1038 -p1
+%patch1039 -p1
+%patch1040 -p1
+%patch1041 -p1
+%patch1042 -p1
+%patch1043 -p1
+%patch1044 -p1
+%patch1045 -p1
+%patch1046 -p1
+%patch1047 -p1
+%patch1048 -p1
+%patch1049 -p1
+%patch1050 -p1
+%patch1051 -p1
+%patch1052 -p1
+%patch1053 -p1
+%patch1054 -p1
+%patch1055 -p1
+%patch1056 -p1
+%patch1057 -p1
+%patch1058 -p1
+%patch1059 -p1
+%patch1060 -p1
+%patch1061 -p1
+%patch1062 -p1
+%patch1063 -p1
+%patch1064 -p1
+%patch1065 -p1
+%patch1066 -p1
+%patch1067 -p1
+%patch1068 -p1
+%patch1069 -p1
+%patch1070 -p1
+%patch1071 -p1
+%patch1072 -p1
+%patch1073 -p1
+%patch1074 -p1
+%patch1075 -p1
+%patch1076 -p1
+%patch1077 -p1
+%patch1078 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -1727,6 +3510,7 @@ dobuild() {
         --libexecdir=%{_libexecdir} \
         --with-pkgversion=%{pkgname}-%{version}-%{release} \
         --disable-strip \
+        --disable-qom-cast-debug \
         --extra-ldflags="$extraldflags -pie -Wl,-z,relro -Wl,-z,now" \
         --extra-cflags="%{optflags} -fPIE -DPIE" \
         --enable-trace-backend=dtrace \
@@ -1822,11 +3606,11 @@ dobuild --target-list="$buildarch"
 %define _udevdir %(pkg-config --variable=udevdir udev)/rules.d
 
 %if 0%{!?build_only_sub:1}
-    install -D -p -m 0644 %{SOURCE4} $RPM_BUILD_ROOT%{_libdir}/systemd/system/ksm.service
+    install -D -p -m 0644 %{SOURCE4} $RPM_BUILD_ROOT%{_unitdir}/ksm.service
     install -D -p -m 0644 %{SOURCE5} $RPM_BUILD_ROOT%{_sysconfdir}/sysconfig/ksm
-    install -D -p -m 0755 ksmctl $RPM_BUILD_ROOT%{_libdir}/systemd/ksmctl
+    install -D -p -m 0755 ksmctl $RPM_BUILD_ROOT%{_libexecdir}/ksmctl
 
-    install -D -p -m 0644 %{SOURCE7} $RPM_BUILD_ROOT%{_libdir}/systemd/system/ksmtuned.service
+    install -D -p -m 0644 %{SOURCE7} $RPM_BUILD_ROOT%{_unitdir}/ksmtuned.service
     install -D -p -m 0755 %{SOURCE8} $RPM_BUILD_ROOT%{_sbindir}/ksmtuned
     install -D -p -m 0644 %{SOURCE9} $RPM_BUILD_ROOT%{_sysconfdir}/ksmtuned.conf
 
@@ -1849,6 +3633,7 @@ dobuild --target-list="$buildarch"
     install %{SOURCE15} $RPM_BUILD_ROOT%{_datadir}/%{pkgname}/
     install %{SOURCE16} $RPM_BUILD_ROOT%{_datadir}/%{pkgname}/
     install %{SOURCE17} $RPM_BUILD_ROOT%{_datadir}/%{pkgname}/
+    install %{SOURCE20} $RPM_BUILD_ROOT%{_datadir}/%{pkgname}/
 
     install -m 0755 qemu-kvm $RPM_BUILD_ROOT%{_libexecdir}/
     install -m 0644 qemu-kvm.stp $RPM_BUILD_ROOT%{_datadir}/systemtap/tapset/
@@ -1857,7 +3642,7 @@ dobuild --target-list="$buildarch"
     rm $RPM_BUILD_ROOT%{_datadir}/systemtap/tapset/qemu-system-%{kvm_target}.stp
 
     mkdir -p $RPM_BUILD_ROOT%{qemudocdir}
-    install -p -m 0644 -t ${RPM_BUILD_ROOT}%{qemudocdir} Changelog README COPYING COPYING.LIB LICENSE
+    install -p -m 0644 -t ${RPM_BUILD_ROOT}%{qemudocdir} Changelog README COPYING COPYING.LIB LICENSE %{SOURCE19}
     mv ${RPM_BUILD_ROOT}%{_docdir}/qemu/qemu-doc.html $RPM_BUILD_ROOT%{qemudocdir}
     mv ${RPM_BUILD_ROOT}%{_docdir}/qemu/qemu-tech.html $RPM_BUILD_ROOT%{qemudocdir}
     mv ${RPM_BUILD_ROOT}%{_docdir}/qemu/qmp-commands.txt $RPM_BUILD_ROOT%{qemudocdir}
@@ -1890,7 +3675,7 @@ dobuild --target-list="$buildarch"
     # Provided by package vgabios
     rm -rf ${RPM_BUILD_ROOT}%{_datadir}/%{pkgname}/vgabios*bin
     # Provided by package seabios
-    rm -rf ${RPM_BUILD_ROOT}%{_datadir}/%{pkgname}/bios.bin
+    rm -rf ${RPM_BUILD_ROOT}%{_datadir}/%{pkgname}/bios*.bin
     # Provided by package sgabios
     rm -rf ${RPM_BUILD_ROOT}%{_datadir}/%{pkgname}/sgabios.bin
 
@@ -1917,6 +3702,7 @@ dobuild --target-list="$buildarch"
     rom_link ../seavgabios/vgabios-stdvga.bin vgabios-stdvga.bin
     rom_link ../seavgabios/vgabios-vmware.bin vgabios-vmware.bin
     rom_link ../seabios/bios.bin bios.bin
+    rom_link ../seabios/bios-256k.bin bios-256k.bin
     rom_link ../sgabios/sgabios.bin sgabios.bin
 %endif
 
@@ -1953,13 +3739,11 @@ dobuild --target-list="$buildarch"
 %if 0%{!?build_only_sub:1}
     # Install rules to use the bridge helper with libvirt's virbr0
     install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_sysconfdir}/%{pkgname}
-    chmod u+s $RPM_BUILD_ROOT%{_libexecdir}/qemu-bridge-helper
 %endif
 
-%if !%{rhev}
-    make %{?_smp_mflags} $buildldflags DESTDIR=$RPM_BUILD_ROOT install-libcacard
-    find $RPM_BUILD_ROOT -name "libcacard.so*" -exec chmod +x \{\} \;
-%endif
+make %{?_smp_mflags} $buildldflags DESTDIR=$RPM_BUILD_ROOT install-libcacard
+find $RPM_BUILD_ROOT -name "libcacard.so*" -exec chmod +x \{\} \;
+
 find $RPM_BUILD_ROOT -name '*.la' -or -name '*.a' | xargs rm -f
 
 %if 0%{?build_only_sub}
@@ -1977,19 +3761,6 @@ find $RPM_BUILD_ROOT -name '*.la' -or -name '*.a' | xargs rm -f
     chmod -x ${RPM_BUILD_ROOT}%{_mandir}/man8/*
 %endif
 
-%if %{rhev}
-    # Remove files unpackacked for rhev build
-    rm -rf ${RPM_BUILD_ROOT}%{_includedir}/cacard
-    rm -rf ${RPM_BUILD_ROOT}%{_bindir}/qemu-img
-    rm -rf ${RPM_BUILD_ROOT}%{_bindir}/qemu-io
-    rm -rf ${RPM_BUILD_ROOT}%{_bindir}/qemu-nbd
-    rm -rf ${RPM_BUILD_ROOT}%{_mandir}/man1/qemu-img.1*
-    rm -rf ${RPM_BUILD_ROOT}%{_mandir}/man8/qemu-nbd.8*
-    rm -rf ${RPM_BUILD_ROOT}%{_bindir}/vscclient
-    rm -rf ${RPM_BUILD_ROOT}%{_libdir}/libcacard.so*
-    rm -rf ${RPM_BUILD_ROOT}%{_libdir}/pkgconfig/libcacard.pc
-    rm -rf ${RPM_BUILD_ROOT}%{_bindir}/kvm_stat
-%endif
 
 %if 0%{!?build_only_sub:1}
 %check
@@ -2040,15 +3811,16 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
     %doc %{qemudocdir}/COPYING
     %doc %{qemudocdir}/COPYING.LIB
     %doc %{qemudocdir}/LICENSE
+    %doc %{qemudocdir}/README.rhel6-gpxe-source
     %dir %{_datadir}/%{pkgname}/
     %{_datadir}/%{pkgname}/keymaps/
     %{_mandir}/man1/%{pkgname}.1*
     %attr(4755, -, -) %{_libexecdir}/qemu-bridge-helper
     %config(noreplace) %{_sysconfdir}/sasl2/%{pkgname}.conf
-    %{_libdir}/systemd/system/ksm.service
-    %{_libdir}/systemd/ksmctl
+    %{_unitdir}/ksm.service
+    %{_libexecdir}/ksmctl
     %config(noreplace) %{_sysconfdir}/sysconfig/ksm
-    %{_libdir}/systemd/system/ksmtuned.service
+    %{_unitdir}/ksmtuned.service
     %{_sbindir}/ksmtuned
     %config(noreplace) %{_sysconfdir}/ksmtuned.conf
     %dir %{_sysconfdir}/%{pkgname}
@@ -2074,6 +3846,7 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
     %{_datadir}/%{pkgname}/acpi-dsdt.aml
     %{_datadir}/%{pkgname}/q35-acpi-dsdt.aml
     %{_datadir}/%{pkgname}/bios.bin
+    %{_datadir}/%{pkgname}/bios-256k.bin
     %{_datadir}/%{pkgname}/sgabios.bin
     %{_datadir}/%{pkgname}/linuxboot.bin
     %{_datadir}/%{pkgname}/multiboot.bin
@@ -2093,42 +3866,1021 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
     %{_datadir}/%{pkgname}/rhel6-pcnet.rom
     %{_datadir}/%{pkgname}/rhel6-rtl8139.rom
     %{_datadir}/%{pkgname}/rhel6-ne2k_pci.rom
+    %{_datadir}/%{pkgname}/rhel6-e1000.rom
     %config(noreplace) %{_sysconfdir}/%{pkgname}/target-x86_64.conf
     %{?kvm_files:}
     %{?qemu_kvm_files:}
 
-    %if !%{rhev}
-%files tools
-        %defattr(-,root,root,-)
-        %{_bindir}/kvm_stat
-    %endif
+%files -n qemu-kvm-tools%{?pkgsuffix}
+    %defattr(-,root,root,-)
+    %{_bindir}/kvm_stat
 %endif
 
-%if !%{rhev}
-%files -n qemu-img
-    %defattr(-,root,root)
-    %{_bindir}/qemu-img
-    %{_bindir}/qemu-io
-    %{_bindir}/qemu-nbd
-    %{_mandir}/man1/qemu-img.1*
-    %{_mandir}/man8/qemu-nbd.8*
+%files -n qemu-img%{?pkgsuffix}
+%defattr(-,root,root)
+%{_bindir}/qemu-img
+%{_bindir}/qemu-io
+%{_bindir}/qemu-nbd
+%{_mandir}/man1/qemu-img.1*
+%{_mandir}/man8/qemu-nbd.8*
 
-%files -n libcacard
-    %defattr(-,root,root,-)
-    %{_libdir}/libcacard.so.*
+%files -n libcacard%{?pkgsuffix}
+%defattr(-,root,root,-)
+%{_libdir}/libcacard.so.*
 
-%files -n libcacard-tools
-    %defattr(-,root,root,-)
-    %{_bindir}/vscclient
+%files -n libcacard-tools%{?pkgsuffix}
+%defattr(-,root,root,-)
+%{_bindir}/vscclient
 
-%files -n libcacard-devel
-    %defattr(-,root,root,-)
-    %{_includedir}/cacard
-    %{_libdir}/libcacard.so
-    %{_libdir}/pkgconfig/libcacard.pc
-%endif
+%files -n libcacard-devel%{?pkgsuffix}
+%defattr(-,root,root,-)
+%{_includedir}/cacard
+%{_libdir}/libcacard.so
+%{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
+* Wed Apr 02 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7
+- kvm-qcow2-fix-dangling-refcount-table-entry.patch [bz#1081793]
+- kvm-qcow2-link-all-L2-meta-updates-in-preallocate.patch [bz#1081393]
+- Resolves: bz#1081393
+  (qemu-img will prompt that 'leaked clusters were found' while creating images with '-o preallocation=metadata,cluster_size<=1024')
+- Resolves: bz#1081793
+  (qemu-img core dumped when creating a qcow2 image base on block device(iscsi or libiscsi))
+
+* Wed Mar 26 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-59.el7
+- kvm-qemu-iotests-add-.-check-cloop-support.patch [bz#1066691]
+- kvm-qemu-iotests-add-cloop-input-validation-tests.patch [bz#1066691]
+- kvm-block-cloop-validate-block_size-header-field-CVE-201.patch [bz#1079455]
+- kvm-block-cloop-prevent-offsets_size-integer-overflow-CV.patch [bz#1079320]
+- kvm-block-cloop-refuse-images-with-huge-offsets-arrays-C.patch [bz#1079455]
+- kvm-block-cloop-refuse-images-with-bogus-offsets-CVE-201.patch [bz#1079455]
+- kvm-size-off-by-one.patch [bz#1066691]
+- kvm-qemu-iotests-Support-for-bochs-format.patch [bz#1066691]
+- kvm-bochs-Unify-header-structs-and-make-them-QEMU_PACKED.patch [bz#1066691]
+- kvm-bochs-Use-unsigned-variables-for-offsets-and-sizes-C.patch [bz#1079339]
+- kvm-bochs-Check-catalog_size-header-field-CVE-2014-0143.patch [bz#1079320]
+- kvm-bochs-Check-extent_size-header-field-CVE-2014-0142.patch [bz#1079315]
+- kvm-bochs-Fix-bitmap-offset-calculation.patch [bz#1066691]
+- kvm-vpc-vhd-add-bounds-check-for-max_table_entries-and-b.patch [bz#1079455]
+- kvm-vpc-Validate-block-size-CVE-2014-0142.patch [bz#1079315]
+- kvm-vdi-add-bounds-checks-for-blocks_in_image-and-disk_s.patch [bz#1079455]
+- kvm-vhdx-Bounds-checking-for-block_size-and-logical_sect.patch [bz#1079346]
+- kvm-curl-check-data-size-before-memcpy-to-local-buffer.-.patch [bz#1079455]
+- kvm-qcow2-Check-header_length-CVE-2014-0144.patch [bz#1079455]
+- kvm-qcow2-Check-backing_file_offset-CVE-2014-0144.patch [bz#1079455]
+- kvm-qcow2-Check-refcount-table-size-CVE-2014-0144.patch [bz#1079455]
+- kvm-qcow2-Validate-refcount-table-offset.patch [bz#1066691]
+- kvm-qcow2-Validate-snapshot-table-offset-size-CVE-2014-0.patch [bz#1079455]
+- kvm-qcow2-Validate-active-L1-table-offset-and-size-CVE-2.patch [bz#1079455]
+- kvm-qcow2-Fix-backing-file-name-length-check.patch [bz#1066691]
+- kvm-qcow2-Don-t-rely-on-free_cluster_index-in-alloc_refc.patch [bz#1079339]
+- kvm-qcow2-Avoid-integer-overflow-in-get_refcount-CVE-201.patch [bz#1079320]
+- kvm-qcow2-Check-new-refcount-table-size-on-growth.patch [bz#1066691]
+- kvm-qcow2-Fix-types-in-qcow2_alloc_clusters-and-alloc_cl.patch [bz#1066691]
+- kvm-qcow2-Protect-against-some-integer-overflows-in-bdrv.patch [bz#1066691]
+- kvm-qcow2-Fix-new-L1-table-size-check-CVE-2014-0143.patch [bz#1079320]
+- kvm-dmg-coding-style-and-indentation-cleanup.patch [bz#1066691]
+- kvm-dmg-prevent-out-of-bounds-array-access-on-terminator.patch [bz#1066691]
+- kvm-dmg-drop-broken-bdrv_pread-loop.patch [bz#1066691]
+- kvm-dmg-use-appropriate-types-when-reading-chunks.patch [bz#1066691]
+- kvm-dmg-sanitize-chunk-length-and-sectorcount-CVE-2014-0.patch [bz#1079325]
+- kvm-dmg-use-uint64_t-consistently-for-sectors-and-length.patch [bz#1066691]
+- kvm-dmg-prevent-chunk-buffer-overflow-CVE-2014-0145.patch [bz#1079325]
+- kvm-block-vdi-bounds-check-qemu-io-tests.patch [bz#1066691]
+- kvm-block-Limit-request-size-CVE-2014-0143.patch [bz#1079320]
+- kvm-qcow2-Fix-copy_sectors-with-VM-state.patch [bz#1066691]
+- kvm-qcow2-Fix-NULL-dereference-in-qcow2_open-error-path-.patch [bz#1079333]
+- kvm-qcow2-Fix-L1-allocation-size-in-qcow2_snapshot_load_.patch [bz#1079325]
+- kvm-qcow2-Check-maximum-L1-size-in-qcow2_snapshot_load_t.patch [bz#1079320]
+- kvm-qcow2-Limit-snapshot-table-size.patch [bz#1066691]
+- kvm-parallels-Fix-catalog-size-integer-overflow-CVE-2014.patch [bz#1079320]
+- kvm-parallels-Sanity-check-for-s-tracks-CVE-2014-0142.patch [bz#1079315]
+- kvm-fix-machine-check-propagation.patch [bz#740107]
+- Resolves: bz#1066691
+  (qemu-kvm: include leftover patches from block layer security audit)
+- Resolves: bz#1079315
+  (CVE-2014-0142 qemu-kvm: qemu: crash by possible division by zero [rhel-7.0])
+- Resolves: bz#1079320
+  (CVE-2014-0143 qemu-kvm: Qemu: block: multiple integer overflow flaws [rhel-7.0])
+- Resolves: bz#1079325
+  (CVE-2014-0145 qemu-kvm: Qemu: prevent possible buffer overflows [rhel-7.0])
+- Resolves: bz#1079333
+  (CVE-2014-0146 qemu-kvm: Qemu: qcow2: NULL dereference in qcow2_open() error path [rhel-7.0])
+- Resolves: bz#1079339
+  (CVE-2014-0147 qemu-kvm: Qemu: block: possible crash due signed types or logic error [rhel-7.0])
+- Resolves: bz#1079346
+  (CVE-2014-0148 qemu-kvm: Qemu: vhdx: bounds checking for block_size and logical_sector_size [rhel-7.0])
+- Resolves: bz#1079455
+  (CVE-2014-0144 qemu-kvm: Qemu: block: missing input validation [rhel-7.0])
+- Resolves: bz#740107
+  ([Hitachi 7.0 FEAT]  KVM: MCA Recovery for KVM guest OS memory)
+
+* Wed Mar 26 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-58.el7
+- kvm-pc-Use-cpu64-rhel6-CPU-model-by-default-on-rhel6-mac.patch [bz#1080170]
+- kvm-target-i386-Copy-cpu64-rhel6-definition-into-qemu64.patch [bz#1078607 bz#1080170]
+- Resolves: bz#1080170
+  (intel 82576 VF not work in windows 2008 x86 - Code 12 [TestOnly])
+- Resolves: bz#1080170
+  (Default CPU model for rhel6.* machine-types is different from RHEL-6)
+
+* Fri Mar 21 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-57.el7
+- kvm-virtio-net-fix-guest-triggerable-buffer-overrun.patch [bz#1078308]
+- Resolves: bz#1078308
+  (EMBARGOED CVE-2014-0150 qemu: virtio-net: fix guest-triggerable buffer overrun [rhel-7.0])
+
+* Fri Mar 21 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-56.el7
+- kvm-configure-Fix-bugs-preventing-Ceph-inclusion.patch [bz#1078809]
+- Resolves: bz#1078809
+  (can not boot qemu-kvm-rhev with rbd image)
+
+* Wed Mar 19 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-55.el7
+- kvm-scsi-Change-scsi-sense-buf-size-to-252.patch [bz#1058173]
+- kvm-scsi-Fix-migration-of-scsi-sense-data.patch [bz#1058173]
+- Resolves: bz#1058173
+  (qemu-kvm core dump booting guest with scsi-generic disk attached when using built-in iscsi driver)
+
+* Wed Mar 19 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-54.el7
+- kvm-qdev-monitor-Set-properties-after-parent-is-assigned.patch [bz#1046248]
+- kvm-block-Update-image-size-in-bdrv_invalidate_cache.patch [bz#1048575]
+- kvm-qcow2-Keep-option-in-qcow2_invalidate_cache.patch [bz#1048575]
+- kvm-qcow2-Check-bs-drv-in-copy_sectors.patch [bz#1048575]
+- kvm-block-bs-drv-may-be-NULL-in-bdrv_debug_resume.patch [bz#1048575]
+- kvm-iotests-Test-corruption-during-COW-request.patch [bz#1048575]
+- Resolves: bz#1046248
+  (qemu-kvm crash when send "info qtree" after hot plug a device with invalid addr)
+- Resolves: bz#1048575
+  (Segmentation fault occurs after migrate guest(use scsi disk and add stress) to des machine)
+
+* Wed Mar 12 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-53.el7
+- kvm-dataplane-Fix-startup-race.patch [bz#1069541]
+- kvm-QMP-Relax-__com.redhat_drive_add-parameter-checking.patch [bz#1057471]
+- kvm-all-exit-in-case-max-vcpus-exceeded.patch [bz#993429]
+- kvm-block-gluster-code-movements-state-storage-changes.patch [bz#1031526]
+- kvm-block-gluster-add-reopen-support.patch [bz#1031526]
+- kvm-virtio-net-add-feature-bit-for-any-header-s-g.patch [bz#990989]
+- kvm-spec-Add-README.rhel6-gpxe-source.patch [bz#1073774]
+- kvm-pc-Add-RHEL6-e1000-gPXE-image.patch [bz#1073774]
+- kvm-loader-rename-in_ram-has_mr.patch [bz#1064018]
+- kvm-pc-avoid-duplicate-names-for-ROM-MRs.patch [bz#1064018]
+- kvm-qemu-img-convert-Fix-progress-output.patch [bz#1073728]
+- kvm-qemu-iotests-Test-progress-output-for-conversion.patch [bz#1073728]
+- kvm-iscsi-Use-bs-sg-for-everything-else-than-disks.patch [bz#1067784]
+- kvm-block-Fix-bs-request_alignment-assertion-for-bs-sg-1.patch [bz#1067784]
+- kvm-qemu_file-use-fwrite-correctly.patch [bz#1005103]
+- kvm-qemu_file-Fix-mismerge-of-use-fwrite-correctly.patch [bz#1005103]
+- Resolves: bz#1005103
+  (Migration should fail when migrate guest offline to a file which is specified to a readonly directory.)
+- Resolves: bz#1031526
+  (Can not commit snapshot when disk is using glusterfs:native backend)
+- Resolves: bz#1057471
+  (fail to do hot-plug with "discard = on" with "Invalid parameter 'discard'" error)
+- Resolves: bz#1064018
+  (abort from conflicting genroms)
+- Resolves: bz#1067784
+  (qemu-kvm: block.c:850: bdrv_open_common: Assertion `bs->request_alignment != 0' failed. Aborted (core dumped))
+- Resolves: bz#1069541
+  (Segmentation fault when boot guest with dataplane=on)
+- Resolves: bz#1073728
+  (progress bar doesn't display when converting with -p)
+- Resolves: bz#1073774
+  (e1000 ROM cause migrate fail  from RHEL6.5 host to RHEL7.0 host)
+- Resolves: bz#990989
+  (backport inline header virtio-net optimization)
+- Resolves: bz#993429
+  (kvm: test maximum number of vcpus supported (rhel7))
+
+* Wed Mar 05 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-52.el7
+- kvm-target-i386-Move-hyperv_-static-globals-to-X86CPU.patch [bz#1004773]
+- kvm-Fix-uninitialized-cpuid_data.patch [bz#1057173]
+- kvm-fix-coexistence-of-KVM-and-Hyper-V-leaves.patch [bz#1004773]
+- kvm-make-availability-of-Hyper-V-enlightenments-depe.patch [bz#1004773]
+- kvm-make-hyperv-hypercall-and-guest-os-id-MSRs-migra.patch [bz#1004773]
+- kvm-make-hyperv-vapic-assist-page-migratable.patch [bz#1004773]
+- kvm-target-i386-Convert-hv_relaxed-to-static-property.patch [bz#1057173]
+- kvm-target-i386-Convert-hv_vapic-to-static-property.patch [bz#1057173]
+- kvm-target-i386-Convert-hv_spinlocks-to-static-property.patch [bz#1057173]
+- kvm-target-i386-Convert-check-and-enforce-to-static-prop.patch [bz#1004773]
+- kvm-target-i386-Cleanup-foo-feature-handling.patch [bz#1057173]
+- kvm-add-support-for-hyper-v-timers.patch [bz#1057173]
+- Resolves: bz#1004773
+  (Hyper-V guest OS id and hypercall MSRs not migrated)
+- Resolves: bz#1057173
+  (KVM Hyper-V Enlightenment - New feature - hv-time (QEMU))
+
+* Wed Mar 05 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-51.el7
+- kvm-qmp-access-the-local-QemuOptsLists-for-drive-option.patch [bz#1026184]
+- kvm-qxl-add-sanity-check.patch [bz#751937]
+- kvm-Fix-two-XBZRLE-corruption-issues.patch [bz#1063417]
+- kvm-qdev-monitor-set-DeviceState-opts-before-calling-rea.patch [bz#1037956]
+- kvm-vfio-blacklist-loading-of-unstable-roms.patch [bz#1037956]
+- kvm-block-Set-block-filename-sizes-to-PATH_MAX-instead-o.patch [bz#1072339]
+- Resolves: bz#1026184
+  (QMP: querying -drive option returns a NULL parameter list)
+- Resolves: bz#1037956
+  (bnx2x: boot one guest to do vfio-pci with all PFs assigned in same group meet QEMU segmentation fault (Broadcom BCM57810 card))
+- Resolves: bz#1063417
+  (google stressapptest vs Migration)
+- Resolves: bz#1072339
+  (RHEV: Cannot start VMs that have more than 23 snapshots.)
+- Resolves: bz#751937
+  (qxl triggers assert during iofuzz test)
+
+* Wed Feb 26 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-50.el7
+- kvm-mempath-prefault-fix-off-by-one-error.patch [bz#1069039]
+- kvm-qemu-option-has_help_option-and-is_valid_option_list.patch [bz#1065873]
+- kvm-qemu-img-create-Support-multiple-o-options.patch [bz#1065873]
+- kvm-qemu-img-convert-Support-multiple-o-options.patch [bz#1065873]
+- kvm-qemu-img-amend-Support-multiple-o-options.patch [bz#1065873]
+- kvm-qemu-img-Allow-o-help-with-incomplete-argument-list.patch [bz#1065873]
+- kvm-qemu-iotests-Check-qemu-img-command-line-parsing.patch [bz#1065873]
+- Resolves: bz#1065873
+  (qemu-img silently ignores options with multiple -o parameters)
+- Resolves: bz#1069039
+  (-mem-prealloc option behaviour is opposite to expected)
+
+* Wed Feb 19 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-49.el7
+- kvm-xhci-add-support-for-suspend-resume.patch [bz#1012365]
+- kvm-qcow2-remove-n_start-and-n_end-of-qcow2_alloc_cluste.patch [bz#1049176]
+- kvm-qcow2-fix-offset-overflow-in-qcow2_alloc_clusters_at.patch [bz#1049176]
+- kvm-qcow2-check-for-NULL-l2meta.patch [bz#1055848]
+- kvm-qemu-iotests-add-test-for-qcow2-preallocation-with-d.patch [bz#1055848]
+- Resolves: bz#1012365
+  (xhci usb storage lost in guest after wakeup from S3)
+- Resolves: bz#1049176
+  (qemu-img core dump when using "-o preallocation=metadata,cluster_size=2048k" to create image of libiscsi lun)
+- Resolves: bz#1055848
+  (qemu-img core dumped when cluster size is larger than the default value with opreallocation=metadata specified)
+
+* Mon Feb 17 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-48.el7
+- kvm-spec-disable-qom-cast-debug.patch [bz#1063942]
+- kvm-fix-guest-physical-bits-to-match-host-to-go-beyond-1.patch [bz#989677]
+- kvm-monitor-Cleanup-mon-outbuf-on-write-error.patch [bz#1065225]
+- Resolves: bz#1063942
+  (configure qemu-kvm with --disable-qom-cast-debug)
+- Resolves: bz#1065225
+  (QMP socket breaks on unexpected close)
+- Resolves: bz#989677
+  ([HP 7.0 FEAT]: Increase KVM guest supported memory to 4TiB)
+
+* Wed Feb 12 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-47.el7
+- kvm-seccomp-add-mkdir-and-fchmod-to-the-whitelist.patch [bz#1026314]
+- kvm-seccomp-add-some-basic-shared-memory-syscalls-to-the.patch [bz#1026314]
+- kvm-scsi-Support-TEST-UNIT-READY-in-the-dummy-LUN0.patch [bz#1004143]
+- kvm-usb-add-vendor-request-defines.patch [bz#1039530]
+- kvm-usb-move-usb_-hi-lo-helpers-to-header-file.patch [bz#1039530]
+- kvm-usb-add-support-for-microsoft-os-descriptors.patch [bz#1039530]
+- kvm-usb-add-microsoft-os-descriptors-compat-property.patch [bz#1039530]
+- kvm-usb-hid-add-microsoft-os-descriptor-support.patch [bz#1039530]
+- kvm-configure-add-option-to-disable-fstack-protect.patch [bz#1044182]
+- kvm-exec-always-use-MADV_DONTFORK.patch [bz#1004197]
+- kvm-pc-Save-size-of-RAM-below-4GB.patch [bz#1048080]
+- kvm-acpi-Fix-PCI-hole-handling-on-build_srat.patch [bz#1048080]
+- kvm-Add-check-for-cache-size-smaller-than-page-size.patch [bz#1017096]
+- kvm-XBZRLE-cache-size-should-not-be-larger-than-guest-me.patch [bz#1047448]
+- kvm-Don-t-abort-on-out-of-memory-when-creating-page-cach.patch [bz#1047448]
+- kvm-Don-t-abort-on-memory-allocation-error.patch [bz#1047448]
+- kvm-Set-xbzrle-buffers-to-NULL-after-freeing-them-to-avo.patch [bz#1038540]
+- kvm-migration-fix-free-XBZRLE-decoded_buf-wrong.patch [bz#1038540]
+- kvm-block-resize-backing-file-image-during-offline-commi.patch [bz#1047254]
+- kvm-block-resize-backing-image-during-active-layer-commi.patch [bz#1047254]
+- kvm-block-update-block-commit-documentation-regarding-im.patch [bz#1047254]
+- kvm-block-Fix-bdrv_commit-return-value.patch [bz#1047254]
+- kvm-block-remove-QED-.bdrv_make_empty-implementation.patch [bz#1047254]
+- kvm-block-remove-qcow2-.bdrv_make_empty-implementation.patch [bz#1047254]
+- kvm-qemu-progress-Drop-unused-include.patch [bz#997878]
+- kvm-qemu-progress-Fix-progress-printing-on-SIGUSR1.patch [bz#997878]
+- kvm-Documentation-qemu-img-Mention-SIGUSR1-progress-repo.patch [bz#997878]
+- Resolves: bz#1004143
+  ("test unit ready failed" on LUN 0 delays boot when a virtio-scsi target does not have any disk on LUN 0)
+- Resolves: bz#1004197
+  (Cannot hot-plug nic in windows VM when the vmem is larger)
+- Resolves: bz#1017096
+  (Fail to migrate while the size of migrate-compcache less then 4096)
+- Resolves: bz#1026314
+  (qemu-kvm hang when use '-sandbox on'+'vnc'+'hda')
+- Resolves: bz#1038540
+  (qemu-kvm aborted while cancel migration then restart it (with page delta compression))
+- Resolves: bz#1039530
+  (add support for microsoft os descriptors)
+- Resolves: bz#1044182
+  (Relax qemu-kvm stack protection to -fstack-protector-strong)
+- Resolves: bz#1047254
+  (qemu-img failed to commit image)
+- Resolves: bz#1047448
+  (qemu-kvm core  dump in src host when do migration with "migrate_set_capability xbzrle on and migrate_set_cache_size 10000G")
+- Resolves: bz#1048080
+  (Qemu-kvm NUMA emulation failed)
+- Resolves: bz#997878
+  (Kill -SIGUSR1 `pidof qemu-img convert` can not get progress of qemu-img)
+
+* Wed Feb 12 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-46.el7
+- kvm-block-fix-backing-file-segfault.patch [bz#748906]
+- kvm-block-Move-initialisation-of-BlockLimits-to-bdrv_ref.patch [bz#748906]
+- kvm-raw-Fix-BlockLimits-passthrough.patch [bz#748906]
+- kvm-block-Inherit-opt_transfer_length.patch [bz#748906]
+- kvm-block-Update-BlockLimits-when-they-might-have-change.patch [bz#748906]
+- kvm-qemu_memalign-Allow-small-alignments.patch [bz#748906]
+- kvm-block-Detect-unaligned-length-in-bdrv_qiov_is_aligne.patch [bz#748906]
+- kvm-block-Don-t-use-guest-sector-size-for-qemu_blockalig.patch [bz#748906]
+- kvm-block-rename-buffer_alignment-to-guest_block_size.patch [bz#748906]
+- kvm-raw-Probe-required-direct-I-O-alignment.patch [bz#748906]
+- kvm-block-Introduce-bdrv_aligned_preadv.patch [bz#748906]
+- kvm-block-Introduce-bdrv_co_do_preadv.patch [bz#748906]
+- kvm-block-Introduce-bdrv_aligned_pwritev.patch [bz#748906]
+- kvm-block-write-Handle-COR-dependency-after-I-O-throttli.patch [bz#748906]
+- kvm-block-Introduce-bdrv_co_do_pwritev.patch [bz#748906]
+- kvm-block-Switch-BdrvTrackedRequest-to-byte-granularity.patch [bz#748906]
+- kvm-block-Allow-waiting-for-overlapping-requests-between.patch [bz#748906]
+- kvm-block-use-DIV_ROUND_UP-in-bdrv_co_do_readv.patch [bz#748906]
+- kvm-block-Make-zero-after-EOF-work-with-larger-alignment.patch [bz#748906]
+- kvm-block-Generalise-and-optimise-COR-serialisation.patch [bz#748906]
+- kvm-block-Make-overlap-range-for-serialisation-dynamic.patch [bz#748906]
+- kvm-block-Fix-32-bit-truncation-in-mark_request_serialis.patch [bz#748906]
+- kvm-block-Allow-wait_serialising_requests-at-any-point.patch [bz#748906]
+- kvm-block-Align-requests-in-bdrv_co_do_pwritev.patch [bz#748906]
+- kvm-lock-Fix-memory-leaks-in-bdrv_co_do_pwritev.patch [bz#748906]
+- kvm-block-Assert-serialisation-assumptions-in-pwritev.patch [bz#748906]
+- kvm-block-Change-coroutine-wrapper-to-byte-granularity.patch [bz#748906]
+- kvm-block-Make-bdrv_pread-a-bdrv_prwv_co-wrapper.patch [bz#748906]
+- kvm-block-Make-bdrv_pwrite-a-bdrv_prwv_co-wrapper.patch [bz#748906]
+- kvm-iscsi-Set-bs-request_alignment.patch [bz#748906]
+- kvm-blkdebug-Make-required-alignment-configurable.patch [bz#748906]
+- kvm-blkdebug-Don-t-leak-bs-file-on-failure.patch [bz#748906]
+- kvm-qemu-io-New-command-sleep.patch [bz#748906]
+- kvm-qemu-iotests-Filter-out-qemu-io-prompt.patch [bz#748906]
+- kvm-qemu-iotests-Test-pwritev-RMW-logic.patch [bz#748906]
+- kvm-block-bdrv_aligned_pwritev-Assert-overlap-range.patch [bz#748906]
+- kvm-block-Don-t-call-ROUND_UP-with-negative-values.patch [bz#748906]
+- Resolves: bz#748906
+  (qemu fails on disk with 4k sectors and cache=off)
+
+* Wed Feb 05 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-45.el7
+- kvm-vfio-pci-Fail-initfn-on-DMA-mapping-errors.patch [bz#1044815]
+- kvm-vfio-Destroy-memory-regions.patch [bz#1052030]
+- kvm-docs-qcow2-compat-1.1-is-now-the-default.patch [bz#1048092]
+- kvm-hda-codec-disable-streams-on-reset.patch [bz#947812]
+- kvm-QEMUBH-make-AioContext-s-bh-re-entrant.patch [bz#1009297]
+- kvm-qxl-replace-pipe-signaling-with-bottom-half.patch [bz#1009297]
+- Resolves: bz#1009297
+  (RHEL7.0 guest gui can not be used in dest host after migration)
+- Resolves: bz#1044815
+  (vfio initfn succeeds even if IOMMU mappings fail)
+- Resolves: bz#1048092
+  (manpage of qemu-img contains error statement about compat option)
+- Resolves: bz#1052030
+  (src qemu-kvm core dump after hotplug/unhotplug GPU device and do local migration)
+- Resolves: bz#947812
+  (There's a shot voice after  'system_reset'  during playing music inside rhel6 guest w/ intel-hda device)
+
+* Wed Jan 29 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-44.el7
+- kvm-Partially-revert-rhel-Drop-cfi.pflash01-and-isa-ide-.patch [bz#1032346]
+- kvm-Revert-pc-Disable-the-use-flash-device-for-BIOS-unle.patch [bz#1032346]
+- kvm-memory-Replace-open-coded-memory_region_is_romd.patch [bz#1032346]
+- kvm-memory-Rename-readable-flag-to-romd_mode.patch [bz#1032346]
+- kvm-isapc-Fix-non-KVM-qemu-boot-read-write-memory-for-is.patch [bz#1032346]
+- kvm-add-kvm_readonly_mem_enabled.patch [bz#1032346]
+- kvm-support-using-KVM_MEM_READONLY-flag-for-regions.patch [bz#1032346]
+- kvm-pc_sysfw-allow-flash-pflash-memory-to-be-used-with-K.patch [bz#1032346]
+- kvm-fix-double-free-the-memslot-in-kvm_set_phys_mem.patch [bz#1032346]
+- kvm-sysfw-remove-read-only-pc_sysfw_flash_vs_rom_bug_com.patch [bz#1032346]
+- kvm-pc_sysfw-remove-the-rom_only-property.patch [bz#1032346]
+- kvm-pc_sysfw-do-not-make-it-a-device-anymore.patch [bz#1032346]
+- kvm-hw-i386-pc_sysfw-support-two-flash-drives.patch [bz#1032346]
+- kvm-i440fx-test-qtest_start-should-be-paired-with-qtest_.patch [bz#1032346]
+- kvm-i440fx-test-give-each-GTest-case-its-own-qtest.patch [bz#1032346]
+- kvm-i440fx-test-generate-temporary-firmware-blob.patch [bz#1032346]
+- kvm-i440fx-test-verify-firmware-under-4G-and-1M-both-bio.patch [bz#1032346]
+- kvm-piix-fix-32bit-pci-hole.patch [bz#1032346]
+- kvm-qapi-Add-backing-to-BlockStats.patch [bz#1041564]
+- kvm-pc-Disable-RDTSCP-unconditionally-on-rhel6.-machine-.patch [bz#918907]
+- kvm-pc-Disable-RDTSCP-on-AMD-CPU-models.patch [bz#1056428 bz#874400]
+- kvm-block-add-.bdrv_reopen_prepare-stub-for-iscsi.patch [bz#1030301]
+- Resolves: bz#1030301
+  (qemu-img can not merge live snapshot to backing file(r/w backing file via libiscsi))
+- Resolves: bz#1032346
+  (basic OVMF support (non-volatile UEFI variables in flash, and fixup for ACPI tables))
+- Resolves: bz#1041564
+  ([NFR] qemu: Returning the watermark for all the images opened for writing)
+- Resolves: bz#1056428
+  ("rdtscp" flag defined on Opteron_G5 model and cann't be exposed to guest)
+- Resolves: bz#874400
+  ("rdtscp" flag defined on Opteron_G5 model and cann't be exposed to guest)
+- Resolves: bz#918907
+  (provide backwards-compatible RHEL specific machine types in QEMU - CPU features)
+
+* Mon Jan 27 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-43.el7
+- kvm-piix-gigabyte-alignment-for-ram.patch [bz#1026548]
+- kvm-pc_piix-document-gigabyte_align.patch [bz#1026548]
+- kvm-q35-gigabyle-alignment-for-ram.patch [bz#1026548]
+- kvm-virtio-bus-remove-vdev-field.patch [bz#983344]
+- kvm-virtio-pci-remove-vdev-field.patch [bz#983344]
+- kvm-virtio-bus-cleanup-plug-unplug-interface.patch [bz#983344]
+- kvm-virtio-blk-switch-exit-callback-to-VirtioDeviceClass.patch [bz#983344]
+- kvm-virtio-serial-switch-exit-callback-to-VirtioDeviceCl.patch [bz#983344]
+- kvm-virtio-net-switch-exit-callback-to-VirtioDeviceClass.patch [bz#983344]
+- kvm-virtio-scsi-switch-exit-callback-to-VirtioDeviceClas.patch [bz#983344]
+- kvm-virtio-balloon-switch-exit-callback-to-VirtioDeviceC.patch [bz#983344]
+- kvm-virtio-rng-switch-exit-callback-to-VirtioDeviceClass.patch [bz#983344]
+- kvm-virtio-pci-add-device_unplugged-callback.patch [bz#983344]
+- kvm-block-use-correct-filename-for-error-report.patch [bz#1051438]
+- Resolves: bz#1026548
+  (i386: pc: align gpa<->hpa on 1GB boundary)
+- Resolves: bz#1051438
+  (Error message contains garbled characters when unable to open image due to bad permissions (permission denied).)
+- Resolves: bz#983344
+  (QEMU core dump and host will reboot when do hot-unplug a virtio-blk disk which use  the switch behind switch)
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 10:1.5.3-42
+- Mass rebuild 2014-01-24
+
+* Wed Jan 22 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-41.el7
+- kvm-help-add-id-suboption-to-iscsi.patch [bz#1019221]
+- kvm-scsi-disk-add-UNMAP-limits-to-block-limits-VPD-page.patch [bz#1037503]
+- kvm-qdev-Fix-32-bit-compilation-in-print_size.patch [bz#1034876]
+- kvm-qdev-Use-clz-in-print_size.patch [bz#1034876]
+- Resolves: bz#1019221
+  (Iscsi miss id sub-option in help output)
+- Resolves: bz#1034876
+  (export acpi tables to guests)
+- Resolves: bz#1037503
+  (fix thin provisioning support for block device backends)
+
+* Wed Jan 22 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-40.el7
+- kvm-avoid-a-bogus-COMPLETED-CANCELLED-transition.patch [bz#1053699]
+- kvm-introduce-MIG_STATE_CANCELLING-state.patch [bz#1053699]
+- kvm-vvfat-use-bdrv_new-to-allocate-BlockDriverState.patch [bz#1041301]
+- kvm-block-implement-reference-count-for-BlockDriverState.patch [bz#1041301]
+- kvm-block-make-bdrv_delete-static.patch [bz#1041301]
+- kvm-migration-omit-drive-ref-as-we-have-bdrv_ref-now.patch [bz#1041301]
+- kvm-xen_disk-simplify-blk_disconnect-with-refcnt.patch [bz#1041301]
+- kvm-nbd-use-BlockDriverState-refcnt.patch [bz#1041301]
+- kvm-block-use-BDS-ref-for-block-jobs.patch [bz#1041301]
+- kvm-block-Make-BlockJobTypes-const.patch [bz#1041301]
+- kvm-blockjob-rename-BlockJobType-to-BlockJobDriver.patch [bz#1041301]
+- kvm-qapi-Introduce-enum-BlockJobType.patch [bz#1041301]
+- kvm-qapi-make-use-of-new-BlockJobType.patch [bz#1041301]
+- kvm-mirror-Don-t-close-target.patch [bz#1041301]
+- kvm-mirror-Move-base-to-MirrorBlockJob.patch [bz#1041301]
+- kvm-block-Add-commit_active_start.patch [bz#1041301]
+- kvm-commit-Support-commit-active-layer.patch [bz#1041301]
+- kvm-qemu-iotests-prefill-some-data-to-test-image.patch [bz#1041301]
+- kvm-qemu-iotests-Update-test-cases-for-commit-active.patch [bz#1041301]
+- kvm-commit-Remove-unused-check.patch [bz#1041301]
+- kvm-blockdev-use-bdrv_getlength-in-qmp_drive_mirror.patch [bz#921890]
+- kvm-qemu-iotests-make-assert_no_active_block_jobs-common.patch [bz#921890]
+- kvm-block-drive-mirror-Check-for-NULL-backing_hd.patch [bz#921890]
+- kvm-qemu-iotests-Extend-041-for-unbacked-mirroring.patch [bz#921890]
+- kvm-qapi-schema-Update-description-for-NewImageMode.patch [bz#921890]
+- kvm-block-drive-mirror-Reuse-backing-HD-for-sync-none.patch [bz#921890]
+- kvm-qemu-iotests-Fix-test-041.patch [bz#921890]
+- kvm-scsi-bus-fix-transfer-length-and-direction-for-VERIF.patch [bz#1035644]
+- kvm-scsi-disk-fix-VERIFY-emulation.patch [bz#1035644]
+- kvm-block-ensure-bdrv_drain_all-works-during-bdrv_delete.patch [bz#1041301]
+- kvm-use-recommended-max-vcpu-count.patch [bz#998708]
+- kvm-pc-Create-pc_compat_rhel-functions.patch [bz#1049706]
+- kvm-pc-Enable-x2apic-by-default-on-more-recent-CPU-model.patch [bz#1049706]
+- kvm-Build-all-subpackages-for-RHEV.patch [bz#1007204]
+- Resolves: bz#1007204
+  (qemu-img-rhev  qemu-kvm-rhev-tools are not built for qemu-kvm-1.5.3-3.el7)
+- Resolves: bz#1035644
+  (rhel7.0host + windows guest + virtio-win + 'chkdsk' in the guest gives qemu assertion in scsi_dma_complete)
+- Resolves: bz#1041301
+  (live snapshot merge (commit) of the active layer)
+- Resolves: bz#1049706
+  (MIss CPUID_EXT_X2APIC in Westmere cpu model)
+- Resolves: bz#1053699
+  (Backport Cancelled race condition fixes)
+- Resolves: bz#921890
+  (Core dump when block mirror with "sync" is "none" and mode is "absolute-paths")
+- Resolves: bz#998708
+  (qemu-kvm: maximum vcpu should be recommended maximum)
+
+* Tue Jan 21 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-39.el7
+- kvm-Revert-qdev-monitor-Fix-crash-when-device_add-is-cal.patch [bz#669524]
+- kvm-Revert-qdev-Do-not-let-the-user-try-to-device_add-wh.patch [bz#669524]
+- kvm-qdev-monitor-Clean-up-qdev_device_add-variable-namin.patch [bz#669524]
+- kvm-qdev-monitor-Fix-crash-when-device_add-is-called.2.patch.patch [bz#669524]
+- kvm-qdev-monitor-Avoid-qdev-as-variable-name.patch [bz#669524]
+- kvm-qdev-monitor-Inline-qdev_init-for-device_add.patch [bz#669524]
+- kvm-qdev-Do-not-let-the-user-try-to-device_add-when-it.2.patch.patch [bz#669524]
+- kvm-qdev-monitor-Avoid-device_add-crashing-on-non-device.patch [bz#669524]
+- kvm-qdev-monitor-Improve-error-message-for-device-nonexi.patch [bz#669524]
+- kvm-exec-change-well-known-physical-sections-to-macros.patch [bz#1003535]
+- kvm-exec-separate-sections-and-nodes-per-address-space.patch [bz#1003535]
+- Resolves: bz#1003535
+  (qemu-kvm core dump when boot vm with more than 32 virtio disks/nics)
+- Resolves: bz#669524
+  (Confusing error message from -device <unknown dev>)
+
+* Fri Jan 17 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-38.el7
+- kvm-intel-hda-fix-position-buffer.patch [bz#947785]
+- kvm-The-calculation-of-bytes_xfer-in-qemu_put_buffer-is-.patch [bz#1003467]
+- kvm-migration-Fix-rate-limit.patch [bz#1003467]
+- kvm-audio-honor-QEMU_AUDIO_TIMER_PERIOD-instead-of-wakin.patch [bz#1017636]
+- kvm-audio-Lower-default-wakeup-rate-to-100-times-second.patch [bz#1017636]
+- kvm-audio-adjust-pulse-to-100Hz-wakeup-rate.patch [bz#1017636]
+- kvm-pc-Fix-rhel6.-3dnow-3dnowext-compat-bits.patch [bz#918907]
+- kvm-add-firmware-to-machine-options.patch [bz#1038603]
+- kvm-switch-rhel7-machine-types-to-big-bios.patch [bz#1038603]
+- kvm-add-bios-256k.bin-from-seabios-bin-1.7.2.2-10.el7.no.patch [bz#1038603]
+- kvm-pci-fix-pci-bridge-fw-path.patch [bz#1034518]
+- kvm-hw-cannot_instantiate_with_device_add_yet-due-to-poi.patch [bz#1031098]
+- kvm-qdev-Document-that-pointer-properties-kill-device_ad.patch [bz#1031098]
+- kvm-Add-back-no-hpet-but-ignore-it.patch [bz#1044742]
+- Resolves: bz#1003467
+  (Backport migration fixes from post qemu 1.6)
+- Resolves: bz#1017636
+  (PATCH: fix qemu using 50% host cpu when audio is playing)
+- Resolves: bz#1031098
+  (Disable device smbus-eeprom)
+- Resolves: bz#1034518
+  (boot order wrong with q35)
+- Resolves: bz#1038603
+  (make seabios 256k for rhel7 machine types)
+- Resolves: bz#1044742
+  (Cannot create guest on remote RHEL7 host using F20 virt-manager, libvirt's qemu -no-hpet detection is broken)
+- Resolves: bz#918907
+  (provide backwards-compatible RHEL specific machine types in QEMU - CPU features)
+- Resolves: bz#947785
+  (In rhel6.4 guest  sound recorder doesn't work when  playing audio)
+
+* Wed Jan 15 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-37.el7
+- kvm-bitmap-use-long-as-index.patch [bz#997559]
+- kvm-memory-cpu_physical_memory_set_dirty_flags-result-is.patch [bz#997559]
+- kvm-memory-cpu_physical_memory_set_dirty_range-return-vo.patch [bz#997559]
+- kvm-exec-use-accessor-function-to-know-if-memory-is-dirt.patch [bz#997559]
+- kvm-memory-create-function-to-set-a-single-dirty-bit.patch [bz#997559]
+- kvm-exec-drop-useless-if.patch [bz#997559]
+- kvm-exec-create-function-to-get-a-single-dirty-bit.patch [bz#997559]
+- kvm-memory-make-cpu_physical_memory_is_dirty-return-bool.patch [bz#997559]
+- kvm-memory-all-users-of-cpu_physical_memory_get_dirty-us.patch [bz#997559]
+- kvm-memory-set-single-dirty-flags-when-possible.patch [bz#997559]
+- kvm-memory-cpu_physical_memory_set_dirty_range-always-di.patch [bz#997559]
+- kvm-memory-cpu_physical_memory_mask_dirty_range-always-c.patch [bz#997559]
+- kvm-memory-use-bit-2-for-migration.patch [bz#997559]
+- kvm-memory-make-sure-that-client-is-always-inside-range.patch [bz#997559]
+- kvm-memory-only-resize-dirty-bitmap-when-memory-size-inc.patch [bz#997559]
+- kvm-memory-cpu_physical_memory_clear_dirty_flag-result-i.patch [bz#997559]
+- kvm-bitmap-Add-bitmap_zero_extend-operation.patch [bz#997559]
+- kvm-memory-split-dirty-bitmap-into-three.patch [bz#997559]
+- kvm-memory-unfold-cpu_physical_memory_clear_dirty_flag-i.patch [bz#997559]
+- kvm-memory-unfold-cpu_physical_memory_set_dirty-in-its-o.patch [bz#997559]
+- kvm-memory-unfold-cpu_physical_memory_set_dirty_flag.patch [bz#997559]
+- kvm-memory-make-cpu_physical_memory_get_dirty-the-main-f.patch [bz#997559]
+- kvm-memory-cpu_physical_memory_get_dirty-is-used-as-retu.patch [bz#997559]
+- kvm-memory-s-mask-clear-cpu_physical_memory_mask_dirty_r.patch [bz#997559]
+- kvm-memory-use-find_next_bit-to-find-dirty-bits.patch [bz#997559]
+- kvm-memory-cpu_physical_memory_set_dirty_range-now-uses-.patch [bz#997559]
+- kvm-memory-cpu_physical_memory_clear_dirty_range-now-use.patch [bz#997559]
+- kvm-memory-s-dirty-clean-in-cpu_physical_memory_is_dirty.patch [bz#997559]
+- kvm-memory-make-cpu_physical_memory_reset_dirty-take-a-l.patch [bz#997559]
+- kvm-exec-Remove-unused-global-variable-phys_ram_fd.patch [bz#997559]
+- kvm-memory-cpu_physical_memory_set_dirty_tracking-should.patch [bz#997559]
+- kvm-memory-move-private-types-to-exec.c.patch [bz#997559]
+- kvm-memory-split-cpu_physical_memory_-functions-to-its-o.patch [bz#997559]
+- kvm-memory-unfold-memory_region_test_and_clear.patch [bz#997559]
+- kvm-use-directly-cpu_physical_memory_-api-for-tracki.patch [bz#997559]
+- kvm-refactor-start-address-calculation.patch [bz#997559]
+- kvm-memory-move-bitmap-synchronization-to-its-own-functi.patch [bz#997559]
+- kvm-memory-syncronize-kvm-bitmap-using-bitmaps-operation.patch [bz#997559]
+- kvm-ram-split-function-that-synchronizes-a-range.patch [bz#997559]
+- kvm-migration-synchronize-memory-bitmap-64bits-at-a-time.patch [bz#997559]
+- Resolves: bz#997559
+  (Improve live migration bitmap handling)
+
+* Tue Jan 14 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-36.el7
+- kvm-Add-support-statement-to-help-output.patch [bz#972773]
+- kvm-__com.redhat_qxl_screendump-add-docs.patch [bz#903910]
+- kvm-vl-Round-memory-sizes-below-2MiB-up-to-2MiB.patch [bz#999836]
+- kvm-seccomp-exit-if-seccomp_init-fails.patch [bz#1044845]
+- kvm-redhat-qemu-kvm.spec-require-python-for-build.patch [bz#1034876]
+- kvm-redhat-qemu-kvm.spec-require-iasl.patch [bz#1034876]
+- kvm-configure-make-iasl-option-actually-work.patch [bz#1034876]
+- kvm-redhat-qemu-kvm.spec-add-cpp-as-build-dependency.patch [bz#1034876]
+- kvm-acpi-build-disable-with-no-acpi.patch [bz#1045386]
+- kvm-ehci-implement-port-wakeup.patch [bz#1039513]
+- kvm-qdev-monitor-Fix-crash-when-device_add-is-called-wit.patch [bz#1026712 bz#1046007]
+- kvm-block-vhdx-improve-error-message-and-.bdrv_check-imp.patch [bz#1035001]
+- kvm-docs-updated-qemu-img-man-page-and-qemu-doc-to-refle.patch [bz#1017650]
+- kvm-enable-pvticketlocks-by-default.patch [bz#1052340]
+- kvm-fix-boot-strict-regressed-in-commit-6ef4716.patch [bz#997817]
+- kvm-vl-make-boot_strict-variable-static-not-used-outside.patch [bz#997817]
+- Resolves: bz#1017650
+  (need to update qemu-img man pages on "VHDX" format)
+- Resolves: bz#1026712
+  (Qemu core dumpd when boot guest with driver name as "virtio-pci")
+- Resolves: bz#1034876
+  (export acpi tables to guests)
+- Resolves: bz#1035001
+  (VHDX: journal log should not be replayed by default, but rather via qemu-img check -r all)
+- Resolves: bz#1039513
+  (backport remote wakeup for ehci)
+- Resolves: bz#1044845
+  (QEMU seccomp sandbox - exit if seccomp_init() fails)
+- Resolves: bz#1045386
+  (qemu-kvm: hw/i386/acpi-build.c:135: acpi_get_pm_info: Assertion `obj' failed.)
+- Resolves: bz#1046007
+  (qemu-kvm aborted when hot plug PCI device to guest with romfile and rombar=0)
+- Resolves: bz#1052340
+  (pvticketlocks: default on)
+- Resolves: bz#903910
+  (RHEL7 does not have equivalent functionality for __com.redhat_qxl_screendump)
+- Resolves: bz#972773
+  (RHEL7: Clarify support statement in KVM help)
+- Resolves: bz#997817
+  (-boot order and -boot once regressed since RHEL-6)
+- Resolves: bz#999836
+  (-m 1 crashes)
+
+* Thu Jan 09 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-35.el7
+- kvm-option-Add-assigned-flag-to-QEMUOptionParameter.patch [bz#1033490]
+- kvm-qcow2-refcount-Snapshot-update-for-zero-clusters.patch [bz#1033490]
+- kvm-qemu-iotests-Snapshotting-zero-clusters.patch [bz#1033490]
+- kvm-block-Image-file-option-amendment.patch [bz#1033490]
+- kvm-qcow2-cache-Empty-cache.patch [bz#1033490]
+- kvm-qcow2-cluster-Expand-zero-clusters.patch [bz#1033490]
+- kvm-qcow2-Save-refcount-order-in-BDRVQcowState.patch [bz#1033490]
+- kvm-qcow2-Implement-bdrv_amend_options.patch [bz#1033490]
+- kvm-qcow2-Correct-bitmap-size-in-zero-expansion.patch [bz#1033490]
+- kvm-qcow2-Free-only-newly-allocated-clusters-on-error.patch [bz#1033490]
+- kvm-qcow2-Add-missing-space-in-error-message.patch [bz#1033490]
+- kvm-qemu-iotest-qcow2-image-option-amendment.patch [bz#1033490]
+- kvm-qemu-iotests-New-test-case-in-061.patch [bz#1033490]
+- kvm-qemu-iotests-Preallocated-zero-clusters-in-061.patch [bz#1033490]
+- Resolves: bz#1033490
+  (Cannot upgrade/downgrade qcow2 images)
+
+* Wed Jan 08 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-34.el7
+- kvm-block-stream-Don-t-stream-unbacked-devices.patch [bz#965636]
+- kvm-qemu-io-Let-open-pass-options-to-block-driver.patch [bz#1004347]
+- kvm-qcow2.py-Subcommand-for-changing-header-fields.patch [bz#1004347]
+- kvm-qemu-iotests-Remaining-error-propagation-adjustments.patch [bz#1004347]
+- kvm-qemu-iotests-Add-test-for-inactive-L2-overlap.patch [bz#1004347]
+- kvm-qemu-iotests-Adjust-test-result-039.patch [bz#1004347]
+- kvm-virtio-net-don-t-update-mac_table-in-error-state.patch [bz#1048671]
+- kvm-qcow2-Zero-initialise-first-cluster-for-new-images.patch [bz#1032904]
+- Resolves: bz#1004347
+  (Backport qcow2 corruption prevention patches)
+- Resolves: bz#1032904
+  (qemu-img can not create libiscsi qcow2_v3 image)
+- Resolves: bz#1048671
+  (virtio-net: mac_table change isn't recovered in error state)
+- Resolves: bz#965636
+  (streaming with no backing file should not do anything)
+
+* Wed Jan 08 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-33.el7
+- kvm-block-qemu-iotests-for-vhdx-read-sample-dynamic-imag.patch [bz#879234]
+- kvm-block-qemu-iotests-add-quotes-to-TEST_IMG-usage-io-p.patch [bz#879234]
+- kvm-block-qemu-iotests-fix-_make_test_img-to-work-with-s.patch [bz#879234]
+- kvm-block-qemu-iotests-add-quotes-to-TEST_IMG.base-usage.patch [bz#879234]
+- kvm-block-qemu-iotests-add-quotes-to-TEST_IMG-usage-in-0.patch [bz#879234]
+- kvm-block-qemu-iotests-removes-duplicate-double-quotes-i.patch [bz#879234]
+- kvm-block-vhdx-minor-comments-and-typo-correction.patch [bz#879234]
+- kvm-block-vhdx-add-header-update-capability.patch [bz#879234]
+- kvm-block-vhdx-code-movement-VHDXMetadataEntries-and-BDR.patch [bz#879234]
+- kvm-block-vhdx-log-support-struct-and-defines.patch [bz#879234]
+- kvm-block-vhdx-break-endian-translation-functions-out.patch [bz#879234]
+- kvm-block-vhdx-update-log-guid-in-header-and-first-write.patch [bz#879234]
+- kvm-block-vhdx-code-movement-move-vhdx_close-above-vhdx_.patch [bz#879234]
+- kvm-block-vhdx-log-parsing-replay-and-flush-support.patch [bz#879234]
+- kvm-block-vhdx-add-region-overlap-detection-for-image-fi.patch [bz#879234]
+- kvm-block-vhdx-add-log-write-support.patch [bz#879234]
+- kvm-block-vhdx-write-support.patch [bz#879234]
+- kvm-block-vhdx-remove-BAT-file-offset-bit-shifting.patch [bz#879234]
+- kvm-block-vhdx-move-more-endian-translations-to-vhdx-end.patch [bz#879234]
+- kvm-block-vhdx-break-out-code-operations-to-functions.patch [bz#879234]
+- kvm-block-vhdx-fix-comment-typos-in-header-fix-incorrect.patch [bz#879234]
+- kvm-block-vhdx-add-.bdrv_create-support.patch [bz#879234]
+- kvm-block-vhdx-update-_make_test_img-to-filter-out-vhdx-.patch [bz#879234]
+- kvm-block-qemu-iotests-for-vhdx-add-write-test-support.patch [bz#879234]
+- kvm-block-vhdx-qemu-iotest-log-replay-of-data-sector.patch [bz#879234]
+- Resolves: bz#879234
+  ([RFE] qemu-img: Add/improve support for VHDX format)
+
+* Mon Jan 06 2014 Michal Novotny <minovotn@redhat.com> - 1.5.3-32.el7
+- kvm-block-change-default-of-.has_zero_init-to-0.patch.patch [bz#1007815]
+- kvm-iscsi-factor-out-sector-conversions.patch.patch [bz#1007815]
+- kvm-iscsi-add-logical-block-provisioning-information-to-.patch.patch [bz#1007815]
+- kvm-iscsi-add-.bdrv_get_block_status.patch.patch.patch [bz#1007815]
+- kvm-iscsi-split-discard-requests-in-multiple-parts.patch.patch.patch [bz#1007815]
+- kvm-block-make-BdrvRequestFlags-public.patch.patch.patch [bz#1007815]
+- kvm-block-add-flags-to-bdrv_-_write_zeroes.patch.patch.patch [bz#1007815]
+- kvm-block-introduce-BDRV_REQ_MAY_UNMAP-request-flag.patch.patch.patch [bz#1007815]
+- kvm-block-add-logical-block-provisioning-info-to-BlockDr.patch.patch.patch [bz#1007815]
+- kvm-block-add-wrappers-for-logical-block-provisioning-in.patch.patch.patch [bz#1007815]
+- kvm-block-iscsi-add-.bdrv_get_info.patch.patch [bz#1007815]
+- kvm-block-add-BlockLimits-structure-to-BlockDriverState.patch.patch.patch [bz#1007815]
+- kvm-block-raw-copy-BlockLimits-on-raw_open.patch.patch.patch [bz#1007815]
+- kvm-block-honour-BlockLimits-in-bdrv_co_do_write_zeroes.patch.patch.patch [bz#1007815]
+- kvm-block-honour-BlockLimits-in-bdrv_co_discard.patch.patch.patch [bz#1007815]
+- kvm-iscsi-set-limits-in-BlockDriverState.patch.patch.patch [bz#1007815]
+- kvm-iscsi-simplify-iscsi_co_discard.patch.patch.patch [bz#1007815]
+- kvm-iscsi-add-bdrv_co_write_zeroes.patch.patch.patch [bz#1007815]
+- kvm-block-introduce-bdrv_make_zero.patch.patch.patch [bz#1007815]
+- kvm-block-get_block_status-fix-BDRV_BLOCK_ZERO-for-unall.patch.patch.patch [bz#1007815]
+- kvm-qemu-img-add-support-for-fully-allocated-images.patch.patch.patch [bz#1007815]
+- kvm-qemu-img-conditionally-zero-out-target-on-convert.patch.patch.patch [bz#1007815]
+- kvm-block-generalize-BlockLimits-handling-to-cover-bdrv_.patch.patch.patch [bz#1007815]
+- kvm-block-add-flags-to-BlockRequest.patch.patch.patch [bz#1007815]
+- kvm-block-add-flags-argument-to-bdrv_co_write_zeroes-tra.patch.patch.patch [bz#1007815]
+- kvm-block-add-bdrv_aio_write_zeroes.patch.patch.patch [bz#1007815]
+- kvm-block-handle-ENOTSUP-from-discard-in-generic-code.patch.patch.patch [bz#1007815]
+- kvm-block-make-bdrv_co_do_write_zeroes-stricter-in-produ.patch.patch.patch [bz#1007815]
+- kvm-vpc-vhdx-add-get_info.patch.patch.patch [bz#1007815]
+- kvm-block-drivers-add-discard-write_zeroes-properties-to.patch.patch.patch [bz#1007815]
+- kvm-block-drivers-expose-requirement-for-write-same-alig.patch.patch.patch [bz#1007815]
+- kvm-block-iscsi-remove-.bdrv_has_zero_init.patch.patch.patch [bz#1007815]
+- kvm-block-iscsi-updated-copyright.patch.patch.patch [bz#1007815]
+- kvm-block-iscsi-check-WRITE-SAME-support-differently-dep.patch.patch.patch [bz#1007815]
+- kvm-scsi-disk-catch-write-protection-errors-in-UNMAP.patch.patch.patch [bz#1007815]
+- kvm-scsi-disk-reject-ANCHOR-1-for-UNMAP-and-WRITE-SAME-c.patch.patch.patch [bz#1007815]
+- kvm-scsi-disk-correctly-implement-WRITE-SAME.patch.patch.patch [bz#1007815]
+- kvm-scsi-disk-fix-WRITE-SAME-with-large-non-zero-payload.patch.patch.patch [bz#1007815]
+- kvm-raw-posix-implement-write_zeroes-with-MAY_UNMAP-for-.patch.patch.patch.patch [bz#1007815]
+- kvm-raw-posix-implement-write_zeroes-with-MAY_UNMAP-for-.patch.patch.patch.patch.patch [bz#1007815]
+- kvm-raw-posix-add-support-for-write_zeroes-on-XFS-and-bl.patch.patch [bz#1007815]
+- kvm-qemu-iotests-033-is-fast.patch.patch [bz#1007815]
+- kvm-qemu-img-add-support-for-skipping-zeroes-in-input-du.patch.patch [bz#1007815]
+- kvm-qemu-img-fix-usage-instruction-for-qemu-img-convert.patch.patch [bz#1007815]
+- kvm-block-iscsi-set-bdi-cluster_size.patch.patch [bz#1007815]
+- kvm-block-add-opt_transfer_length-to-BlockLimits.patch.patch [bz#1039557]
+- kvm-block-iscsi-set-bs-bl.opt_transfer_length.patch.patch [bz#1039557]
+- kvm-qemu-img-dynamically-adjust-iobuffer-size-during-con.patch.patch [bz#1039557]
+- kvm-qemu-img-round-down-request-length-to-an-aligned-sec.patch.patch [bz#1039557]
+- kvm-qemu-img-decrease-progress-update-interval-on-conver.patch.patch [bz#1039557]
+- Resolves: bz#1007815
+  (fix WRITE SAME support)
+- Resolves: bz#1039557
+  (optimize qemu-img for thin provisioned images)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 10:1.5.3-31
+- Mass rebuild 2013-12-27
+
+* Wed Dec 18 2013 Michal Novotny <minovotn@redhat.com> - 1.5.3-30.el7
+- kvm-Revert-HMP-Disable-drive_add-for-Red-Hat-Enterprise-2.patch.patch [bz#889051]
+- Resolves: bz#889051
+  (Commands "__com.redhat_drive_add/del" don' t exist in RHEL7.0)
+
+* Wed Dec 18 2013 Michal Novotny <minovotn@redhat.com> - 1.5.3-29.el7
+- kvm-QMP-Forward-port-__com.redhat_drive_del-from-RHEL-6.patch [bz#889051]
+- kvm-QMP-Forward-port-__com.redhat_drive_add-from-RHEL-6.patch [bz#889051]
+- kvm-HMP-Forward-port-__com.redhat_drive_add-from-RHEL-6.patch [bz#889051]
+- kvm-QMP-Document-throttling-parameters-of-__com.redhat_d.patch [bz#889051]
+- kvm-HMP-Disable-drive_add-for-Red-Hat-Enterprise-Linux.patch [bz#889051]
+- Resolves: bz#889051
+  (Commands "__com.redhat_drive_add/del" don' t exist in RHEL7.0)
+
+* Wed Dec 18 2013 Michal Novotny <minovotn@redhat.com> - 1.5.3-28.el7
+- kvm-virtio_pci-fix-level-interrupts-with-irqfd.patch [bz#1035132]
+- Resolves: bz#1035132
+  (fail to boot and call trace with x-data-plane=on specified for rhel6.5 guest)
+
+* Wed Dec 18 2013 Michal Novotny <minovotn@redhat.com> - 1.5.3-27.el7
+- Change systemd service location [bz#1025217]
+- kvm-vmdk-Allow-read-only-open-of-VMDK-version-3.patch [bz#1007710 bz#1029852]
+- Resolves: bz#1007710
+  ([RFE] Enable qemu-img to support VMDK version 3)
+- Resolves: bz#1025217
+  (systemd can't control ksm.service and ksmtuned.service)
+- Resolves: bz#1029852
+  (qemu-img fails to convert vmdk image with "qemu-img: Could not open 'image.vmdk'")
+
+* Wed Dec 18 2013 Michal Novotny <minovotn@redhat.com> - 1.5.3-26.el7
+- Add BuildRequires to libRDMAcm-devel for RDMA support [bz#1011720]
+- kvm-add-a-header-file-for-atomic-operations.patch [bz#1011720]
+- kvm-savevm-Fix-potential-memory-leak.patch [bz#1011720]
+- kvm-migration-Fail-migration-on-bdrv_flush_all-error.patch [bz#1011720]
+- kvm-rdma-add-documentation.patch [bz#1011720]
+- kvm-rdma-introduce-qemu_update_position.patch [bz#1011720]
+- kvm-rdma-export-yield_until_fd_readable.patch [bz#1011720]
+- kvm-rdma-export-throughput-w-MigrationStats-QMP.patch [bz#1011720]
+- kvm-rdma-introduce-qemu_file_mode_is_not_valid.patch [bz#1011720]
+- kvm-rdma-introduce-qemu_ram_foreach_block.patch [bz#1011720]
+- kvm-rdma-new-QEMUFileOps-hooks.patch [bz#1011720]
+- kvm-rdma-introduce-capability-x-rdma-pin-all.patch [bz#1011720]
+- kvm-rdma-update-documentation-to-reflect-new-unpin-suppo.patch [bz#1011720]- kvm-rdma-bugfix-ram_control_save_page.patch [bz#1011720]
+- kvm-rdma-introduce-ram_handle_compressed.patch [bz#1011720]
+- kvm-rdma-core-logic.patch [bz#1011720]
+- kvm-rdma-send-pc.ram.patch [bz#1011720]
+- kvm-rdma-allow-state-transitions-between-other-states-be.patch [bz#1011720]
+- kvm-rdma-introduce-MIG_STATE_NONE-and-change-MIG_STATE_S.patch [bz#1011720]
+- kvm-rdma-account-for-the-time-spent-in-MIG_STATE_SETUP-t.patch [bz#1011720]
+- kvm-rdma-bugfix-make-IPv6-support-work.patch [bz#1011720]
+- kvm-rdma-forgot-to-turn-off-the-debugging-flag.patch [bz#1011720]
+- kvm-rdma-correct-newlines-in-error-statements.patch [bz#1011720]
+- kvm-rdma-don-t-use-negative-index-to-array.patch [bz#1011720]
+- kvm-rdma-qemu_rdma_post_send_control-uses-wrongly-RDMA_W.patch [bz#1011720]
+- kvm-rdma-use-DRMA_WRID_READY.patch [bz#1011720]
+- kvm-rdma-memory-leak-RDMAContext-host.patch [bz#1011720]
+- kvm-rdma-use-resp.len-after-validation-in-qemu_rdma_regi.patch [bz#1011720]
+- kvm-rdma-validate-RDMAControlHeader-len.patch [bz#1011720]
+- kvm-rdma-check-if-RDMAControlHeader-len-match-transferre.patch [bz#1011720]
+- kvm-rdma-proper-getaddrinfo-handling.patch [bz#1011720]
+- kvm-rdma-IPv6-over-Ethernet-RoCE-is-broken-in-linux-work.patch [bz#1011720]
+- kvm-rdma-remaining-documentation-fixes.patch [bz#1011720]
+- kvm-rdma-silly-ipv6-bugfix.patch [bz#1011720]
+- kvm-savevm-fix-wrong-initialization-by-ram_control_load_.patch [bz#1011720]
+- kvm-arch_init-right-return-for-ram_save_iterate.patch [bz#1011720]
+- kvm-rdma-clean-up-of-qemu_rdma_cleanup.patch [bz#1011720]
+- kvm-rdma-constify-ram_chunk_-index-start-end.patch [bz#1011720]
+- kvm-migration-Fix-debug-print-type.patch [bz#1011720]
+- kvm-arch_init-make-is_zero_page-accept-size.patch [bz#1011720]
+- kvm-migration-ram_handle_compressed.patch [bz#1011720]
+- kvm-migration-fix-spice-migration.patch [bz#1011720]
+- kvm-pci-assign-cap-number-of-devices-that-can-be-assigne.patch [bz#678368]
+- kvm-vfio-cap-number-of-devices-that-can-be-assigned.patch [bz#678368]
+- kvm-Revert-usb-tablet-Don-t-claim-wakeup-capability-for-.patch [bz#1039513]
+- kvm-mempath-prefault-pages-manually-v4.patch [bz#1026554]
+- Resolves: bz#1011720
+  ([HP 7.0 Feat]: Backport RDMA based live guest migration changes from upstream to RHEL7.0 KVM)
+- Resolves: bz#1026554
+  (qemu: mempath: prefault pages manually)
+- Resolves: bz#1039513
+  (backport remote wakeup for ehci)
+- Resolves: bz#678368
+  (RFE: Support more than 8 assigned devices)
+
+* Wed Dec 18 2013 Michal Novotny <minovotn@redhat.com> - 1.5.3-25.el7
+- kvm-Change-package-description.patch [bz#1017696]
+- kvm-seccomp-add-kill-to-the-syscall-whitelist.patch [bz#1026314]
+- kvm-json-parser-fix-handling-of-large-whole-number-value.patch [bz#997915]
+- kvm-qapi-add-QMP-input-test-for-large-integers.patch [bz#997915]
+- kvm-qapi-fix-visitor-serialization-tests-for-numbers-dou.patch [bz#997915]
+- kvm-qapi-add-native-list-coverage-for-visitor-serializat.patch [bz#997915]
+- kvm-qapi-add-native-list-coverage-for-QMP-output-visitor.patch [bz#997915]
+- kvm-qapi-add-native-list-coverage-for-QMP-input-visitor-.patch [bz#997915]
+- kvm-qapi-lack-of-two-commas-in-dict.patch [bz#997915]
+- kvm-tests-QAPI-schema-parser-tests.patch [bz#997915]
+- kvm-tests-Use-qapi-schema-test.json-as-schema-parser-tes.patch [bz#997915]
+- kvm-qapi.py-Restructure-lexer-and-parser.patch [bz#997915]
+- kvm-qapi.py-Decent-syntax-error-reporting.patch [bz#997915]
+- kvm-qapi.py-Reject-invalid-characters-in-schema-file.patch [bz#997915]
+- kvm-qapi.py-Fix-schema-parser-to-check-syntax-systematic.patch [bz#997915]
+- kvm-qapi.py-Fix-diagnosing-non-objects-at-a-schema-s-top.patch [bz#997915]
+- kvm-qapi.py-Rename-expr_eval-to-expr-in-parse_schema.patch [bz#997915]
+- kvm-qapi.py-Permit-comments-starting-anywhere-on-the-lin.patch [bz#997915]
+- kvm-scripts-qapi.py-Avoid-syntax-not-supported-by-Python.patch [bz#997915]
+- kvm-tests-Fix-schema-parser-test-for-in-tree-build.patch [bz#997915]
+- Resolves: bz#1017696
+  ([branding] remove references to dynamic translation and user-mode emulation)
+- Resolves: bz#1026314
+  (qemu-kvm hang when use '-sandbox on'+'vnc'+'hda')
+- Resolves: bz#997915
+  (Backport new QAPI parser proactively to help developers and avoid silly conflicts)
+    
+* Tue Dec 17 2013 Michal Novotny <minovotn@redhat.com> - 1.5.3-24.el7
+- kvm-range-add-Range-structure.patch [bz#1034876]
+- kvm-range-add-Range-to-typedefs.patch [bz#1034876]
+- kvm-range-add-min-max-operations-on-ranges.patch [bz#1034876]
+- kvm-qdev-Add-SIZE-type-to-qdev-properties.patch [bz#1034876]
+- kvm-qapi-make-visit_type_size-fallback-to-type_int.patch [bz#1034876]
+- kvm-pc-move-IO_APIC_DEFAULT_ADDRESS-to-include-hw-i386-i.patch [bz#1034876]
+- kvm-pci-add-helper-to-retrieve-the-64-bit-range.patch [bz#1034876]
+- kvm-pci-fix-up-w64-size-calculation-helper.patch [bz#1034876]
+- kvm-refer-to-FWCfgState-explicitly.patch [bz#1034876]
+- kvm-fw_cfg-move-typedef-to-qemu-typedefs.h.patch [bz#1034876]
+- kvm-arch_init-align-MR-size-to-target-page-size.patch [bz#1034876]
+- kvm-loader-store-FW-CFG-ROM-files-in-RAM.patch [bz#1034876]
+- kvm-pci-store-PCI-hole-ranges-in-guestinfo-structure.patch [bz#1034876]
+- kvm-pc-pass-PCI-hole-ranges-to-Guests.patch [bz#1034876]
+- kvm-pc-replace-i440fx_common_init-with-i440fx_init.patch [bz#1034876]
+- kvm-pc-don-t-access-fw-cfg-if-NULL.patch [bz#1034876]
+- kvm-pc-add-I440FX-QOM-cast-macro.patch [bz#1034876]
+- kvm-pc-limit-64-bit-hole-to-2G-by-default.patch [bz#1034876]
+- kvm-q35-make-pci-window-address-size-match-guest-cfg.patch [bz#1034876]
+- kvm-q35-use-64-bit-window-programmed-by-guest.patch [bz#1034876]
+- kvm-piix-use-64-bit-window-programmed-by-guest.patch [bz#1034876]
+- kvm-pc-fix-regression-for-64-bit-PCI-memory.patch [bz#1034876]
+- kvm-cleanup-object.h-include-error.h-directly.patch [bz#1034876]
+- kvm-qom-cleanup-struct-Error-references.patch [bz#1034876]
+- kvm-qom-add-pointer-to-int-property-helpers.patch [bz#1034876]
+- kvm-fw_cfg-interface-to-trigger-callback-on-read.patch [bz#1034876]
+- kvm-loader-support-for-unmapped-ROM-blobs.patch [bz#1034876]
+- kvm-pcie_host-expose-UNMAPPED-macro.patch [bz#1034876]
+- kvm-pcie_host-expose-address-format.patch [bz#1034876]
+- kvm-q35-use-macro-for-MCFG-property-name.patch [bz#1034876]
+- kvm-q35-expose-mmcfg-size-as-a-property.patch [bz#1034876]
+- kvm-i386-add-ACPI-table-files-from-seabios.patch [bz#1034876]
+- kvm-acpi-add-rules-to-compile-ASL-source.patch [bz#1034876]
+- kvm-acpi-pre-compiled-ASL-files.patch [bz#1034876]
+- kvm-acpi-ssdt-pcihp-updat-generated-file.patch [bz#1034876]
+- kvm-loader-use-file-path-size-from-fw_cfg.h.patch [bz#1034876]
+- kvm-i386-add-bios-linker-loader.patch [bz#1034876]
+- kvm-loader-allow-adding-ROMs-in-done-callbacks.patch [bz#1034876]
+- kvm-i386-define-pc-guest-info.patch [bz#1034876]
+- kvm-acpi-piix-add-macros-for-acpi-property-names.patch [bz#1034876]
+- kvm-piix-APIs-for-pc-guest-info.patch [bz#1034876]
+- kvm-ich9-APIs-for-pc-guest-info.patch [bz#1034876]
+- kvm-pvpanic-add-API-to-access-io-port.patch [bz#1034876]
+- kvm-hpet-add-API-to-find-it.patch [bz#1034876]
+- kvm-hpet-fix-build-with-CONFIG_HPET-off.patch [bz#1034876]
+- kvm-acpi-add-interface-to-access-user-installed-tables.patch [bz#1034876]
+- kvm-pc-use-new-api-to-add-builtin-tables.patch [bz#1034876]
+- kvm-i386-ACPI-table-generation-code-from-seabios.patch [bz#1034876]
+- kvm-ssdt-fix-PBLK-length.patch [bz#1034876]
+- kvm-ssdt-proc-update-generated-file.patch [bz#1034876]
+- kvm-pc-disable-pci-info.patch [bz#1034876]
+- kvm-acpi-build-fix-build-on-glib-2.22.patch [bz#1034876]
+- kvm-acpi-build-fix-build-on-glib-2.14.patch [bz#1034876]
+- kvm-acpi-build-fix-support-for-glib-2.22.patch [bz#1034876]
+- kvm-acpi-build-Fix-compiler-warning-missing-gnu_printf-f.patch [bz#1034876]
+- kvm-exec-Fix-prototype-of-phys_mem_set_alloc-and-related.patch [bz#1034876]
+- Resolves: bz#1034876
+  (export acpi tables to guests)
+
+* Tue Dec 17 2013 Michal Novotny <minovotn@redhat.com> - 1.5.3-23.el7
+- kvm-qdev-monitor-Unref-device-when-device_add-fails.patch [bz#1003773]
+- kvm-qdev-Drop-misleading-qdev_free-function.patch [bz#1003773]
+- kvm-blockdev-fix-drive_init-opts-and-bs_opts-leaks.patch [bz#1003773]
+- kvm-libqtest-rename-qmp-to-qmp_discard_response.patch [bz#1003773]
+- kvm-libqtest-add-qmp-fmt-.-QDict-function.patch [bz#1003773]
+- kvm-blockdev-test-add-test-case-for-drive_add-duplicate-.patch [bz#1003773]
+- kvm-qdev-monitor-test-add-device_add-leak-test-cases.patch [bz#1003773]
+- kvm-qtest-Use-display-none-by-default.patch [bz#1003773]
+- Resolves: bz#1003773
+  (When virtio-blk-pci device with dataplane is failed to be added, the drive cannot be released.)
+
+* Tue Dec 17 2013 Michal Novotny <minovotn@redhat.com> - 1.5.3-22.el7
+- Fix ksmtuned with set_process_name=1 [bz#1027420]
+- Fix committed memory when no qemu-kvm running [bz#1027418]
+- kvm-virtio-net-fix-the-memory-leak-in-rxfilter_notify.patch [bz#1033810]
+- kvm-qom-Fix-memory-leak-in-object_property_set_link.patch [bz#1033810]
+- kvm-fix-intel-hda-live-migration.patch [bz#1036537]
+- kvm-vfio-pci-Release-all-MSI-X-vectors-when-disabled.patch [bz#1029743]
+- kvm-Query-KVM-for-available-memory-slots.patch [bz#921490]
+- kvm-block-Dont-ignore-previously-set-bdrv_flags.patch [bz#1039501]
+- kvm-cleanup-trace-events.pl-New.patch [bz#997832]
+- kvm-slavio_misc-Fix-slavio_led_mem_readw-_writew-tracepo.patch [bz#997832]
+- kvm-milkymist-minimac2-Fix-minimac2_read-_write-tracepoi.patch [bz#997832]
+- kvm-trace-events-Drop-unused-events.patch [bz#997832]
+- kvm-trace-events-Fix-up-source-file-comments.patch [bz#997832]
+- kvm-trace-events-Clean-up-with-scripts-cleanup-trace-eve.patch [bz#997832]
+- kvm-trace-events-Clean-up-after-removal-of-old-usb-host-.patch [bz#997832]
+- kvm-net-Update-netdev-peer-on-link-change.patch [bz#1027571]
+- Resolves: bz#1027418
+  (ksmtuned committed_memory() still returns "", not 0, when no qemu running)
+- Resolves: bz#1027420
+  (ksmtuned can’t handle libvirt WITH set_process_name=1)
+- Resolves: bz#1027571
+  ([virtio-win]win8.1 guest network can not resume automatically after do "set_link tap1 on")
+- Resolves: bz#1029743
+  (qemu-kvm core dump after hot plug/unplug 82576 PF about 100 times)
+- Resolves: bz#1033810
+  (memory leak in using object_get_canonical_path())
+- Resolves: bz#1036537
+  (Cross version migration from RHEL6.5 host to RHEL7.0 host with sound device failed.)
+- Resolves: bz#1039501
+  ([provisioning] discard=on broken)
+- Resolves: bz#921490
+  (qemu-kvm core dumped after hot plugging more than 11 VF through vfio-pci)
+- Resolves: bz#997832
+  (Backport trace fixes proactively to avoid confusion and silly conflicts)
+
+* Tue Dec 03 2013 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-21.el7
+- kvm-scsi-Allocate-SCSITargetReq-r-buf-dynamically-CVE-20.patch [bz#1007334]
+- Resolves: bz#1007334
+  (CVE-2013-4344 qemu-kvm: qemu: buffer overflow in scsi_target_emulate_report_luns [rhel-7.0])
+
+* Thu Nov 28 2013 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-20.el7
+- kvm-pc-drop-virtio-balloon-pci-event_idx-compat-property.patch [bz#1029539]
+- kvm-virtio-net-only-delete-bh-that-existed.patch [bz#922463]
+- kvm-virtio-net-broken-RX-filtering-logic-fixed.patch [bz#1029370]
+- kvm-block-Avoid-unecessary-drv-bdrv_getlength-calls.patch [bz#1025138]
+- kvm-block-Round-up-total_sectors.patch [bz#1025138]
+- kvm-doc-fix-hardcoded-helper-path.patch [bz#1016952]
+- kvm-introduce-RFQDN_REDHAT-RHEL-6-7-fwd.patch [bz#971933]
+- kvm-error-reason-in-BLOCK_IO_ERROR-BLOCK_JOB_ERROR-event.patch [bz#971938]
+- kvm-improve-debuggability-of-BLOCK_IO_ERROR-BLOCK_JOB_ER.patch [bz#895041]
+- kvm-vfio-pci-Fix-multifunction-on.patch [bz#1029275]
+- kvm-qcow2-Change-default-for-new-images-to-compat-1.1.patch [bz#1026739]
+- kvm-qcow2-change-default-for-new-images-to-compat-1.1-pa.patch [bz#1026739]
+- kvm-rng-egd-offset-the-point-when-repeatedly-read-from-t.patch [bz#1032862]
+- kvm-Fix-rhel-rhev-conflict-for-qemu-kvm-common.patch [bz#1033463]
+- Resolves: bz#1016952
+  (qemu-kvm man page guide wrong path for qemu-bridge-helper)
+- Resolves: bz#1025138
+  (Read/Randread/Randrw performance regression)
+- Resolves: bz#1026739
+  (qcow2: Switch to compat=1.1 default for new images)
+- Resolves: bz#1029275
+  (Guest only find one 82576 VF(function 0) while use multifunction)
+- Resolves: bz#1029370
+  ([whql][netkvm][wlk] Virtio-net device handles RX multicast filtering improperly)
+- Resolves: bz#1029539
+  (Machine type rhel6.1.0 and  balloon device cause migration fail from RHEL6.5 host to RHEL7.0 host)
+- Resolves: bz#1032862
+  (virtio-rng-egd: repeatedly read same random data-block w/o considering the buffer offset)
+- Resolves: bz#1033463
+  (can not upgrade qemu-kvm-common to qemu-kvm-common-rhev due to conflicts)
+- Resolves: bz#895041
+  (QMP: forward port I/O error debug messages)
+- Resolves: bz#922463
+  (qemu-kvm core dump when virtio-net multi queue guest hot-unpluging vNIC)
+- Resolves: bz#971933
+  (QMP: add RHEL's vendor extension prefix)
+- Resolves: bz#971938
+  (QMP: Add error reason to BLOCK_IO_ERROR event)
+
 * Mon Nov 11 2013 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-19.el7
 - kvm-qapi-qapi-visit.py-fix-list-handling-for-union-types.patch [bz#848203]
 - kvm-qapi-qapi-visit.py-native-list-support.patch [bz#848203]
