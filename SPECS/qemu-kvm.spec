@@ -24,7 +24,6 @@
 
 %ifnarch x86_64
     %global build_only_sub 1
-    %global debug_package %{nil}
 %endif
 
 %ifarch %{ix86}
@@ -74,7 +73,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 60%{?dist}
+Release: 60%{?dist}_0.2
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -2203,6 +2202,32 @@ Patch1076: kvm-fix-machine-check-propagation.patch
 Patch1077: kvm-qcow2-fix-dangling-refcount-table-entry.patch
 # For bz#1081393 - qemu-img will prompt that 'leaked clusters were found' while creating images with '-o preallocation=metadata,cluster_size<=1024'
 Patch1078: kvm-qcow2-link-all-L2-meta-updates-in-preallocate.patch
+# For bz#1090978 - qemu-kvm: iSCSI: Failure. SENSE KEY:ILLEGAL_REQUEST(5) ASCQ:INVALID_FIELD_IN_CDB(0x2400)
+Patch1079: kvm-iscsi-fix-indentation.patch
+# For bz#1090978 - qemu-kvm: iSCSI: Failure. SENSE KEY:ILLEGAL_REQUEST(5) ASCQ:INVALID_FIELD_IN_CDB(0x2400)
+Patch1080: kvm-iscsi-correctly-propagate-errors-in-iscsi_open.patch
+# For bz#1090978 - qemu-kvm: iSCSI: Failure. SENSE KEY:ILLEGAL_REQUEST(5) ASCQ:INVALID_FIELD_IN_CDB(0x2400)
+Patch1081: kvm-block-iscsi-query-for-supported-VPD-pages.patch
+# For bz#1090978 - qemu-kvm: iSCSI: Failure. SENSE KEY:ILLEGAL_REQUEST(5) ASCQ:INVALID_FIELD_IN_CDB(0x2400)
+Patch1082: kvm-block-iscsi-fix-segfault-if-writesame-fails.patch
+# For bz#1090978 - qemu-kvm: iSCSI: Failure. SENSE KEY:ILLEGAL_REQUEST(5) ASCQ:INVALID_FIELD_IN_CDB(0x2400)
+Patch1083: kvm-iscsi-recognize-invalid-field-ASCQ-from-WRITE-SAME-c.patch
+# For bz#1090978 - qemu-kvm: iSCSI: Failure. SENSE KEY:ILLEGAL_REQUEST(5) ASCQ:INVALID_FIELD_IN_CDB(0x2400)
+Patch1084: kvm-iscsi-ignore-flushes-on-scsi-generic-devices.patch
+# For bz#1090978 - qemu-kvm: iSCSI: Failure. SENSE KEY:ILLEGAL_REQUEST(5) ASCQ:INVALID_FIELD_IN_CDB(0x2400)
+Patch1085: kvm-iscsi-always-query-max-WRITE-SAME-length.patch
+# For bz#1090978 - qemu-kvm: iSCSI: Failure. SENSE KEY:ILLEGAL_REQUEST(5) ASCQ:INVALID_FIELD_IN_CDB(0x2400)
+Patch1086: kvm-iscsi-Don-t-set-error-if-already-set-in-iscsi_do_inq.patch
+# For bz#1090978 - qemu-kvm: iSCSI: Failure. SENSE KEY:ILLEGAL_REQUEST(5) ASCQ:INVALID_FIELD_IN_CDB(0x2400)
+Patch1087: kvm-iscsi-Remember-to-set-ret-for-iscsi_open-in-error-ca.patch
+# For bz#1091322 - fail to reboot guest after migration from RHEL6.5 host to RHEL7.0 host
+Patch1088: kvm-qemu_loadvm_state-shadow-SeaBIOS-for-VM-incoming-fro.patch
+# For bz#1090981 - Guest hits call trace migrate from RHEL6.5 to RHEL7.0 host with -M 6.1 & balloon & uhci device
+Patch1089: kvm-uhci-UNfix-irq-routing-for-RHEL-6-machtypes-RHEL-onl.patch
+# For bz#1093612 - CVE-2014-2894 qemu-kvm: QEMU: out of bounds buffer accesses, guest triggerable via IDE SMART [rhel-7.0.z]
+Patch1090: kvm-ide-Correct-improper-smart-self-test-counter-reset-i.patch
+# For bz#1094820 - Hot plug CPU not working with RHEL6  machine types running on RHEL7 host.
+Patch1091: kvm-pc-add-hot_add_cpu-callback-to-all-machine-types.patch
 
 
 BuildRequires: zlib-devel
@@ -3483,6 +3508,19 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1076 -p1
 %patch1077 -p1
 %patch1078 -p1
+%patch1079 -p1
+%patch1080 -p1
+%patch1081 -p1
+%patch1082 -p1
+%patch1083 -p1
+%patch1084 -p1
+%patch1085 -p1
+%patch1086 -p1
+%patch1087 -p1
+%patch1088 -p1
+%patch1089 -p1
+%patch1090 -p1
+%patch1091 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -3899,6 +3937,33 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
+* Wed May 07 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.2
+- kvm-pc-add-hot_add_cpu-callback-to-all-machine-types.patch [bz#1094820]
+- Resolves: bz#1094820
+  (Hot plug CPU not working with RHEL6  machine types running on RHEL7 host.)
+
+* Fri May 02 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.1
+- kvm-iscsi-fix-indentation.patch [bz#1090978]
+- kvm-iscsi-correctly-propagate-errors-in-iscsi_open.patch [bz#1090978]
+- kvm-block-iscsi-query-for-supported-VPD-pages.patch [bz#1090978]
+- kvm-block-iscsi-fix-segfault-if-writesame-fails.patch [bz#1090978]
+- kvm-iscsi-recognize-invalid-field-ASCQ-from-WRITE-SAME-c.patch [bz#1090978]
+- kvm-iscsi-ignore-flushes-on-scsi-generic-devices.patch [bz#1090978]
+- kvm-iscsi-always-query-max-WRITE-SAME-length.patch [bz#1090978]
+- kvm-iscsi-Don-t-set-error-if-already-set-in-iscsi_do_inq.patch [bz#1090978]
+- kvm-iscsi-Remember-to-set-ret-for-iscsi_open-in-error-ca.patch [bz#1090978]
+- kvm-qemu_loadvm_state-shadow-SeaBIOS-for-VM-incoming-fro.patch [1091322]
+- kvm-uhci-UNfix-irq-routing-for-RHEL-6-machtypes-RHEL-onl.patch [bz#1090981]
+- kvm-ide-Correct-improper-smart-self-test-counter-reset-i.patch [bz#1093612]
+- Resolves: bz#1091322
+  (fail to reboot guest after migration from RHEL6.5 host to RHEL7.0 host)
+- Resolves: bz#1090981
+  (Guest hits call trace migrate from RHEL6.5 to RHEL7.0 host with -M 6.1 & balloon & uhci device)
+- Resolves: bz#1090978
+  (qemu-kvm: iSCSI: Failure. SENSE KEY:ILLEGAL_REQUEST(5) ASCQ:INVALID_FIELD_IN_CDB(0x2400))
+- Resolves: bz#1093612
+  (CVE-2014-2894 qemu-kvm: QEMU: out of bounds buffer accesses, guest triggerable via IDE SMART [rhel-7.0.z])
+
 * Wed Apr 02 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7
 - kvm-qcow2-fix-dangling-refcount-table-entry.patch [bz#1081793]
 - kvm-qcow2-link-all-L2-meta-updates-in-preallocate.patch [bz#1081393]
