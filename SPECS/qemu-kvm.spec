@@ -73,7 +73,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 60%{?dist}_0.2
+Release: 60%{?dist}.5
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -2228,6 +2228,72 @@ Patch1089: kvm-uhci-UNfix-irq-routing-for-RHEL-6-machtypes-RHEL-onl.patch
 Patch1090: kvm-ide-Correct-improper-smart-self-test-counter-reset-i.patch
 # For bz#1094820 - Hot plug CPU not working with RHEL6  machine types running on RHEL7 host.
 Patch1091: kvm-pc-add-hot_add_cpu-callback-to-all-machine-types.patch
+# For bz#1095677 - CVE-2013-4148 qemu-kvm: qemu: virtio-net: buffer overflow on invalid state load [rhel-7.0.z]
+Patch1092: kvm-virtio-net-fix-buffer-overflow-on-invalid-state-load.patch
+# For bz#1095684 - CVE-2013-4149 qemu-kvm: qemu: virtio-net: out-of-bounds buffer write on load [rhel-7.0.z]
+Patch1093: kvm-virtio-net-out-of-bounds-buffer-write-on-load.patch
+# For bz#1095689 - CVE-2013-4150 qemu-kvm: qemu: virtio-net: out-of-bounds buffer write on invalid state load [rhel-7.0.z]
+Patch1094: kvm-virtio-net-out-of-bounds-buffer-write-on-invalid-sta.patch
+# For bz#1095694 - CVE-2013-4151 qemu-kvm: qemu: virtio: out-of-bounds buffer write on invalid state load [rhel-7.0.z]
+Patch1095: kvm-virtio-out-of-bounds-buffer-write-on-invalid-state-l.patch
+# For bz#1095737 - CVE-2013-6399 qemu-kvm: qemu: virtio: buffer overrun on incoming migration [rhel-7.0.z]
+Patch1096: kvm-virtio-avoid-buffer-overrun-on-incoming-migration.patch
+# For bz#1095741 - CVE-2013-4542 qemu-kvm: qemu: virtio-scsi: buffer overrun on invalid state load [rhel-7.0.z]
+Patch1097: kvm-virtio-scsi-fix-buffer-overrun-on-invalid-state-load.patch
+# For bz#1095782 - CVE-2014-0182 qemu-kvm: qemu: virtio: out-of-bounds buffer write on state load with invalid config_len [rhel-7.0.z]
+Patch1098: kvm-virtio-validate-config_len-on-load.patch
+# For bz#1095765 - CVE-2013-4535 CVE-2013-4536 qemu-kvm: qemu: virtio: insufficient validation of num_sg when mapping [rhel-7.0.z]
+Patch1099: kvm-virtio-validate-num_sg-when-mapping.patch
+# For bz#1095765 - CVE-2013-4535 CVE-2013-4536 qemu-kvm: qemu: virtio: insufficient validation of num_sg when mapping [rhel-7.0.z]
+Patch1100: kvm-virtio-allow-mapping-up-to-max-queue-size.patch
+# For bz#1095706 - CVE-2013-4527 qemu-kvm: qemu: hpet: buffer overrun on invalid state load [rhel-7.0.z]
+Patch1101: kvm-vmstate-add-VMS_MUST_EXIST.patch
+# For bz#1095706 - CVE-2013-4527 qemu-kvm: qemu: hpet: buffer overrun on invalid state load [rhel-7.0.z]
+Patch1102: kvm-vmstate-add-VMSTATE_VALIDATE.patch
+# For bz#1095706 - CVE-2013-4527 qemu-kvm: qemu: hpet: buffer overrun on invalid state load [rhel-7.0.z]
+Patch1103: kvm-hpet-fix-buffer-overrun-on-invalid-state-load.patch
+# For bz#1095714 - CVE-2013-4529 qemu-kvm: qemu: hw/pci/pcie_aer.c: buffer overrun on invalid state load [rhel-7.0.z]
+Patch1104: kvm-hw-pci-pcie_aer.c-fix-buffer-overruns-on-invalid-sta.patch
+# For bz#1095746 - CVE-2013-4541 qemu-kvm: qemu: usb: insufficient sanity checking of setup_index+setup_len in post_load [rhel-7.0.z]
+Patch1105: kvm-usb-sanity-check-setup_index-setup_len-in-post_load.patch
+# For bz#1095746 - CVE-2013-4541 qemu-kvm: qemu: usb: insufficient sanity checking of setup_index+setup_len in post_load [rhel-7.0.z]
+Patch1106: kvm-usb-sanity-check-setup_index-setup_len-in-post_l2.patch
+# For bz#1096828 - CVE-2014-3461 qemu-kvm: Qemu: usb: fix up post load checks [rhel-7.0.z]
+Patch1107: kvm-usb-fix-up-post-load-checks.patch
+# For bz#1110191 - Reduce the migrate cache size during migration causes qemu segment fault
+Patch1108: kvm-XBZRLE-Fix-qemu-crash-when-resize-the-xbzrle-cache.patch
+# For bz#1110191 - Reduce the migrate cache size during migration causes qemu segment fault
+Patch1109: kvm-Provide-init-function-for-ram-migration.patch
+# For bz#1110191 - Reduce the migrate cache size during migration causes qemu segment fault
+Patch1110: kvm-Init-the-XBZRLE.lock-in-ram_mig_init.patch
+# For bz#1110191 - Reduce the migrate cache size during migration causes qemu segment fault
+Patch1111: kvm-XBZRLE-Fix-one-XBZRLE-corruption-issues.patch
+# For bz#1110189 - migration can not finish with 1024k 'remaining ram' left after hotunplug 4 nics
+Patch1112: kvm-Count-used-RAMBlock-pages-for-migration_dirty_pages.patch
+# For bz#1097229 - CVE-2014-0222 qemu-kvm: Qemu: qcow1: validate L2 table size to avoid integer overflows [rhel-7.0.z]
+Patch1113: kvm-qcow-correctly-propagate-errors.patch
+# For bz#1097229 - CVE-2014-0222 qemu-kvm: Qemu: qcow1: validate L2 table size to avoid integer overflows [rhel-7.0.z]
+Patch1114: kvm-qcow1-Make-padding-in-the-header-explicit.patch
+# For bz#1097229 - CVE-2014-0222 qemu-kvm: Qemu: qcow1: validate L2 table size to avoid integer overflows [rhel-7.0.z]
+Patch1115: kvm-qcow1-Check-maximum-cluster-size.patch
+# For bz#1097229 - CVE-2014-0222 qemu-kvm: Qemu: qcow1: validate L2 table size to avoid integer overflows [rhel-7.0.z]
+Patch1116: kvm-qcow1-Validate-L2-table-size-CVE-2014-0222.patch
+# For bz#1097236 - CVE-2014-0223 qemu-kvm: Qemu: qcow1: validate image size to avoid out-of-bounds memory access [rhel-7.0.z]
+Patch1117: kvm-qcow1-Validate-image-size-CVE-2014-0223.patch
+# For bz#1097236 - CVE-2014-0223 qemu-kvm: Qemu: qcow1: validate image size to avoid out-of-bounds memory access [rhel-7.0.z]
+Patch1118: kvm-qcow1-Stricter-backing-file-length-check.patch
+# For bz#1110219 - Guest can't receive any character transmitted from host after hot unplugging virtserialport then hot plugging again
+Patch1119: kvm-char-restore-read-callback-on-a-reattached-hotplug-c.patch
+# For bz#1110188 - qcow2 corruptions (leaked clusters after installing a rhel7 guest using virtio_scsi)
+Patch1120: kvm-qcow2-Free-preallocated-zero-clusters.patch
+# For bz#1110188 - qcow2 corruptions (leaked clusters after installing a rhel7 guest using virtio_scsi)
+Patch1121: kvm-qemu-iotests-Discard-preallocated-zero-clusters.patch
+# For bz#1110693 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+Patch1122: kvm-zero-initialize-KVM_SET_GSI_ROUTING-input.patch
+# For bz#1110693 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+Patch1123: kvm-skip-system-call-when-msi-route-is-unchanged.patch
+# For bz#1095782 - CVE-2014-0182 qemu-kvm: qemu: virtio: out-of-bounds buffer write on state load with invalid config_len [rhel-7.0.z]
+Patch1124: kvm-Allow-mismatched-virtio-config-len.patch
 
 
 BuildRequires: zlib-devel
@@ -3521,6 +3587,39 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1089 -p1
 %patch1090 -p1
 %patch1091 -p1
+%patch1092 -p1
+%patch1093 -p1
+%patch1094 -p1
+%patch1095 -p1
+%patch1096 -p1
+%patch1097 -p1
+%patch1098 -p1
+%patch1099 -p1
+%patch1100 -p1
+%patch1101 -p1
+%patch1102 -p1
+%patch1103 -p1
+%patch1104 -p1
+%patch1105 -p1
+%patch1106 -p1
+%patch1107 -p1
+%patch1108 -p1
+%patch1109 -p1
+%patch1110 -p1
+%patch1111 -p1
+%patch1112 -p1
+%patch1113 -p1
+%patch1114 -p1
+%patch1115 -p1
+%patch1116 -p1
+%patch1117 -p1
+%patch1118 -p1
+%patch1119 -p1
+%patch1120 -p1
+%patch1121 -p1
+%patch1122 -p1
+%patch1123 -p1
+%patch1124 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -3937,6 +4036,85 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
+* Wed Jul 02 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.5
+- kvm-Allow-mismatched-virtio-config-len.patch [bz#1095782]
+- Resolves: bz#1095782
+  (CVE-2014-0182 qemu-kvm: qemu: virtio: out-of-bounds buffer write on state load with invalid config_len [rhel-7.0.z])
+
+* Wed Jun 18 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.4
+- kvm-zero-initialize-KVM_SET_GSI_ROUTING-input.patch [bz#1110693]
+- kvm-skip-system-call-when-msi-route-is-unchanged.patch [bz#1110693]
+- Resolves: bz#1110693
+  (2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput)
+
+* Tue Jun 17 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.3
+- kvm-virtio-net-fix-buffer-overflow-on-invalid-state-load.patch [bz#1095677]
+- kvm-virtio-net-out-of-bounds-buffer-write-on-load.patch [bz#1095684]
+- kvm-virtio-net-out-of-bounds-buffer-write-on-invalid-sta.patch [bz#1095689]
+- kvm-virtio-out-of-bounds-buffer-write-on-invalid-state-l.patch [bz#1095694]
+- kvm-virtio-avoid-buffer-overrun-on-incoming-migration.patch [bz#1095737]
+- kvm-virtio-scsi-fix-buffer-overrun-on-invalid-state-load.patch [bz#1095741]
+- kvm-virtio-validate-config_len-on-load.patch [bz#1095782]
+- kvm-virtio-validate-num_sg-when-mapping.patch [bz#1095765]
+- kvm-virtio-allow-mapping-up-to-max-queue-size.patch [bz#1095765]
+- kvm-vmstate-add-VMS_MUST_EXIST.patch [bz#1095706]
+- kvm-vmstate-add-VMSTATE_VALIDATE.patch [bz#1095706]
+- kvm-hpet-fix-buffer-overrun-on-invalid-state-load.patch [bz#1095706]
+- kvm-hw-pci-pcie_aer.c-fix-buffer-overruns-on-invalid-sta.patch [bz#1095714]
+- kvm-usb-sanity-check-setup_index-setup_len-in-post_load.patch [bz#1095746]
+- kvm-usb-sanity-check-setup_index-setup_len-in-post_l2.patch [bz#1095746]
+- kvm-usb-fix-up-post-load-checks.patch [bz#1096828]
+- kvm-XBZRLE-Fix-qemu-crash-when-resize-the-xbzrle-cache.patch [bz#1110191]
+- kvm-Provide-init-function-for-ram-migration.patch [bz#1110191]
+- kvm-Init-the-XBZRLE.lock-in-ram_mig_init.patch [bz#1110191]
+- kvm-XBZRLE-Fix-one-XBZRLE-corruption-issues.patch [bz#1110191]
+- kvm-Count-used-RAMBlock-pages-for-migration_dirty_pages.patch [bz#1110189]
+- kvm-qcow-correctly-propagate-errors.patch [bz#1097229]
+- kvm-qcow1-Make-padding-in-the-header-explicit.patch [bz#1097229]
+- kvm-qcow1-Check-maximum-cluster-size.patch [bz#1097229]
+- kvm-qcow1-Validate-L2-table-size-CVE-2014-0222.patch [bz#1097229]
+- kvm-qcow1-Validate-image-size-CVE-2014-0223.patch [bz#1097236]
+- kvm-qcow1-Stricter-backing-file-length-check.patch [bz#1097236]
+- kvm-char-restore-read-callback-on-a-reattached-hotplug-c.patch [bz#1110219]
+- kvm-qcow2-Free-preallocated-zero-clusters.patch [bz#1110188]
+- kvm-qemu-iotests-Discard-preallocated-zero-clusters.patch [bz#1110188]
+- Resolves: bz#1095677
+  (CVE-2013-4148 qemu-kvm: qemu: virtio-net: buffer overflow on invalid state load [rhel-7.0.z])
+- Resolves: bz#1095684
+  (CVE-2013-4149 qemu-kvm: qemu: virtio-net: out-of-bounds buffer write on load [rhel-7.0.z])
+- Resolves: bz#1095689
+  (CVE-2013-4150 qemu-kvm: qemu: virtio-net: out-of-bounds buffer write on invalid state load [rhel-7.0.z])
+- Resolves: bz#1095694
+  (CVE-2013-4151 qemu-kvm: qemu: virtio: out-of-bounds buffer write on invalid state load [rhel-7.0.z])
+- Resolves: bz#1095706
+  (CVE-2013-4527 qemu-kvm: qemu: hpet: buffer overrun on invalid state load [rhel-7.0.z])
+- Resolves: bz#1095714
+  (CVE-2013-4529 qemu-kvm: qemu: hw/pci/pcie_aer.c: buffer overrun on invalid state load [rhel-7.0.z])
+- Resolves: bz#1095737
+  (CVE-2013-6399 qemu-kvm: qemu: virtio: buffer overrun on incoming migration [rhel-7.0.z])
+- Resolves: bz#1095741
+  (CVE-2013-4542 qemu-kvm: qemu: virtio-scsi: buffer overrun on invalid state load [rhel-7.0.z])
+- Resolves: bz#1095746
+  (CVE-2013-4541 qemu-kvm: qemu: usb: insufficient sanity checking of setup_index+setup_len in post_load [rhel-7.0.z])
+- Resolves: bz#1095765
+  (CVE-2013-4535 CVE-2013-4536 qemu-kvm: qemu: virtio: insufficient validation of num_sg when mapping [rhel-7.0.z])
+- Resolves: bz#1095782
+  (CVE-2014-0182 qemu-kvm: qemu: virtio: out-of-bounds buffer write on state load with invalid config_len [rhel-7.0.z])
+- Resolves: bz#1096828
+  (CVE-2014-3461 qemu-kvm: Qemu: usb: fix up post load checks [rhel-7.0.z])
+- Resolves: bz#1097229
+  (CVE-2014-0222 qemu-kvm: Qemu: qcow1: validate L2 table size to avoid integer overflows [rhel-7.0.z])
+- Resolves: bz#1097236
+  (CVE-2014-0223 qemu-kvm: Qemu: qcow1: validate image size to avoid out-of-bounds memory access [rhel-7.0.z])
+- Resolves: bz#1110188
+  (qcow2 corruptions (leaked clusters after installing a rhel7 guest using virtio_scsi))
+- Resolves: bz#1110189
+  (migration can not finish with 1024k 'remaining ram' left after hotunplug 4 nics)
+- Resolves: bz#1110191
+  (Reduce the migrate cache size during migration causes qemu segment fault)
+- Resolves: bz#1110219
+  (Guest can't receive any character transmitted from host after hot unplugging virtserialport then hot plugging again)
+
 * Wed May 07 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.2
 - kvm-pc-add-hot_add_cpu-callback-to-all-machine-types.patch [bz#1094820]
 - Resolves: bz#1094820
