@@ -73,7 +73,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 60%{?dist}.5
+Release: 60%{?dist}.7
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -2294,6 +2294,46 @@ Patch1122: kvm-zero-initialize-KVM_SET_GSI_ROUTING-input.patch
 Patch1123: kvm-skip-system-call-when-msi-route-is-unchanged.patch
 # For bz#1095782 - CVE-2014-0182 qemu-kvm: qemu: virtio: out-of-bounds buffer write on state load with invalid config_len [rhel-7.0.z]
 Patch1124: kvm-Allow-mismatched-virtio-config-len.patch
+# For bz#1095706 - CVE-2013-4527 qemu-kvm: qemu: hpet: buffer overrun on invalid state load [rhel-7.0.z]
+Patch1125: kvm-vmstate-reduce-code-duplication.patch
+# For bz#1110693 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+# For bz#1110695 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+Patch1126: kvm-vfio-pci-Add-debug-config-options-to-disable-MSI-X-K.patch
+# For bz#1110693 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+# For bz#1110695 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+Patch1127: kvm-vfio-correct-debug-macro-typo.patch
+# For bz#1110693 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+# For bz#1110695 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+Patch1128: kvm-vfio-pci-Fix-MSI-X-debug-code.patch
+# For bz#1110693 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+# For bz#1110695 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+Patch1129: kvm-vfio-pci-Fix-MSI-X-masking-performance.patch
+# For bz#1110693 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+# For bz#1110695 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+Patch1130: kvm-vfio-Fix-MSI-X-vector-expansion.patch
+# For bz#1110693 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+# For bz#1110695 - 2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput
+Patch1131: kvm-vfio-Don-t-cache-MSIMessage.patch
+# For bz#1130149 - rx filter incorrect when guest disables VLAN filtering
+Patch1132: kvm-virtio-net-Do-not-filter-VLANs-without-F_CTRL_VLAN.patch
+# For bz#1130149 - rx filter incorrect when guest disables VLAN filtering
+Patch1133: kvm-virtio-net-add-vlan-receive-state-to-RxFilterInfo.patch
+# For bz#1124660 - [FJ7.0 Bug] RHEL7.0 guest attaching 150 or more virtio-blk disks fails to start up
+Patch1134: kvm-memory-Don-t-call-memory_region_update_coalesced_ran.patch
+# For bz#1132806 - advertise active commit to libvirt
+Patch1135: kvm-mirror-Fix-resource-leak-when-bdrv_getlength-fails.patch
+# For bz#1132806 - advertise active commit to libvirt
+Patch1136: kvm-blockjob-Add-block_job_yield.patch
+# For bz#1132806 - advertise active commit to libvirt
+Patch1137: kvm-mirror-Go-through-ready-complete-process-for-0-len-i.patch
+# For bz#1132806 - advertise active commit to libvirt
+Patch1138: kvm-qemu-iotests-Test-BLOCK_JOB_READY-event-for-0Kb-imag.patch
+# For bz#1132806 - advertise active commit to libvirt
+Patch1139: kvm-block-make-top-argument-to-block-commit-optional.patch
+# For bz#1132806 - advertise active commit to libvirt
+Patch1140: kvm-qemu-iotests-Test-0-length-image-for-mirror.patch
+# For bz#1132806 - advertise active commit to libvirt
+Patch1141: kvm-mirror-Fix-qiov-size-for-short-requests.patch
 
 
 BuildRequires: zlib-devel
@@ -3620,6 +3660,23 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1122 -p1
 %patch1123 -p1
 %patch1124 -p1
+%patch1125 -p1
+%patch1126 -p1
+%patch1127 -p1
+%patch1128 -p1
+%patch1129 -p1
+%patch1130 -p1
+%patch1131 -p1
+%patch1132 -p1
+%patch1133 -p1
+%patch1134 -p1
+%patch1135 -p1
+%patch1136 -p1
+%patch1137 -p1
+%patch1138 -p1
+%patch1139 -p1
+%patch1140 -p1
+%patch1141 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -4036,6 +4093,37 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
+* Tue Aug 26 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.7
+- kvm-mirror-Fix-resource-leak-when-bdrv_getlength-fails.patch [bz#1132806]
+- kvm-blockjob-Add-block_job_yield.patch [bz#1132806]
+- kvm-mirror-Go-through-ready-complete-process-for-0-len-i.patch [bz#1132806]
+- kvm-qemu-iotests-Test-BLOCK_JOB_READY-event-for-0Kb-imag.patch [bz#1132806]
+- kvm-block-make-top-argument-to-block-commit-optional.patch [bz#1132806]
+- kvm-qemu-iotests-Test-0-length-image-for-mirror.patch [bz#1132806]
+- kvm-mirror-Fix-qiov-size-for-short-requests.patch [bz#1132806]
+- Resolves: bz#1132806
+  (advertise active commit to libvirt)
+
+* Fri Aug 15 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.6
+- kvm-vmstate-reduce-code-duplication.patch [bz#1095706]
+- kvm-vfio-pci-Add-debug-config-options-to-disable-MSI-X-K.patch [bz#1110693 bz#1110695]
+- kvm-vfio-correct-debug-macro-typo.patch [bz#1110693 bz#1110695]
+- kvm-vfio-pci-Fix-MSI-X-debug-code.patch [bz#1110693 bz#1110695]
+- kvm-vfio-pci-Fix-MSI-X-masking-performance.patch [bz#1110693 bz#1110695]
+- kvm-vfio-Fix-MSI-X-vector-expansion.patch [bz#1110693 bz#1110695]
+- kvm-vfio-Don-t-cache-MSIMessage.patch [bz#1110693 bz#1110695]
+- kvm-virtio-net-Do-not-filter-VLANs-without-F_CTRL_VLAN.patch [bz#1130149]
+- kvm-virtio-net-add-vlan-receive-state-to-RxFilterInfo.patch [bz#1130149]
+- kvm-memory-Don-t-call-memory_region_update_coalesced_ran.patch [bz#1124660]
+- Resolves: bz#1110693
+  (2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput)
+- Resolves: bz#1110695
+  (2x RHEL 5.10 VM running on RHEL 7 KVM have low TCP_STREAM throughput)
+- Resolves: bz#1124660
+  ([FJ7.0 Bug] RHEL7.0 guest attaching 150 or more virtio-blk disks fails to start up)
+- Resolves: bz#1130149
+  (rx filter incorrect when guest disables VLAN filtering)
+
 * Wed Jul 02 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.5
 - kvm-Allow-mismatched-virtio-config-len.patch [bz#1095782]
 - Resolves: bz#1095782
