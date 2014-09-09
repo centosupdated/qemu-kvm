@@ -73,7 +73,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 60%{?dist}.7
+Release: 60%{?dist}.7.0.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -4093,6 +4093,9 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
+* Mon Sep  8 2014 Johnny Hughes <johnny@centos.org> - 1.5.3-60.el7_0.7.0.1
+- Rebuild with a newer kernel, no code changes
+
 * Tue Aug 26 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.7
 - kvm-mirror-Fix-resource-leak-when-bdrv_getlength-fails.patch [bz#1132806]
 - kvm-blockjob-Add-block_job_yield.patch [bz#1132806]
