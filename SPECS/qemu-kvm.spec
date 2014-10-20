@@ -73,7 +73,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 60%{?dist}.7.0.1
+Release: 60%{?dist}.10
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -2334,6 +2334,28 @@ Patch1139: kvm-block-make-top-argument-to-block-commit-optional.patch
 Patch1140: kvm-qemu-iotests-Test-0-length-image-for-mirror.patch
 # For bz#1132806 - advertise active commit to libvirt
 Patch1141: kvm-mirror-Fix-qiov-size-for-short-requests.patch
+# For bz#1145055 - vmstate_xhci_event: fix unterminated field list [rhel-7.0.z]
+Patch1142: kvm-vmstate_xhci_event-fix-unterminated-field-list.patch
+# For bz#1145055 - vmstate_xhci_event: fix unterminated field list [rhel-7.0.z]
+Patch1143: kvm-vmstate_xhci_event-bug-compat-with-RHEL-7.0-RHEL-onl.patch
+# For bz#1139117 - CVE-2014-3615 qemu-kvm: Qemu: crash when guest sets high resolution [rhel-7.0.z]
+Patch1144: kvm-vbe-make-bochs-dispi-interface-return-the-correct-me.patch
+# For bz#1139117 - CVE-2014-3615 qemu-kvm: Qemu: crash when guest sets high resolution [rhel-7.0.z]
+Patch1145: kvm-vbe-rework-sanity-checks.patch
+# For bz#1139117 - CVE-2014-3615 qemu-kvm: Qemu: crash when guest sets high resolution [rhel-7.0.z]
+Patch1146: kvm-spice-display-add-display-channel-id-to-the-debug-me.patch
+# For bz#1139117 - CVE-2014-3615 qemu-kvm: Qemu: crash when guest sets high resolution [rhel-7.0.z]
+Patch1147: kvm-spice-make-sure-we-don-t-overflow-ssd-buf.patch
+# For bz#1141189 - bug in scsi_block_new_request() function introduced by upstream commit 137745c5c60f083ec982fe9e861e8c16ebca1ba8
+Patch1148: kvm-scsi-disk-fix-bug-in-scsi_block_new_request-introduc.patch
+# For bz#1122925 - Maintain relative path to backing file image during live merge (block-commit)
+Patch1149: kvm-block-add-helper-function-to-determine-if-a-BDS-is-i.patch
+# For bz#1122925 - Maintain relative path to backing file image during live merge (block-commit)
+Patch1150: kvm-block-extend-block-commit-to-accept-a-string-for-the.patch
+# For bz#1122925 - Maintain relative path to backing file image during live merge (block-commit)
+Patch1151: kvm-block-add-backing-file-option-to-block-stream.patch
+# For bz#1122925 - Maintain relative path to backing file image during live merge (block-commit)
+Patch1152: kvm-block-add-__com.redhat_change-backing-file-qmp-comma.patch
 
 
 BuildRequires: zlib-devel
@@ -3677,6 +3699,17 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1139 -p1
 %patch1140 -p1
 %patch1141 -p1
+%patch1142 -p1
+%patch1143 -p1
+%patch1144 -p1
+%patch1145 -p1
+%patch1146 -p1
+%patch1147 -p1
+%patch1148 -p1
+%patch1149 -p1
+%patch1150 -p1
+%patch1151 -p1
+%patch1152 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -4093,8 +4126,30 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
-* Mon Sep  8 2014 Johnny Hughes <johnny@centos.org> - 1.5.3-60.el7_0.7.0.1
-- Rebuild with a newer kernel, no code changes
+* Mon Sep 29 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.10
+- kvm-block-add-helper-function-to-determine-if-a-BDS-is-i.patch [bz#1122925]
+- kvm-block-extend-block-commit-to-accept-a-string-for-the.patch [bz#1122925]
+- kvm-block-add-backing-file-option-to-block-stream.patch [bz#1122925]
+- kvm-block-add-__com.redhat_change-backing-file-qmp-comma.patch [bz#1122925]
+- Resolves: bz#1122925
+  (Maintain relative path to backing file image during live merge (block-commit))
+
+* Tue Sep 23 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.9
+- kvm-scsi-disk-fix-bug-in-scsi_block_new_request-introduc.patch [bz#1141189]
+- Resolves: bz#1141189
+  (bug in scsi_block_new_request() function introduced by upstream commit 137745c5c60f083ec982fe9e861e8c16ebca1ba8)
+
+* Mon Sep 22 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.8
+- kvm-vmstate_xhci_event-fix-unterminated-field-list.patch [bz#1145055]
+- kvm-vmstate_xhci_event-bug-compat-with-RHEL-7.0-RHEL-onl.patch [bz#1145055]
+- kvm-vbe-make-bochs-dispi-interface-return-the-correct-me.patch [bz#1139117]
+- kvm-vbe-rework-sanity-checks.patch [bz#1139117]
+- kvm-spice-display-add-display-channel-id-to-the-debug-me.patch [bz#1139117]
+- kvm-spice-make-sure-we-don-t-overflow-ssd-buf.patch [bz#1139117]
+- Resolves: bz#1139117
+  (CVE-2014-3615 qemu-kvm: Qemu: crash when guest sets high resolution [rhel-7.0.z])
+- Resolves: bz#1145055
+  (vmstate_xhci_event: fix unterminated field list [rhel-7.0.z])
 
 * Tue Aug 26 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.7
 - kvm-mirror-Fix-resource-leak-when-bdrv_getlength-fails.patch [bz#1132806]
