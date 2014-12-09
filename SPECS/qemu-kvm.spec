@@ -73,7 +73,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 60%{?dist}.10
+Release: 60%{?dist}.11
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -2356,6 +2356,20 @@ Patch1150: kvm-block-extend-block-commit-to-accept-a-string-for-the.patch
 Patch1151: kvm-block-add-backing-file-option-to-block-stream.patch
 # For bz#1122925 - Maintain relative path to backing file image during live merge (block-commit)
 Patch1152: kvm-block-add-__com.redhat_change-backing-file-qmp-comma.patch
+# For bz#1166605 - qemu-img convert intermittently corrupts output images
+Patch1153: kvm-block-raw-posix-Try-both-FIEMAP-and-SEEK_HOLE.patch
+# For bz#1166605 - qemu-img convert intermittently corrupts output images
+Patch1154: kvm-block-raw-posix-Fix-disk-corruption-in-try_fiemap.patch
+# For bz#1166605 - qemu-img convert intermittently corrupts output images
+Patch1155: kvm-block-raw-posix-use-seek_hole-ahead-of-fiemap.patch
+# For bz#1166605 - qemu-img convert intermittently corrupts output images
+Patch1156: kvm-raw-posix-Fix-raw_co_get_block_status-after-EOF.patch
+# For bz#1166605 - qemu-img convert intermittently corrupts output images
+Patch1157: kvm-raw-posix-raw_co_get_block_status-return-value.patch
+# For bz#1166605 - qemu-img convert intermittently corrupts output images
+Patch1158: kvm-raw-posix-SEEK_HOLE-suffices-get-rid-of-FIEMAP.patch
+# For bz#1166605 - qemu-img convert intermittently corrupts output images
+Patch1159: kvm-raw-posix-The-SEEK_HOLE-code-is-flawed-rewrite-it.patch
 
 
 BuildRequires: zlib-devel
@@ -3710,6 +3724,13 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1150 -p1
 %patch1151 -p1
 %patch1152 -p1
+%patch1153 -p1
+%patch1154 -p1
+%patch1155 -p1
+%patch1156 -p1
+%patch1157 -p1
+%patch1158 -p1
+%patch1159 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -4126,6 +4147,17 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
+* Mon Nov 24 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.11
+- kvm-block-raw-posix-Try-both-FIEMAP-and-SEEK_HOLE.patch [bz#1166605]
+- kvm-block-raw-posix-Fix-disk-corruption-in-try_fiemap.patch [bz#1166605]
+- kvm-block-raw-posix-use-seek_hole-ahead-of-fiemap.patch [bz#1166605]
+- kvm-raw-posix-Fix-raw_co_get_block_status-after-EOF.patch [bz#1166605]
+- kvm-raw-posix-raw_co_get_block_status-return-value.patch [bz#1166605]
+- kvm-raw-posix-SEEK_HOLE-suffices-get-rid-of-FIEMAP.patch [bz#1166605]
+- kvm-raw-posix-The-SEEK_HOLE-code-is-flawed-rewrite-it.patch [bz#1166605]
+- Resolves: bz#1166605
+  (qemu-img convert intermittently corrupts output images)
+
 * Mon Sep 29 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-60.el7_0.10
 - kvm-block-add-helper-function-to-determine-if-a-BDS-is-i.patch [bz#1122925]
 - kvm-block-extend-block-commit-to-accept-a-string-for-the.patch [bz#1122925]
