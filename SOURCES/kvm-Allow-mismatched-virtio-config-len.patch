@@ -1,16 +1,16 @@
-From 88fd47b4c3a1a272d7e21ba0e7358e0a4e9ecf88 Mon Sep 17 00:00:00 2001
+From 3741ae811d3287e34779a307480dfb3e93dbb451 Mon Sep 17 00:00:00 2001
 From: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
-Date: Mon, 30 Jun 2014 11:10:01 +0200
+Date: Mon, 30 Jun 2014 09:49:51 +0200
 Subject: [PATCH] Allow mismatched virtio config-len
 
 RH-Author: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
-Message-id: <1404126601-23992-2-git-send-email-dgilbert@redhat.com>
-Patchwork-id: 59407
-O-Subject: [RHEL-7.0.z qemu-kvm PATCH 1/1] Allow mismatched virtio config-len
-Bugzilla: 1095782
-RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
-RH-Acked-by: Juan Quintela <quintela@redhat.com>
+Message-id: <1404121791-14438-2-git-send-email-dgilbert@redhat.com>
+Patchwork-id: 59405
+O-Subject: [RHEL-7.1 qemu-kvm PATCH 1/1] Allow mismatched virtio config-len
+Bugzilla: 1113009
 RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
+RH-Acked-by: Juan Quintela <quintela@redhat.com>
+RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 
 From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
 

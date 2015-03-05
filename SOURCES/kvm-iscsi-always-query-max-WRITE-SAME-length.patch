@@ -1,4 +1,4 @@
-From 0be3bd54babffebdc68e274a926ccecb77b2537c Mon Sep 17 00:00:00 2001
+From 5ef7ecc30ffede5d4970165f471ae5d066488fcd Mon Sep 17 00:00:00 2001
 From: Fam Zheng <famz@redhat.com>
 Date: Fri, 4 Apr 2014 05:56:02 +0200
 Subject: [PATCH 07/12] iscsi: always query max WRITE SAME length
@@ -7,7 +7,7 @@ RH-Author: Fam Zheng <famz@redhat.com>
 Message-id: <1396590962-25815-8-git-send-email-famz@redhat.com>
 Patchwork-id: 58344
 O-Subject: [RHEL-7 0day qemu-kvm PATCH 7/7] iscsi: always query max WRITE SAME length
-Bugzilla: 1090978
+Bugzilla: 1083413
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>

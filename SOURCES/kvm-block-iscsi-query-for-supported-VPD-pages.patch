@@ -1,4 +1,4 @@
-From ea065d17bd4302027839cde0b038061ccfe616a4 Mon Sep 17 00:00:00 2001
+From ce9c2ba7bd509d0d92c6f5a12ea27b9899126d6d Mon Sep 17 00:00:00 2001
 From: Fam Zheng <famz@redhat.com>
 Date: Fri, 4 Apr 2014 05:55:58 +0200
 Subject: [PATCH 03/12] block/iscsi: query for supported VPD pages
@@ -7,7 +7,7 @@ RH-Author: Fam Zheng <famz@redhat.com>
 Message-id: <1396590962-25815-4-git-send-email-famz@redhat.com>
 Patchwork-id: 58340
 O-Subject: [RHEL-7 0day qemu-kvm PATCH 3/7] block/iscsi: query for supported VPD pages
-Bugzilla: 1090978
+Bugzilla: 1083413
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>

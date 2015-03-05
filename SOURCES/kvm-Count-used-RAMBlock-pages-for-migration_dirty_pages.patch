@@ -1,20 +1,20 @@
-From 118493a7515526d7adc52b1ca1b667db1458e98c Mon Sep 17 00:00:00 2001
+From 20a401a160bb959469e95cc809b53609eedccb40 Mon Sep 17 00:00:00 2001
 From: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 Date: Thu, 8 May 2014 11:27:33 +0200
-Subject: [PATCH 21/30] Count used RAMBlock pages for migration_dirty_pages
+Subject: [PATCH 08/31] Count used RAMBlock pages for migration_dirty_pages
 
 RH-Author: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 Message-id: <1399548453-9181-2-git-send-email-dgilbert@redhat.com>
 Patchwork-id: 58746
 O-Subject: [RHEL7.1/RHEL7.0.z qemu-kvm PATCH 1/1] Count used RAMBlock pages for migration_dirty_pages
-Bugzilla: 1110189
+Bugzilla: 1074913
 RH-Acked-by: Juan Quintela <quintela@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Amit Shah <amit.shah@redhat.com>
 
 From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
 
-This is a fix for a bug triggered by a migration after hot unplugging
+This is a fix for a bug* triggered by a migration after hot unplugging
 a few virtio-net NICs, that caused migration never to converge, because
 'migration_dirty_pages' is incorrectly initialised.
 
@@ -28,6 +28,8 @@ however hotunplug can leave this space sparse, and hence
 migration_dirty_pages ended up too large.
 
 Signed-off-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
+
+(* https://bugzilla.redhat.com/show_bug.cgi?id=1074913 )
 
 Signed-off-by: Juan Quintela <quintela@redhat.com>
 (cherry picked from commit e30d1d8c7195848abb28a8c734a82b845b8b456a)

@@ -1,13 +1,13 @@
-From ed30bd1d0e45463cc48aeb839b4ae3c65009ce79 Mon Sep 17 00:00:00 2001
+From 546f9e97d193307a2ca26c11bf1162d07cc2d31f Mon Sep 17 00:00:00 2001
 From: Michael S. Tsirkin <mst@redhat.com>
-Date: Wed, 14 May 2014 08:24:43 +0200
-Subject: [PATCH 13/30] hw/pci/pcie_aer.c: fix buffer overruns on invalid state load
+Date: Wed, 14 May 2014 08:52:59 +0200
+Subject: [PATCH 24/31] hw/pci/pcie_aer.c: fix buffer overruns on invalid state load
 
 RH-Author: Michael S. Tsirkin <mst@redhat.com>
-Message-id: <1400055633-6261-5-git-send-email-mst@redhat.com>
-Patchwork-id: 58852
-O-Subject: [PATCH qemu-kvm RHEL7.0.z 5/5] hw/pci/pcie_aer.c: fix buffer overruns on invalid state load
-Bugzilla: 1095714
+Message-id: <1400057538-6975-6-git-send-email-mst@redhat.com>
+Patchwork-id: 58872
+O-Subject: [PATCH qemu-kvm RHEL7.1 5/5] hw/pci/pcie_aer.c: fix buffer overruns on invalid state load
+Bugzilla: 1095716
 RH-Acked-by: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 RH-Acked-by: Marcel Apfelbaum <marcel.a@redhat.com>
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
@@ -33,8 +33,8 @@ Signed-off-by: Juan Quintela <quintela@redhat.com>
 (cherry picked from commit 5f691ff91d323b6f97c6600405a7f9dc115a0ad1)
 
 Tested: lightly on developer's box
-Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7450401
-Bugzilla:1095714
+Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7452039
+Bugzilla:1095716
 ---
  hw/pci/pcie_aer.c | 10 +++++++++-
  1 file changed, 9 insertions(+), 1 deletion(-)

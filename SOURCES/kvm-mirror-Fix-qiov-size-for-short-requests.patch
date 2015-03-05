@@ -1,12 +1,12 @@
-From cb60b78e889e738f88e4c056d7312290869e4f1d Mon Sep 17 00:00:00 2001
+From 332e8935dd300a4c6f77407e281fe339759bc505 Mon Sep 17 00:00:00 2001
 From: Eric Blake <eblake@redhat.com>
 Date: Wed, 20 Aug 2014 16:40:14 +0200
-Subject: [PATCH 7/7] mirror: Fix qiov size for short requests
+Subject: [PATCH 11/11] mirror: Fix qiov size for short requests
 
 Message-id: <1408552814-23031-8-git-send-email-eblake@redhat.com>
 Patchwork-id: 60650
 O-Subject: [qemu-kvm-rhev 7.0.z PATCH 7/7] mirror: Fix qiov size for short requests
-Bugzilla: 1132806
+Bugzilla: 1130603
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Fam Zheng <famz@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>

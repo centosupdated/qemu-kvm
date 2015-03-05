@@ -1,12 +1,12 @@
-From 2b17bf64d8b033b7a85b67597282d1751d027d7a Mon Sep 17 00:00:00 2001
+From 470f4cc7e63a96872463ab7a4a1c23689e32036b Mon Sep 17 00:00:00 2001
 From: Eric Blake <eblake@redhat.com>
 Date: Wed, 20 Aug 2014 16:40:11 +0200
-Subject: [PATCH 4/7] qemu-iotests: Test BLOCK_JOB_READY event for 0Kb image active commit
+Subject: [PATCH 08/11] qemu-iotests: Test BLOCK_JOB_READY event for 0Kb image active commit
 
 Message-id: <1408552814-23031-5-git-send-email-eblake@redhat.com>
 Patchwork-id: 60649
 O-Subject: [qemu-kvm-rhev 7.0.z PATCH 4/7] qemu-iotests: Test BLOCK_JOB_READY event for 0Kb image active commit
-Bugzilla: 1132806
+Bugzilla: 1130603
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Fam Zheng <famz@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>

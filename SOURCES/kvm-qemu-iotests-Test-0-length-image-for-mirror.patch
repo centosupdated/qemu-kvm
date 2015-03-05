@@ -1,12 +1,12 @@
-From 8042a9daf7913e39b7ee4f6417f1d934e5dabbff Mon Sep 17 00:00:00 2001
+From 54287567a2e235abe6967e15dd46eeebe8834f3b Mon Sep 17 00:00:00 2001
 From: Eric Blake <eblake@redhat.com>
 Date: Wed, 20 Aug 2014 16:40:13 +0200
-Subject: [PATCH 6/7] qemu-iotests: Test 0-length image for mirror
+Subject: [PATCH 10/11] qemu-iotests: Test 0-length image for mirror
 
 Message-id: <1408552814-23031-7-git-send-email-eblake@redhat.com>
 Patchwork-id: 60648
 O-Subject: [qemu-kvm-rhev 7.0.z PATCH 6/7] qemu-iotests: Test 0-length image for mirror
-Bugzilla: 1132806
+Bugzilla: 1130603
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Fam Zheng <famz@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>

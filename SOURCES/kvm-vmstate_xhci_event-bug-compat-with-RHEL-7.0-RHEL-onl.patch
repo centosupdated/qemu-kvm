@@ -1,12 +1,12 @@
-From a0a7c88ceec2443192ec27242b176b66f82dd74a Mon Sep 17 00:00:00 2001
+From 713d4d69d84774949c7306289724c2463dbeab1d Mon Sep 17 00:00:00 2001
 From: Laszlo Ersek <lersek@redhat.com>
 Date: Mon, 1 Sep 2014 13:36:53 +0200
-Subject: [PATCH 2/6] vmstate_xhci_event: bug compat with RHEL-7.0 (RHEL only)
+Subject: [PATCH 06/12] vmstate_xhci_event: bug compat with RHEL-7.0 (RHEL only)
 
 Message-id: <1409578613-11909-3-git-send-email-lersek@redhat.com>
 Patchwork-id: 60782
 O-Subject: [PATCH RHEL-7.0.z/RHEL-7.1.0 qemu-kvm 2/2] vmstate_xhci_event: bug compat with RHEL-7.0 (RHEL only)
-Bugzilla: 1145055
+Bugzilla: 1122147
 RH-Acked-by: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 RH-Acked-by: Amit Shah <amit.shah@redhat.com>
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
@@ -84,14 +84,13 @@ Suggested-by: Amit Shah <amit.shah@redhat.com>
 Suggested-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Suggested-by: Markus Armbruster <armbru@redhat.com>
 Signed-off-by: Laszlo Ersek <lersek@redhat.com>
-
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  hw/usb/hcd-xhci.c |   27 ++++++++++++++++++++-------
  1 files changed, 20 insertions(+), 7 deletions(-)
 
 diff --git a/hw/usb/hcd-xhci.c b/hw/usb/hcd-xhci.c
-index dbdf6b1..9f97167 100644
+index 0ef2bc4..2c9e36a 100644
 --- a/hw/usb/hcd-xhci.c
 +++ b/hw/usb/hcd-xhci.c
 @@ -420,6 +420,8 @@ typedef struct XHCIEvent {

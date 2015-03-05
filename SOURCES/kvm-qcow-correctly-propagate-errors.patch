@@ -1,19 +1,21 @@
-From 8e046eb446573101d92b41a88ebe1066a42d653c Mon Sep 17 00:00:00 2001
+From 7f2252627e64e975707b01eb1f4da7c2015ca457 Mon Sep 17 00:00:00 2001
 From: Kevin Wolf <kwolf@redhat.com>
 Date: Mon, 2 Jun 2014 13:54:43 +0200
-Subject: [PATCH 22/30] qcow: correctly propagate errors
+Subject: [PATCH 26/31] qcow: correctly propagate errors
 
 RH-Author: Kevin Wolf <kwolf@redhat.com>
 Message-id: <1401717288-3918-2-git-send-email-kwolf@redhat.com>
 Patchwork-id: 59096
 O-Subject: [RHEL-7.1/7.0.z qemu-kvm PATCH 1/6] qcow: correctly propagate errors
-Bugzilla: 1097229
+Bugzilla: 1097229 1097230
 RH-Acked-by: Max Reitz <mreitz@redhat.com>
 RH-Acked-by: Fam Zheng <famz@redhat.com>
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 
 From: Paolo Bonzini <pbonzini@redhat.com>
+
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=1097230
 
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Reviewed-by: Fam Zheng <famz@redhat.com>

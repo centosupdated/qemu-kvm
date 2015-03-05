@@ -1,12 +1,12 @@
-From 997ea047468b04f18925ba1309068d69c16bdcc4 Mon Sep 17 00:00:00 2001
+From 27d5bab00da6a59c9eae2e5f66dc985f1a0b95ac Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
 Date: Mon, 15 Sep 2014 13:08:23 +0200
-Subject: [PATCH 6/6] spice: make sure we don't overflow ssd->buf
+Subject: [PATCH 4/4] spice: make sure we don't overflow ssd->buf
 
 Message-id: <1410786503-19794-5-git-send-email-kraxel@redhat.com>
 Patchwork-id: 61136
 O-Subject: [RHEL-7.1 qemu-kvm PATCH 4/4] spice: make sure we don't overflow ssd->buf
-Bugzilla: 1139117
+Bugzilla: 1139118
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
@@ -38,10 +38,10 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  1 files changed, 15 insertions(+), 5 deletions(-)
 
 diff --git a/ui/spice-display.c b/ui/spice-display.c
-index da45282..dce9c1b 100644
+index 5d0a21e..dc8be8a 100644
 --- a/ui/spice-display.c
 +++ b/ui/spice-display.c
-@@ -308,11 +308,23 @@ void qemu_spice_create_host_memslot(SimpleSpiceDisplay *ssd)
+@@ -291,11 +291,23 @@ void qemu_spice_create_host_memslot(SimpleSpiceDisplay *ssd)
  void qemu_spice_create_host_primary(SimpleSpiceDisplay *ssd)
  {
      QXLDevSurfaceCreate surface;
@@ -67,7 +67,7 @@ index da45282..dce9c1b 100644
  
      surface.format     = SPICE_SURFACE_FMT_32_xRGB;
      surface.width      = surface_width(ssd->ds);
-@@ -343,8 +355,6 @@ void qemu_spice_display_init_common(SimpleSpiceDisplay *ssd)
+@@ -326,8 +338,6 @@ void qemu_spice_display_init_common(SimpleSpiceDisplay *ssd)
      if (ssd->num_surfaces == 0) {
          ssd->num_surfaces = 1024;
      }
@@ -76,7 +76,7 @@ index da45282..dce9c1b 100644
  }
  
  /* display listener callbacks */
-@@ -463,7 +473,7 @@ static void interface_get_init_info(QXLInstance *sin, QXLDevInitInfo *info)
+@@ -446,7 +456,7 @@ static void interface_get_init_info(QXLInstance *sin, QXLDevInitInfo *info)
      info->num_memslots = NUM_MEMSLOTS;
      info->num_memslots_groups = NUM_MEMSLOTS_GROUPS;
      info->internal_groupslot_id = 0;

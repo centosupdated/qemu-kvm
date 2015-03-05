@@ -1,12 +1,12 @@
-From 8f381e0473b6ce4d068048f04043097209526b02 Mon Sep 17 00:00:00 2001
+From 04981be7338ba396410cdab91612c17d6383d3a3 Mon Sep 17 00:00:00 2001
 From: Max Reitz <mreitz@redhat.com>
 Date: Tue, 18 Nov 2014 15:30:14 +0100
-Subject: [PATCH 1/7] block/raw-posix: Try both FIEMAP and SEEK_HOLE
+Subject: [PATCH 35/41] block/raw-posix: Try both FIEMAP and SEEK_HOLE
 
 Message-id: <1416324620-16229-2-git-send-email-mreitz@redhat.com>
 Patchwork-id: 62436
 O-Subject: [RHEL-7.1/7.0.z qemu-kvm PATCH v3 1/7] block/raw-posix: Try both FIEMAP and SEEK_HOLE
-Bugzilla: 1166605
+Bugzilla: 1160237
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
@@ -33,10 +33,10 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  1 file changed, 77 insertions(+), 50 deletions(-)
 
 diff --git a/block/raw-posix.c b/block/raw-posix.c
-index 9ee5b8e..965dda8 100644
+index cfe7452..5f57412 100644
 --- a/block/raw-posix.c
 +++ b/block/raw-posix.c
-@@ -146,6 +146,9 @@ typedef struct BDRVRawState {
+@@ -147,6 +147,9 @@ typedef struct BDRVRawState {
      bool has_discard:1;
      bool has_write_zeroes:1;
      bool discard_zeroes:1;
@@ -46,7 +46,7 @@ index 9ee5b8e..965dda8 100644
  } BDRVRawState;
  
  typedef struct BDRVRawReopenState {
-@@ -1257,53 +1260,29 @@ static int raw_create(const char *filename, QEMUOptionParameter *options,
+@@ -1305,53 +1308,29 @@ out:
      return result;
  }
  
@@ -109,7 +109,7 @@ index 9ee5b8e..965dda8 100644
      }
  
      if (f.fm.fm_mapped_extents == 0) {
-@@ -1311,44 +1290,92 @@ static int64_t coroutine_fn raw_co_get_block_status(BlockDriverState *bs,
+@@ -1359,44 +1338,92 @@ static int64_t coroutine_fn raw_co_get_block_status(BlockDriverState *bs,
           * f.fm.fm_start + f.fm.fm_length must be clamped to the file size!
           */
          off_t length = lseek(s->fd, 0, SEEK_END);

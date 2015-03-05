@@ -1,13 +1,13 @@
-From fbae1c1a80fc0c1495c86695f5f48ee1003c2a1a Mon Sep 17 00:00:00 2001
+From 798f06c3737233a836584a72565f8076907365d9 Mon Sep 17 00:00:00 2001
 From: Michael S. Tsirkin <mst@redhat.com>
-Date: Wed, 14 May 2014 08:07:39 +0200
-Subject: [PATCH 01/30] virtio-net: fix buffer overflow on invalid state load
+Date: Wed, 14 May 2014 08:31:36 +0200
+Subject: [PATCH 09/31] virtio-net: fix buffer overflow on invalid state load
 
 RH-Author: Michael S. Tsirkin <mst@redhat.com>
-Message-id: <1400054498-4366-1-git-send-email-mst@redhat.com>
-Patchwork-id: 58839
-O-Subject: [PATCH qemu-kvm RHEL7.0] virtio-net: fix buffer overflow on invalid state load
-Bugzilla: 1095677
+Message-id: <1400056285-6688-1-git-send-email-mst@redhat.com>
+Patchwork-id: 58855
+O-Subject: [PATCH qemu-kvm RHEL7.1] virtio-net: fix buffer overflow on invalid state load
+Bugzilla: 1095678
 RH-Acked-by: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 RH-Acked-by: Xiao Wang <jasowang@redhat.com>
 RH-Acked-by: Amos Kong <akong@redhat.com>
@@ -48,9 +48,9 @@ Reviewed-by: Laszlo Ersek <lersek@redhat.com>
 Signed-off-by: Juan Quintela <quintela@redhat.com>
 (cherry picked from commit 71f7fe48e10a8437c9d42d859389f37157f59980)
 
-Bugzilla: 1095677
+Bugzilla: 1095678
 Tested: on developer's box
-Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7450401
+Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7452039
 ---
  include/hw/virtio/virtio-net.h | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)

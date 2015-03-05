@@ -1,12 +1,12 @@
-From df5995a56f706268a23451204eadb1823a1f93b5 Mon Sep 17 00:00:00 2001
+From a0cd3ce8aa79a08cfc41ca5926889ca591ac5cd1 Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
 Date: Mon, 15 Sep 2014 13:08:21 +0200
-Subject: [PATCH 4/6] vbe: rework sanity checks
+Subject: [PATCH 2/4] vbe: rework sanity checks
 
 Message-id: <1410786503-19794-3-git-send-email-kraxel@redhat.com>
 Patchwork-id: 61137
 O-Subject: [RHEL-7.1 qemu-kvm PATCH 2/4] vbe: rework sanity checks
-Bugzilla: 1139117
+Bugzilla: 1139118
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
@@ -46,7 +46,6 @@ Cc: secalert@redhat.com
 Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
 Reviewed-by: Laszlo Ersek <lersek@redhat.com>
 (cherry picked from commit c1b886c45dc70f247300f549dce9833f3fa2def5)
-
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  hw/display/vga.c |  154 +++++++++++++++++++++++++++++++++---------------------

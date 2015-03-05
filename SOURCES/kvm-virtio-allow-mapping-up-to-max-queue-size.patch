@@ -1,13 +1,13 @@
-From 7a967f4dd36ab8cba940bacda4c893829affcd8d Mon Sep 17 00:00:00 2001
+From c518aac987c63baaf6f039589c043e3da966974e Mon Sep 17 00:00:00 2001
 From: Michael S. Tsirkin <mst@redhat.com>
-Date: Wed, 14 May 2014 08:11:59 +0200
-Subject: [PATCH 09/30] virtio: allow mapping up to max queue size
+Date: Wed, 14 May 2014 08:34:08 +0200
+Subject: [PATCH 17/31] virtio: allow mapping up to max queue size
 
 RH-Author: Michael S. Tsirkin <mst@redhat.com>
-Message-id: <1400054952-6106-2-git-send-email-mst@redhat.com>
-Patchwork-id: 58847
-O-Subject: [PATCH qemu-kvm RHEL7.0 2/2] virtio: allow mapping up to max queue size
-Bugzilla: 1095765
+Message-id: <1400056377-6802-2-git-send-email-mst@redhat.com>
+Patchwork-id: 58863
+O-Subject: [PATCH qemu-kvm RHEL7.1 2/2] virtio: allow mapping up to max queue size
+Bugzilla: 1095766
 RH-Acked-by: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 RH-Acked-by: Xiao Wang <jasowang@redhat.com>
 RH-Acked-by: Amos Kong <akong@redhat.com>
@@ -23,10 +23,10 @@ Cc: qemu-stable@nongnu.org
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 
 Upstream status: 937251408051e0489f78e4db3c92e045b147b38b
-(in maintainer's tree, PULL request sent)
+(in maintainer's tree, pull request sent)
 Tested: lightly on developer's box
-Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7450401
-Bugzilla:1095765
+Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7452039
+Bugzilla:1095766
 ---
  hw/virtio/virtio.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

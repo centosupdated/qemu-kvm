@@ -1,13 +1,13 @@
-From d1ada486bbdecd785762a192eae716a3484d4f16 Mon Sep 17 00:00:00 2001
+From 790375122726ecafec569bb31bbc68df7400f3b9 Mon Sep 17 00:00:00 2001
 From: Michael S. Tsirkin <mst@redhat.com>
-Date: Wed, 14 May 2014 08:07:52 +0200
-Subject: [PATCH 05/30] virtio: avoid buffer overrun on incoming migration
+Date: Wed, 14 May 2014 08:32:06 +0200
+Subject: [PATCH 13/31] virtio: avoid buffer overrun on incoming migration
 
 RH-Author: Michael S. Tsirkin <mst@redhat.com>
-Message-id: <1400054498-4366-10-git-send-email-mst@redhat.com>
-Patchwork-id: 58843
-O-Subject: [PATCH qemu-kvm RHEL7.0] virtio: avoid buffer overrun on incoming migration
-Bugzilla: 1095737
+Message-id: <1400056285-6688-10-git-send-email-mst@redhat.com>
+Patchwork-id: 58859
+O-Subject: [PATCH qemu-kvm RHEL7.1] virtio: avoid buffer overrun on incoming migration
+Bugzilla: 1095738
 RH-Acked-by: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 RH-Acked-by: Xiao Wang <jasowang@redhat.com>
 RH-Acked-by: Amos Kong <akong@redhat.com>
@@ -31,8 +31,8 @@ Signed-off-by: Juan Quintela <quintela@redhat.com>
 (cherry picked from commit 4b53c2c72cb5541cf394033b528a6fe2a86c0ac1)
 
 Tested: lightly on developer's box
-Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7450401
-Bugzilla:1095737
+Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7452039
+Bugzilla:1095738
 ---
  hw/virtio/virtio.c | 3 +++
  1 file changed, 3 insertions(+)

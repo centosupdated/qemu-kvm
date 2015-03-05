@@ -1,7 +1,7 @@
-From c8dda202bd3faf6cdc91834586c8a42ff4a6f762 Mon Sep 17 00:00:00 2001
+From 820c45fa40b9763a207e9eeb1268f87c2ac06351 Mon Sep 17 00:00:00 2001
 From: Jeffrey Cody <jcody@redhat.com>
 Date: Fri, 19 Sep 2014 03:18:57 +0200
-Subject: [PATCH 2/4] block: extend block-commit to accept a string for the backing file
+Subject: [PATCH 18/20] block: extend block-commit to accept a string for the backing file
 
 Message-id: <d49dacc368c02a3cd3d3d9b1d7ea0dc75cc7884a.1411096194.git.jcody@redhat.com>
 Patchwork-id: 61311
@@ -65,10 +65,10 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  7 files changed, 59 insertions(+), 11 deletions(-)
 
 diff --git a/block.c b/block.c
-index 058255d..d26e9aa 100644
+index 7bdbbc6..496eb72 100644
 --- a/block.c
 +++ b/block.c
-@@ -2319,12 +2319,15 @@ typedef struct BlkIntermediateStates {
+@@ -2323,12 +2323,15 @@ typedef struct BlkIntermediateStates {
   *
   * base <- active
   *
@@ -85,7 +85,7 @@ index 058255d..d26e9aa 100644
  {
      BlockDriverState *intermediate;
      BlockDriverState *base_bs = NULL;
-@@ -2376,7 +2379,8 @@ int bdrv_drop_intermediate(BlockDriverState *active, BlockDriverState *top,
+@@ -2380,7 +2383,8 @@ int bdrv_drop_intermediate(BlockDriverState *active, BlockDriverState *top,
      }
  
      /* success - we can delete the intermediate states, and link top->base */
@@ -144,7 +144,7 @@ index e3e395d..b6e1770 100644
      s->common.co = qemu_coroutine_create(commit_run);
  
 diff --git a/blockdev.c b/blockdev.c
-index a94c9d3..b22b42e 100644
+index 107e27e..96dc3df 100644
 --- a/blockdev.c
 +++ b/blockdev.c
 @@ -1465,6 +1465,7 @@ void qmp_block_stream(const char *device, bool has_base,
@@ -208,10 +208,10 @@ index 53fc98c..e6874b4 100644
   * commit_active_start:
   * @bs: Active block device to be committed.
 diff --git a/qapi-schema.json b/qapi-schema.json
-index 3768872..100b059 100644
+index 18ab949..ed79eb9 100644
 --- a/qapi-schema.json
 +++ b/qapi-schema.json
-@@ -1842,6 +1842,23 @@
+@@ -1848,6 +1848,23 @@
  #                    which contains the topmost data to be committed down. If
  #                    not specified, this is the active layer.
  #
@@ -235,7 +235,7 @@ index 3768872..100b059 100644
  #                    If top == base, that is an error.
  #                    If top == active, the job will not be completed by itself,
  #                    user needs to complete the job with the block-job-complete
-@@ -1854,7 +1871,6 @@
+@@ -1860,7 +1877,6 @@
  #                    size of the smaller top, you can safely truncate it
  #                    yourself once the commit operation successfully completes.
  #
@@ -243,7 +243,7 @@ index 3768872..100b059 100644
  # @speed:  #optional the maximum speed, in bytes per second
  #
  # Returns: Nothing on success
-@@ -1869,7 +1885,7 @@
+@@ -1875,7 +1891,7 @@
  ##
  { 'command': 'block-commit',
    'data': { 'device': 'str', '*base': 'str', '*top': 'str',
@@ -253,7 +253,7 @@ index 3768872..100b059 100644
  ##
  # @drive-mirror
 diff --git a/qmp-commands.hx b/qmp-commands.hx
-index b6b6246..79006c5 100644
+index f67121a..5ece4f9 100644
 --- a/qmp-commands.hx
 +++ b/qmp-commands.hx
 @@ -1005,7 +1005,7 @@ EQMP

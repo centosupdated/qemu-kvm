@@ -1,12 +1,12 @@
-From 915f7feb718ab551f6a0c0e05939e369c3aab759 Mon Sep 17 00:00:00 2001
+From 2513477895b7fd9434a66be645dfeae5dc2eccb8 Mon Sep 17 00:00:00 2001
 From: Eric Blake <eblake@redhat.com>
 Date: Wed, 20 Aug 2014 16:40:12 +0200
-Subject: [PATCH 5/7] block: make 'top' argument to block-commit optional
+Subject: [PATCH 09/11] block: make 'top' argument to block-commit optional
 
 Message-id: <1408552814-23031-6-git-send-email-eblake@redhat.com>
 Patchwork-id: 60647
 O-Subject: [qemu-kvm-rhev 7.0.z PATCH 5/7] block: make 'top' argument to block-commit optional
-Bugzilla: 1132806
+Bugzilla: 1130603
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Fam Zheng <famz@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
@@ -42,7 +42,7 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  4 files changed, 39 insertions(+), 17 deletions(-)
 
 diff --git a/blockdev.c b/blockdev.c
-index e51203c..a94c9d3 100644
+index aa5d0a6..107e27e 100644
 --- a/blockdev.c
 +++ b/blockdev.c
 @@ -1463,7 +1463,8 @@ void qmp_block_stream(const char *device, bool has_base,
@@ -90,10 +90,10 @@ index e51203c..a94c9d3 100644
          commit_active_start(bs, base_bs, speed, on_error, block_job_cb,
                              bs, &local_err);
 diff --git a/qapi-schema.json b/qapi-schema.json
-index aaa86f5..3768872 100644
+index 604ec69..18ab949 100644
 --- a/qapi-schema.json
 +++ b/qapi-schema.json
-@@ -1838,8 +1838,9 @@
+@@ -1844,8 +1844,9 @@
  # @base:   #optional The file name of the backing image to write data into.
  #                    If not specified, this is the deepest backing image
  #
@@ -105,7 +105,7 @@ index aaa86f5..3768872 100644
  #
  #                    If top == base, that is an error.
  #                    If top == active, the job will not be completed by itself,
-@@ -1867,7 +1868,7 @@
+@@ -1873,7 +1874,7 @@
  #
  ##
  { 'command': 'block-commit',
@@ -115,7 +115,7 @@ index aaa86f5..3768872 100644
  
  ##
 diff --git a/qmp-commands.hx b/qmp-commands.hx
-index 1d4be84..b6b6246 100644
+index 405275c..f67121a 100644
 --- a/qmp-commands.hx
 +++ b/qmp-commands.hx
 @@ -1005,7 +1005,7 @@ EQMP

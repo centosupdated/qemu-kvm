@@ -1,13 +1,13 @@
-From ac978ade92aa12ae6c700b8be85a10355f728c78 Mon Sep 17 00:00:00 2001
+From 7b47ae208675e0da813f9f46838d9a8935c68a02 Mon Sep 17 00:00:00 2001
 From: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 Date: Thu, 8 May 2014 10:58:41 +0200
-Subject: [PATCH 19/30] Init the XBZRLE.lock in ram_mig_init
+Subject: [PATCH 06/31] Init the XBZRLE.lock in ram_mig_init
 
 RH-Author: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 Message-id: <1399546722-6350-4-git-send-email-dgilbert@redhat.com>
 Patchwork-id: 58743
 O-Subject: [RHEL7.1/RHEL7.0.z qemu-kvm PATCH 3/4] Init the XBZRLE.lock in ram_mig_init
-Bugzilla: 1110191
+Bugzilla: 1066338
 RH-Acked-by: Juan Quintela <quintela@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Amit Shah <amit.shah@redhat.com>

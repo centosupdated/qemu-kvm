@@ -1,4 +1,4 @@
-From 70ccfb3676918e20a2c83774d0242ad98b1f2f93 Mon Sep 17 00:00:00 2001
+From 8ba513a1fa324d87a412705d2ded64e2154e1f2a Mon Sep 17 00:00:00 2001
 From: Fam Zheng <famz@redhat.com>
 Date: Fri, 4 Apr 2014 05:56:00 +0200
 Subject: [PATCH 05/12] iscsi: recognize "invalid field" ASCQ from WRITE SAME command
@@ -7,7 +7,7 @@ RH-Author: Fam Zheng <famz@redhat.com>
 Message-id: <1396590962-25815-6-git-send-email-famz@redhat.com>
 Patchwork-id: 58342
 O-Subject: [RHEL-7 0day qemu-kvm PATCH 5/7] iscsi: recognize "invalid field" ASCQ from WRITE SAME command
-Bugzilla: 1090978
+Bugzilla: 1083413
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>

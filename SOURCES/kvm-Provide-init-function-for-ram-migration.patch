@@ -1,13 +1,13 @@
-From 8928f6a2f77e167b7602c3f3bb071641134e544e Mon Sep 17 00:00:00 2001
+From 86303381279f7c0e9d98693496d888801a503148 Mon Sep 17 00:00:00 2001
 From: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 Date: Thu, 8 May 2014 10:58:40 +0200
-Subject: [PATCH 18/30] Provide init function for ram migration
+Subject: [PATCH 05/31] Provide init function for ram migration
 
 RH-Author: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 Message-id: <1399546722-6350-3-git-send-email-dgilbert@redhat.com>
 Patchwork-id: 58742
 O-Subject: [RHEL7.1/RHEL7.0.z qemu-kvm PATCH 2/4] Provide init function for ram migration
-Bugzilla: 1110191
+Bugzilla: 1066338
 RH-Acked-by: Juan Quintela <quintela@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Amit Shah <amit.shah@redhat.com>

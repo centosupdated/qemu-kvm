@@ -1,12 +1,13 @@
-From 8b417dd4a269341d4167ac7df64285869d37af58 Mon Sep 17 00:00:00 2001
+From ef5458e0c626a035c0de4b0b44e5fc0a38ab352c Mon Sep 17 00:00:00 2001
 From: Alex Williamson <alex.williamson@redhat.com>
 Date: Thu, 7 Aug 2014 21:02:51 +0200
-Subject: [PATCH 02/10] vfio-pci: Add debug config options to disable MSI/X KVM support
+Subject: [PATCH 2/7] vfio-pci: Add debug config options to disable MSI/X KVM
+ support
 
 Message-id: <20140807210251.11689.35960.stgit@gimli.home>
 Patchwork-id: 60478
 O-Subject: [RHEL7.0/z qemu-kvm PATCH v2 1/6] vfio-pci: Add debug config options to disable MSI/X KVM support
-Bugzilla: 1110693 1110695
+Bugzilla: 1098976
 RH-Acked-by: Bandan Das <bsd@redhat.com>
 RH-Acked-by: Amos Kong <akong@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
@@ -17,8 +18,8 @@ through correctly.
 Signed-off-by: Alex Williamson <alex.williamson@redhat.com>
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
- hw/misc/vfio.c |   24 ++++++++++++++++++++----
- 1 files changed, 20 insertions(+), 4 deletions(-)
+ hw/misc/vfio.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
 diff --git a/hw/misc/vfio.c b/hw/misc/vfio.c
 index b04170e..b5387ca 100644
@@ -78,5 +79,5 @@ index b04170e..b5387ca 100644
              kvm_irqchip_add_irqfd_notifier(kvm_state, &vector->interrupt,
                                             vector->virq) < 0) {
 -- 
-1.7.1
+1.8.3.1
 

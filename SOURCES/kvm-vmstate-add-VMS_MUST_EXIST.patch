@@ -1,13 +1,13 @@
-From 939cbb6cf8128369e0ca2ec21b33d2fc40699142 Mon Sep 17 00:00:00 2001
+From 0aa1a1886452bb26cc60ac482f70d0ef78b85165 Mon Sep 17 00:00:00 2001
 From: Michael S. Tsirkin <mst@redhat.com>
-Date: Wed, 14 May 2014 08:24:29 +0200
-Subject: [PATCH 10/30] vmstate: add VMS_MUST_EXIST
+Date: Wed, 14 May 2014 08:52:47 +0200
+Subject: [PATCH 21/31] vmstate: add VMS_MUST_EXIST
 
 RH-Author: Michael S. Tsirkin <mst@redhat.com>
-Message-id: <1400055633-6261-2-git-send-email-mst@redhat.com>
-Patchwork-id: 58849
-O-Subject: [PATCH qemu-kvm RHEL7.0.z 2/5] vmstate: add VMS_MUST_EXIST
-Bugzilla: 1095706
+Message-id: <1400057538-6975-3-git-send-email-mst@redhat.com>
+Patchwork-id: 58869
+O-Subject: [PATCH qemu-kvm RHEL7.1 2/5] vmstate: add VMS_MUST_EXIST
+Bugzilla: 1095716
 RH-Acked-by: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 RH-Acked-by: Marcel Apfelbaum <marcel.a@redhat.com>
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
@@ -44,10 +44,10 @@ index 11d93e1..95d1ce6 100644
  
  typedef struct {
 diff --git a/savevm.c b/savevm.c
-index 6efbb75..5d1b563 100644
+index 707caac..94512dd 100644
 --- a/savevm.c
 +++ b/savevm.c
-@@ -1740,6 +1740,10 @@ int vmstate_load_state(QEMUFile *f, const VMStateDescription *vmsd,
+@@ -1764,6 +1764,10 @@ int vmstate_load_state(QEMUFile *f, const VMStateDescription *vmsd,
                      return ret;
                  }
              }
@@ -58,7 +58,7 @@ index 6efbb75..5d1b563 100644
          }
          field++;
      }
-@@ -1800,6 +1804,12 @@ void vmstate_save_state(QEMUFile *f, const VMStateDescription *vmsd,
+@@ -1804,6 +1808,12 @@ void vmstate_save_state(QEMUFile *f, const VMStateDescription *vmsd,
                      field->info->put(f, addr, size);
                  }
              }

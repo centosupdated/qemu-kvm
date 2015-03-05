@@ -1,4 +1,4 @@
-From 3e977cc45393793cfaa17ed471e85953a9bab35a Mon Sep 17 00:00:00 2001
+From 9e46b4be497106cff27fd67c5c3cc79023e21762 Mon Sep 17 00:00:00 2001
 From: Fam Zheng <famz@redhat.com>
 Date: Fri, 4 Apr 2014 05:55:57 +0200
 Subject: [PATCH 02/12] iscsi: correctly propagate errors in iscsi_open
@@ -7,7 +7,7 @@ RH-Author: Fam Zheng <famz@redhat.com>
 Message-id: <1396590962-25815-3-git-send-email-famz@redhat.com>
 Patchwork-id: 58339
 O-Subject: [RHEL-7 0day qemu-kvm PATCH 2/7] iscsi: correctly propagate errors in iscsi_open
-Bugzilla: 1090978
+Bugzilla: 1083413
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>

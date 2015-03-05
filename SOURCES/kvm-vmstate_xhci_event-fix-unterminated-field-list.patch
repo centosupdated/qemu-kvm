@@ -1,12 +1,12 @@
-From 41d2d56a0fda46b582eab0845f064ba85c9c2456 Mon Sep 17 00:00:00 2001
+From 00beaa541050bcbf399e116772db3746cb0c0278 Mon Sep 17 00:00:00 2001
 From: Laszlo Ersek <lersek@redhat.com>
 Date: Mon, 1 Sep 2014 13:36:52 +0200
-Subject: [PATCH 1/6] vmstate_xhci_event: fix unterminated field list
+Subject: [PATCH 05/12] vmstate_xhci_event: fix unterminated field list
 
 Message-id: <1409578613-11909-2-git-send-email-lersek@redhat.com>
 Patchwork-id: 60781
 O-Subject: [PATCH RHEL-7.0.z/RHEL-7.1.0 qemu-kvm 1/2] vmstate_xhci_event: fix unterminated field list
-Bugzilla: 1145055
+Bugzilla: 1122147
 RH-Acked-by: Amit Shah <amit.shah@redhat.com>
 RH-Acked-by: Juan Quintela <quintela@redhat.com>
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
@@ -48,7 +48,7 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  1 files changed, 1 insertions(+), 0 deletions(-)
 
 diff --git a/hw/usb/hcd-xhci.c b/hw/usb/hcd-xhci.c
-index 87ba7af..dbdf6b1 100644
+index fd1bd89..0ef2bc4 100644
 --- a/hw/usb/hcd-xhci.c
 +++ b/hw/usb/hcd-xhci.c
 @@ -3526,6 +3526,7 @@ static const VMStateDescription vmstate_xhci_event = {

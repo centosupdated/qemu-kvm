@@ -1,4 +1,4 @@
-From 90f24ff57d4861c6143176cba17e51f3a9bd7d50 Mon Sep 17 00:00:00 2001
+From ae4902714a5ff8e905e69c25d48652a7a5e930f0 Mon Sep 17 00:00:00 2001
 From: Fam Zheng <famz@redhat.com>
 Date: Mon, 14 Apr 2014 09:59:22 +0200
 Subject: [PATCH 06/12] iscsi: ignore flushes on scsi-generic devices
@@ -7,7 +7,7 @@ RH-Author: Fam Zheng <famz@redhat.com>
 Message-id: <1397469562-5050-1-git-send-email-famz@redhat.com>
 Patchwork-id: 58458
 O-Subject: [RHEL-7 0day qemu-kvm PATCH v2 6/7] iscsi: ignore flushes on scsi-generic devices
-Bugzilla: 1090978
+Bugzilla: 1083413
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>
 RH-Acked-by: Jeffrey Cody <jcody@redhat.com>

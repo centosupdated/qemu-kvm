@@ -1,17 +1,18 @@
-From 3322e336871252ea0ff22920cfb13d302b07bd11 Mon Sep 17 00:00:00 2001
+From 9c6b84014b3650e478494d3c19b7461b947b3b14 Mon Sep 17 00:00:00 2001
 From: Gal Hammer <ghammer@redhat.com>
 Date: Sun, 16 Mar 2014 09:57:09 +0100
-Subject: [PATCH 28/30] char: restore read callback on a reattached (hotplug) chardev
+Subject: [PATCH 01/31] char: restore read callback on a reattached (hotplug) chardev
 
 RH-Author: Gal Hammer <ghammer@redhat.com>
 Message-id: <1394963829-5384-1-git-send-email-ghammer@redhat.com>
 Patchwork-id: 58105
 O-Subject: [RHEL-7.0 qemu-kvm PATCH] char: restore read callback on a reattached (hotplug) chardev
-Bugzilla: 1110219
+Bugzilla: 1038914
 RH-Acked-by: Gerd Hoffmann <kraxel@redhat.com>
 RH-Acked-by: Amit Shah <amit.shah@redhat.com>
 RH-Acked-by: Amos Kong <akong@redhat.com>
 
+Bugzilla: 1027181
 Brew: https://brewweb.devel.redhat.com/taskinfo?taskID=7207613
 Upstream: commit ac1b84dd1e020648db82a99260891aa982d1142c
 
@@ -19,6 +20,8 @@ Fix a bug that was introduced in commit 386a5a1e. A removal of a device
 set the chr handlers to NULL. However when the device is plugged back,
 its read callback is not restored so data can't be transferred from the
 host to the guest (e.g. via the virtio-serial port).
+
+https://bugzilla.redhat.com/show_bug.cgi?id=1027181
 
 Signed-off-by: Gal Hammer <ghammer@redhat.com>
 Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>

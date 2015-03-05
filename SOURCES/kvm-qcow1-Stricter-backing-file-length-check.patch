@@ -1,7 +1,7 @@
-From 9e8900ff62bb5c0009ca25a98158650e39f99c47 Mon Sep 17 00:00:00 2001
+From 4abd8ed02c277e6cd3202f61c2044a5cdff417de Mon Sep 17 00:00:00 2001
 From: Kevin Wolf <kwolf@redhat.com>
 Date: Mon, 2 Jun 2014 13:54:48 +0200
-Subject: [PATCH 27/30] qcow1: Stricter backing file length check
+Subject: [PATCH 31/31] qcow1: Stricter backing file length check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -10,11 +10,13 @@ RH-Author: Kevin Wolf <kwolf@redhat.com>
 Message-id: <1401717288-3918-7-git-send-email-kwolf@redhat.com>
 Patchwork-id: 59100
 O-Subject: [RHEL-7.1/7.0.z qemu-kvm PATCH 6/6] qcow1: Stricter backing file length check
-Bugzilla: 1097236
+Bugzilla: 1097236 1097237
 RH-Acked-by: Max Reitz <mreitz@redhat.com>
 RH-Acked-by: Fam Zheng <famz@redhat.com>
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=1097237
 
 Like qcow2 since commit 6d33e8e7, error out on invalid lengths instead
 of silently truncating them to 1023.

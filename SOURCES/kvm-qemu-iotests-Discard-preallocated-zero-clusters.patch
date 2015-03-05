@@ -1,16 +1,18 @@
-From f5484ed380fdff9c3d6895b72f4a05c312ee37ea Mon Sep 17 00:00:00 2001
+From 5fe07e00b182e79e2e8095916d18cc0f37348efe Mon Sep 17 00:00:00 2001
 From: Max Reitz <mreitz@redhat.com>
 Date: Fri, 2 May 2014 16:06:21 +0200
-Subject: [PATCH 30/30] qemu-iotests: Discard preallocated zero clusters
+Subject: [PATCH 03/31] qemu-iotests: Discard preallocated zero clusters
 
 RH-Author: Max Reitz <mreitz@redhat.com>
 Message-id: <1399046781-16359-3-git-send-email-mreitz@redhat.com>
 Patchwork-id: 58645
 O-Subject: [RHEL-7.0 qemu-kvm PATCH 2/2] qemu-iotests: Discard preallocated zero clusters
-Bugzilla: 1110188
+Bugzilla: 1052093
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Jeffrey Cody <jcody@redhat.com>
+
+BZ: 1052093
 
 Add a new test case for discarding preallocated zero clusters; doing
 this should not result in any leaks.
@@ -129,7 +131,7 @@ index 0000000..9139780
 +No errors were found on the image.
 +*** done
 diff --git a/tests/qemu-iotests/group b/tests/qemu-iotests/group
-index d6d4a7f..e588404 100644
+index ad96fcf..1c91036 100644
 --- a/tests/qemu-iotests/group
 +++ b/tests/qemu-iotests/group
 @@ -68,6 +68,7 @@

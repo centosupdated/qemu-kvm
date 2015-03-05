@@ -1,12 +1,12 @@
-From dd6a7e436e1bfa441c6851103156828000362560 Mon Sep 17 00:00:00 2001
+From 726f113a3fbea10e910a2962fa25b6274314380c Mon Sep 17 00:00:00 2001
 From: Max Reitz <mreitz@redhat.com>
 Date: Tue, 18 Nov 2014 15:30:19 +0100
-Subject: [PATCH 6/7] raw-posix: SEEK_HOLE suffices, get rid of FIEMAP
+Subject: [PATCH 40/41] raw-posix: SEEK_HOLE suffices, get rid of FIEMAP
 
 Message-id: <1416324620-16229-7-git-send-email-mreitz@redhat.com>
 Patchwork-id: 62441
 O-Subject: [RHEL-7.1/7.0.z qemu-kvm PATCH v3 6/7] raw-posix: SEEK_HOLE suffices, get rid of FIEMAP
-Bugzilla: 1166605
+Bugzilla: 1160237
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
@@ -78,10 +78,10 @@ Signed-off-by: Max Reitz <mreitz@redhat.com>
  1 file changed, 4 insertions(+), 59 deletions(-)
 
 diff --git a/block/raw-posix.c b/block/raw-posix.c
-index 78b968a..3ddcd2d 100644
+index a46e50b..aeb8a97 100644
 --- a/block/raw-posix.c
 +++ b/block/raw-posix.c
-@@ -56,9 +56,6 @@
+@@ -57,9 +57,6 @@
  #include <linux/fd.h>
  #include <linux/fs.h>
  #endif
@@ -91,7 +91,7 @@ index 78b968a..3ddcd2d 100644
  #ifdef CONFIG_FALLOCATE_PUNCH_HOLE
  #include <linux/falloc.h>
  #endif
-@@ -146,9 +143,6 @@ typedef struct BDRVRawState {
+@@ -147,9 +144,6 @@ typedef struct BDRVRawState {
      bool has_discard:1;
      bool has_write_zeroes:1;
      bool discard_zeroes:1;
@@ -101,7 +101,7 @@ index 78b968a..3ddcd2d 100644
  } BDRVRawState;
  
  typedef struct BDRVRawReopenState {
-@@ -1260,52 +1254,6 @@ static int raw_create(const char *filename, QEMUOptionParameter *options,
+@@ -1308,52 +1302,6 @@ out:
      return result;
  }
  
@@ -154,7 +154,7 @@ index 78b968a..3ddcd2d 100644
  static int try_seek_hole(BlockDriverState *bs, off_t start, off_t *data,
                           off_t *hole)
  {
-@@ -1374,13 +1322,10 @@ static int64_t coroutine_fn raw_co_get_block_status(BlockDriverState *bs,
+@@ -1422,13 +1370,10 @@ static int64_t coroutine_fn raw_co_get_block_status(BlockDriverState *bs,
  
      ret = try_seek_hole(bs, start, &data, &hole);
      if (ret < 0) {

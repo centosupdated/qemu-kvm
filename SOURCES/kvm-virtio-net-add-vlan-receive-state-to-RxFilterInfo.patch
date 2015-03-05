@@ -1,12 +1,12 @@
-From 2bfc8b6bf5e03e3b8c0c7dc1743f719cc4273784 Mon Sep 17 00:00:00 2001
+From 89c377a3dbf9f2caf94f210025c96bc84f7c2a4d Mon Sep 17 00:00:00 2001
 From: Amos Kong <akong@redhat.com>
 Date: Mon, 4 Aug 2014 04:12:08 +0200
-Subject: [PATCH 09/10] virtio-net: add vlan receive state to RxFilterInfo
+Subject: [PATCH 2/4] virtio-net: add vlan receive state to RxFilterInfo
 
 Message-id: <1407125528-27862-3-git-send-email-akong@redhat.com>
 Patchwork-id: 60416
 O-Subject: [RHEL-7.1/7.0.z qemu-kvm PATCH 2/2] virtio-net: add vlan receive state to RxFilterInfo
-Bugzilla: 1130149
+Bugzilla: 1065724
 RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
 RH-Acked-by: Xiao Wang <jasowang@redhat.com>
 RH-Acked-by: Vlad Yasevich <vyasevic@redhat.com>
@@ -28,6 +28,12 @@ Reviewed-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Reviewed-by: Eric Blake <eblake@redhat.com>
 (backport from commit f7bc8ef8091229a4bec0e2a40af90abb8dcb3834)
+---
+ hw/net/virtio-net.c |   42 +++++++++++++++++++++++++++++-------------
+ qapi-schema.json    |    3 +++
+ qmp-commands.hx     |    2 ++
+ 3 files changed, 34 insertions(+), 13 deletions(-)
+
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  hw/net/virtio-net.c |   42 +++++++++++++++++++++++++++++-------------

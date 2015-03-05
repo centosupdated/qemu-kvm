@@ -1,4 +1,4 @@
-From 00a2c1d4f4dff271a314f0e9eb3b4c873b1a06c1 Mon Sep 17 00:00:00 2001
+From 34488aa0dd2c4c0a0dcc57a0557ec07750170f67 Mon Sep 17 00:00:00 2001
 From: Michael S. Tsirkin <mst@redhat.com>
 Date: Mon, 19 May 2014 09:57:40 +0200
 Subject: [PATCH 2/2] kvm: skip system call when msi route is unchanged
@@ -7,7 +7,7 @@ RH-Author: Michael S. Tsirkin <mst@redhat.com>
 Message-id: <1400493448-29146-3-git-send-email-mst@redhat.com>
 Patchwork-id: 58949
 O-Subject: [PATCH qemu-kvm RHEL7.1 2/2] kvm: skip system call when msi route is unchanged
-Bugzilla: 1110693
+Bugzilla: 1098976
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
 RH-Acked-by: Marcel Apfelbaum <marcel.a@redhat.com>

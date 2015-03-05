@@ -1,4 +1,4 @@
-From 547c264f28ee2fb34a0f2ef60ca880745229a41d Mon Sep 17 00:00:00 2001
+From 1958d41c7db1f415f84cb3ef316708ca83e6e72f Mon Sep 17 00:00:00 2001
 From: Markus Armbruster <armbru@redhat.com>
 Date: Fri, 25 Apr 2014 17:54:05 +0200
 Subject: [PATCH 12/12] ide: Correct improper smart self test counter reset in ide core.
@@ -10,7 +10,7 @@ RH-Author: Markus Armbruster <armbru@redhat.com>
 Message-id: <1398448445-17245-2-git-send-email-armbru@redhat.com>
 Patchwork-id: 58568
 O-Subject: [PATCH 7.0 qemu-kvm 1/1] ide: Correct improper smart self test counter reset in ide core.
-Bugzilla: 1093612
+Bugzilla: 1087980
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
 RH-Acked-by: Fam Zheng <famz@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>

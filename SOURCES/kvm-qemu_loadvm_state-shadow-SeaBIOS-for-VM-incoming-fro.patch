@@ -1,4 +1,4 @@
-From df9e9e9c56c7fbf0ea54a342591c5427b508a7bf Mon Sep 17 00:00:00 2001
+From 9f136b4ed4ecd83a2de6ffa52775286b106bb5f5 Mon Sep 17 00:00:00 2001
 From: Laszlo Ersek <lersek@redhat.com>
 Date: Thu, 17 Apr 2014 11:13:59 +0200
 Subject: [PATCH 10/12] qemu_loadvm_state(): shadow SeaBIOS for VM incoming from RHEL-6 host
@@ -7,7 +7,7 @@ RH-Author: Laszlo Ersek <lersek@redhat.com>
 Message-id: <1397733239-8835-1-git-send-email-lersek@redhat.com>
 Patchwork-id: 58498
 O-Subject: [RHEL-7.0 0day qemu-kvm PATCH v2] qemu_loadvm_state(): shadow SeaBIOS for VM incoming from RHEL-6 host
-Bugzilla: 1090978
+Bugzilla: 1027565
 RH-Acked-by: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 RH-Acked-by: Marcel Apfelbaum <marcel.a@redhat.com>
 RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>

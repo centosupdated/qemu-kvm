@@ -1,12 +1,12 @@
-From a437bfcdaad8e387709506ccaa992895f76afa8e Mon Sep 17 00:00:00 2001
+From 0e7b328d0802c970f632f50d6daab0ea6d226b29 Mon Sep 17 00:00:00 2001
 From: Eric Blake <eblake@redhat.com>
 Date: Wed, 20 Aug 2014 16:40:10 +0200
-Subject: [PATCH 3/7] mirror: Go through ready -> complete process for 0 len image
+Subject: [PATCH 07/11] mirror: Go through ready -> complete process for 0 len image
 
 Message-id: <1408552814-23031-4-git-send-email-eblake@redhat.com>
 Patchwork-id: 60645
 O-Subject: [qemu-kvm-rhev 7.0.z PATCH 3/7] mirror: Go through ready -> complete process for 0 len image
-Bugzilla: 1132806
+Bugzilla: 1130603
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Fam Zheng <famz@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>

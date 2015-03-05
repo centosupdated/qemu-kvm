@@ -1,16 +1,17 @@
-From a3f3310a41ed5af1c701fea5dd7892dd9409e7d8 Mon Sep 17 00:00:00 2001
+From 33ea847dbe677a3df68fecac80636050f72286ae Mon Sep 17 00:00:00 2001
 From: Michael S. Tsirkin <mst@redhat.com>
-Date: Wed, 14 May 2014 08:07:42 +0200
-Subject: [PATCH 02/30] virtio-net: out-of-bounds buffer write on load
+Date: Wed, 14 May 2014 08:31:42 +0200
+Subject: [PATCH 11/31] virtio-net: out-of-bounds buffer write on load
 
 RH-Author: Michael S. Tsirkin <mst@redhat.com>
-Message-id: <1400054498-4366-2-git-send-email-mst@redhat.com>
-Patchwork-id: 58840
-O-Subject: [PATCH qemu-kvm RHEL7.0] virtio-net: out-of-bounds buffer write on load
-Bugzilla: 1095684
+Message-id: <1400056285-6688-2-git-send-email-mst@redhat.com>
+Patchwork-id: 58856
+O-Subject: [PATCH qemu-kvm RHEL7.1] virtio-net: out-of-bounds buffer write on load
+Bugzilla: 1095685
 RH-Acked-by: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
-RH-Acked-by: Xiao Wang <jasowang@redhat.com>
 RH-Acked-by: Juan Quintela <quintela@redhat.com>
+RH-Acked-by: Xiao Wang <jasowang@redhat.com>
+RH-Acked-by: Amos Kong <akong@redhat.com>
 
 CVE-2013-4149 QEMU 1.3.0 out-of-bounds buffer write in
 virtio_net_load()@hw/net/virtio-net.c
@@ -33,9 +34,9 @@ Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: Juan Quintela <quintela@redhat.com>
 (cherry picked from commit 98f93ddd84800f207889491e0b5d851386b459cf)
 
-Bugzilla: 1095684
+Bugzilla: 1095685
 Tested: lightly on developer's box
-Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7450401
+Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7452039
 ---
  hw/net/virtio-net.c | 15 +++++++++++----
  1 file changed, 11 insertions(+), 4 deletions(-)
@@ -46,7 +47,7 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  1 files changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/hw/net/virtio-net.c b/hw/net/virtio-net.c
-index 2d559e0..f6ed241 100644
+index 007cc2a..f72be9f 100644
 --- a/hw/net/virtio-net.c
 +++ b/hw/net/virtio-net.c
 @@ -1273,10 +1273,17 @@ static int virtio_net_load(QEMUFile *f, void *opaque, int version_id)

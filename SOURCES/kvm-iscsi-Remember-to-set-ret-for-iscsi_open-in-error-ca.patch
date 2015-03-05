@@ -1,4 +1,4 @@
-From 3fdabff07bad6541ad6da731b23362a594433694 Mon Sep 17 00:00:00 2001
+From 20bb4af6d97719f250a0424e55b7342601a2b7ef Mon Sep 17 00:00:00 2001
 From: Fam Zheng <famz@redhat.com>
 Date: Mon, 14 Apr 2014 02:05:19 +0200
 Subject: [PATCH 09/12] iscsi: Remember to set ret for iscsi_open in error case
@@ -7,7 +7,7 @@ RH-Author: Fam Zheng <famz@redhat.com>
 Message-id: <1397441119-8563-1-git-send-email-famz@redhat.com>
 Patchwork-id: 58457
 O-Subject: [RHEL-7 0day qemu-kvm PATCH 9/7] iscsi: Remember to set ret for iscsi_open in error case
-Bugzilla: 1090978
+Bugzilla: 1083413
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>
 RH-Acked-by: Jeffrey Cody <jcody@redhat.com>

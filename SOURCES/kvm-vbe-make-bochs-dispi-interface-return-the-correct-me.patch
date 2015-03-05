@@ -1,12 +1,12 @@
-From 110fded1f5457f5c089f865636119140b2ee1f94 Mon Sep 17 00:00:00 2001
+From 2e02d49769291dda0436ec3d113c5b4917037f3f Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
 Date: Mon, 15 Sep 2014 13:08:20 +0200
-Subject: [PATCH 3/6] vbe: make bochs dispi interface return the correct memory size with qxl
+Subject: [PATCH 1/4] vbe: make bochs dispi interface return the correct memory size with qxl
 
 Message-id: <1410786503-19794-2-git-send-email-kraxel@redhat.com>
 Patchwork-id: 61135
 O-Subject: [RHEL-7.1 qemu-kvm PATCH 1/4] vbe: make bochs dispi interface return the correct memory size with qxl
-Bugzilla: 1139117
+Bugzilla: 1139118
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
@@ -23,7 +23,6 @@ Cc: qemu-stable@nongnu.org
 Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
 Reviewed-by: Laszlo Ersek <lersek@redhat.com>
 (cherry picked from commit 54a85d462447c1cb8a1638578a7fd086350b4d2d)
-
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  hw/display/qxl.c     |    1 +
@@ -32,10 +31,10 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  3 files changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/hw/display/qxl.c b/hw/display/qxl.c
-index 4fe4f1b..0ecd64e 100644
+index 6f8adc8..f11210c 100644
 --- a/hw/display/qxl.c
 +++ b/hw/display/qxl.c
-@@ -2046,6 +2046,7 @@ static int qxl_init_primary(PCIDevice *dev)
+@@ -2056,6 +2056,7 @@ static int qxl_init_primary(PCIDevice *dev)
  
      qxl->id = 0;
      qxl_init_ramsize(qxl);

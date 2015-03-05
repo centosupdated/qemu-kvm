@@ -1,16 +1,16 @@
-From 1900368b14d425fdfe1b084892d7e2b86ba64903 Mon Sep 17 00:00:00 2001
+From 9dc2684d2d9c9f9e62b5e4260fcd0c254f58bb6d Mon Sep 17 00:00:00 2001
 From: Michael S. Tsirkin <mst@redhat.com>
-Date: Wed, 14 May 2014 08:07:55 +0200
-Subject: [PATCH 06/30] virtio-scsi: fix buffer overrun on invalid state load
+Date: Wed, 14 May 2014 08:32:12 +0200
+Subject: [PATCH 14/31] virtio-scsi: fix buffer overrun on invalid state load
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Michael S. Tsirkin <mst@redhat.com>
-Message-id: <1400054498-4366-11-git-send-email-mst@redhat.com>
-Patchwork-id: 58844
-O-Subject: [PATCH qemu-kvm RHEL7.0] virtio-scsi: fix buffer overrun on invalid state load
-Bugzilla: 1095741
+Message-id: <1400056285-6688-11-git-send-email-mst@redhat.com>
+Patchwork-id: 58860
+O-Subject: [PATCH qemu-kvm RHEL7.1] virtio-scsi: fix buffer overrun on invalid state load
+Bugzilla: 1095742
 RH-Acked-by: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 RH-Acked-by: Xiao Wang <jasowang@redhat.com>
 RH-Acked-by: Amos Kong <akong@redhat.com>
@@ -52,8 +52,8 @@ Signed-off-by: Juan Quintela <quintela@redhat.com>
 (cherry picked from commit 3c3ce981423e0d6c18af82ee62f1850c2cda5976)
 
 Tested: lightly on developer's box
-Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7450401
-Bugzilla:1095741
+Brew build: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7452039
+Bugzilla:1095742
 ---
  hw/scsi/virtio-scsi.c | 9 +++++++++
  1 file changed, 9 insertions(+)

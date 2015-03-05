@@ -1,17 +1,15 @@
-From bdd720aafc6099e126b682f70e4163e1b2097594 Mon Sep 17 00:00:00 2001
+From e71b8aac80271011c1248a32782452c02bb23198 Mon Sep 17 00:00:00 2001
 From: Alex Williamson <alex.williamson@redhat.com>
 Date: Thu, 7 Aug 2014 21:03:14 +0200
-Subject: [PATCH 06/10] vfio: Fix MSI-X vector expansion
+Subject: [PATCH 6/7] vfio: Fix MSI-X vector expansion
 
 Message-id: <20140807210314.11689.89693.stgit@gimli.home>
 Patchwork-id: 60482
 O-Subject: [RHEL7.0/z qemu-kvm PATCH v2 5/6] vfio: Fix MSI-X vector expansion
-Bugzilla: 1110693 1110695
+Bugzilla: 1098976
 RH-Acked-by: Bandan Das <bsd@redhat.com>
 RH-Acked-by: Amos Kong <akong@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
-
-Upstream: c048be5cc92ae201c339d46984476c4629275ed6
 
 When new MSI-X vectors are enabled we need to disable MSI-X and
 re-enable it with the correct number of vectors.  That means we need
@@ -28,8 +26,8 @@ Signed-off-by: Alex Williamson <alex.williamson@redhat.com>
 Cc: qemu-stable@nongnu.org # QEMU 2.1
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
- hw/misc/vfio.c |   38 +++++++++++++++++++++++++++++---------
- 1 files changed, 29 insertions(+), 9 deletions(-)
+ hw/misc/vfio.c | 38 +++++++++++++++++++++++++++++---------
+ 1 file changed, 29 insertions(+), 9 deletions(-)
 
 diff --git a/hw/misc/vfio.c b/hw/misc/vfio.c
 index bd37924..688e2ef 100644
@@ -91,5 +89,5 @@ index bd37924..688e2ef 100644
  
      ret = ioctl(vdev->fd, VFIO_DEVICE_SET_IRQS, irq_set);
 -- 
-1.7.1
+1.8.3.1
 

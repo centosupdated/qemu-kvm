@@ -1,4 +1,4 @@
-From 51cb710930b200264555e47590c8a50b82588ecb Mon Sep 17 00:00:00 2001
+From 8bb562cbc4c70ea2d338db0e86d99b0578a73955 Mon Sep 17 00:00:00 2001
 From: Fam Zheng <famz@redhat.com>
 Date: Fri, 4 Apr 2014 05:55:59 +0200
 Subject: [PATCH 04/12] block/iscsi: fix segfault if writesame fails
@@ -7,7 +7,7 @@ RH-Author: Fam Zheng <famz@redhat.com>
 Message-id: <1396590962-25815-5-git-send-email-famz@redhat.com>
 Patchwork-id: 58341
 O-Subject: [RHEL-7 0day qemu-kvm PATCH 4/7] block/iscsi: fix segfault if writesame fails
-Bugzilla: 1090978
+Bugzilla: 1083413
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>

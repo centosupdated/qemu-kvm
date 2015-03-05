@@ -1,17 +1,15 @@
-From a48a4761390e9aa917ebef7628dfc72f905910ee Mon Sep 17 00:00:00 2001
+From 81ee28858d0082b300184c9fcfc10480c67aa74d Mon Sep 17 00:00:00 2001
 From: Alex Williamson <alex.williamson@redhat.com>
 Date: Thu, 7 Aug 2014 21:03:08 +0200
-Subject: [PATCH 05/10] vfio-pci: Fix MSI-X masking performance
+Subject: [PATCH 5/7] vfio-pci: Fix MSI-X masking performance
 
 Message-id: <20140807210308.11689.93757.stgit@gimli.home>
 Patchwork-id: 60481
 O-Subject: [RHEL7.0/z qemu-kvm PATCH v2 4/6] vfio-pci: Fix MSI-X masking performance
-Bugzilla: 1110693 1110695
+Bugzilla: 1098976
 RH-Acked-by: Bandan Das <bsd@redhat.com>
 RH-Acked-by: Amos Kong <akong@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
-
-Upstream: f4d45d47826377722700894dbf7f47444527a9d2
 
 There are still old guests out there that over-exercise MSI-X masking.
 The current code completely sets-up and tears-down an MSI-X vector on
@@ -34,8 +32,8 @@ for newer guests with more well behaved MSI-X support.
 Signed-off-by: Alex Williamson <alex.williamson@redhat.com>
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
- hw/misc/vfio.c |  233 +++++++++++++++++++++++++++++++------------------------
- 1 files changed, 131 insertions(+), 102 deletions(-)
+ hw/misc/vfio.c | 233 ++++++++++++++++++++++++++++++++-------------------------
+ 1 file changed, 131 insertions(+), 102 deletions(-)
 
 diff --git a/hw/misc/vfio.c b/hw/misc/vfio.c
 index 5f0460a..bd37924 100644
@@ -407,5 +405,5 @@ index 5f0460a..bd37924 100644
  }
  
 -- 
-1.7.1
+1.8.3.1
 

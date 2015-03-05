@@ -1,18 +1,19 @@
-From 6e840c55cf077c166740a837edd92b8346be2cb9 Mon Sep 17 00:00:00 2001
+From 67f736a89722dcaa425c70510c080e95216a165f Mon Sep 17 00:00:00 2001
 From: Fam Zheng <famz@redhat.com>
-Date: Fri, 8 Aug 2014 03:23:27 +0200
-Subject: [PATCH 10/10] memory: Don't call memory_region_update_coalesced_range if nothing changed
+Date: Thu, 19 Jun 2014 10:21:56 +0200
+Subject: [PATCH 11/13] memory: Don't call memory_region_update_coalesced_range if nothing changed
 
-Message-id: <1407468207-28928-1-git-send-email-famz@redhat.com>
-Patchwork-id: 60486
-O-Subject: [RHEL-7.0.z qemu-kvm PATCH] memory: Don't call memory_region_update_coalesced_range if nothing changed
-Bugzilla: 1124660
-RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
-RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
+RH-Author: Fam Zheng <famz@redhat.com>
+Message-id: <1403173316-12035-1-git-send-email-famz@redhat.com>
+Patchwork-id: 59289
+O-Subject: [RHEL-7.1/7.0.z qemu-kvm PATCH] memory: Don't call memory_region_update_coalesced_range if nothing changed
+Bugzilla: 1096645
 RH-Acked-by: Amos Kong <akong@redhat.com>
+RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
 
-Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=1124660
-Brew: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7805797
+Brew: http://brewweb.devel.redhat.com/brew/taskinfo?taskID=7596269
+BZ:   https://bugzilla.redhat.com/show_bug.cgi?id=1096645
 
 With huge number of PCI devices in the system (for example, 200
 virtio-blk-pci), this unconditional call can slow down emulation of

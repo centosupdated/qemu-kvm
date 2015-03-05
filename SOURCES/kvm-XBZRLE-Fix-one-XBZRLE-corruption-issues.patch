@@ -1,13 +1,13 @@
-From a00bde30c0730d3434d9f4556a9cb119f3f8d68d Mon Sep 17 00:00:00 2001
+From c66cd34696f1f7f04b367a5f8b4d79802cddafb4 Mon Sep 17 00:00:00 2001
 From: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 Date: Thu, 8 May 2014 10:58:42 +0200
-Subject: [PATCH 20/30] XBZRLE: Fix one XBZRLE corruption issues
+Subject: [PATCH 07/31] XBZRLE: Fix one XBZRLE corruption issues
 
 RH-Author: Dr. David Alan Gilbert (git) <dgilbert@redhat.com>
 Message-id: <1399546722-6350-5-git-send-email-dgilbert@redhat.com>
 Patchwork-id: 58744
 O-Subject: [RHEL7.1/RHEL7.0.z qemu-kvm PATCH 4/4] XBZRLE: Fix one XBZRLE corruption issues
-Bugzilla: 1110191
+Bugzilla: 1066338
 RH-Acked-by: Juan Quintela <quintela@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Amit Shah <amit.shah@redhat.com>

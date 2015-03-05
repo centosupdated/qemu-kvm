@@ -1,16 +1,18 @@
-From 0a83451f1962265f2ac2d43c7c1cbbf1ecd77552 Mon Sep 17 00:00:00 2001
+From 2d939b5a9f5717aba21727f635c6da898123ad5b Mon Sep 17 00:00:00 2001
 From: Max Reitz <mreitz@redhat.com>
 Date: Fri, 2 May 2014 16:06:20 +0200
-Subject: [PATCH 29/30] qcow2: Free preallocated zero clusters
+Subject: [PATCH 02/31] qcow2: Free preallocated zero clusters
 
 RH-Author: Max Reitz <mreitz@redhat.com>
 Message-id: <1399046781-16359-2-git-send-email-mreitz@redhat.com>
 Patchwork-id: 58644
 O-Subject: [RHEL-7.0 qemu-kvm PATCH 1/2] qcow2: Free preallocated zero clusters
-Bugzilla: 1110188
+Bugzilla: 1052093
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Jeffrey Cody <jcody@redhat.com>
+
+BZ: 1052093
 
 In qcow2_free_any_clusters, preallocated zero clusters should be freed
 just as normal clusters are.

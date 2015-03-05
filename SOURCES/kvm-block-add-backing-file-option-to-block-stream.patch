@@ -1,7 +1,7 @@
-From dd7f33dff7cdf1d3481936560a1a1db285856eeb Mon Sep 17 00:00:00 2001
+From 9482cf37df20d18140b24751972697f9349f1441 Mon Sep 17 00:00:00 2001
 From: Jeffrey Cody <jcody@redhat.com>
 Date: Fri, 19 Sep 2014 03:18:58 +0200
-Subject: [PATCH 3/4] block: add backing-file option to block-stream
+Subject: [PATCH 19/20] block: add backing-file option to block-stream
 
 Message-id: <5b8611fab581db6b4c5eb31c998378090819268d.1411096194.git.jcody@redhat.com>
 Patchwork-id: 61312
@@ -113,7 +113,7 @@ index 2a6f533..367120d 100644
      s->on_error = on_error;
      s->common.co = qemu_coroutine_create(stream_run);
 diff --git a/blockdev.c b/blockdev.c
-index b22b42e..c4fb129 100644
+index 96dc3df..09ef3f7 100644
 --- a/blockdev.c
 +++ b/blockdev.c
 @@ -1425,14 +1425,17 @@ static void block_job_cb(void *opaque, int ret)
@@ -180,10 +180,10 @@ index 841929d..b723b26 100644
                       BLOCKDEV_ON_ERROR_REPORT, true, &error);
  
 diff --git a/qapi-schema.json b/qapi-schema.json
-index 100b059..e11b641 100644
+index ed79eb9..40bd2a6 100644
 --- a/qapi-schema.json
 +++ b/qapi-schema.json
-@@ -2274,6 +2274,21 @@
+@@ -2280,6 +2280,21 @@
  #
  # @base:   #optional the common backing file name
  #
@@ -205,7 +205,7 @@ index 100b059..e11b641 100644
  # @speed:  #optional the maximum speed, in bytes per second
  #
  # @on-error: #optional the action to take on an error (default report).
-@@ -2286,8 +2301,8 @@
+@@ -2292,8 +2307,8 @@
  # Since: 1.1
  ##
  { 'command': 'block-stream',
@@ -217,7 +217,7 @@ index 100b059..e11b641 100644
  
  ##
 diff --git a/qmp-commands.hx b/qmp-commands.hx
-index 79006c5..94f8671 100644
+index 5ece4f9..c07cf8a 100644
 --- a/qmp-commands.hx
 +++ b/qmp-commands.hx
 @@ -999,7 +999,7 @@ EQMP

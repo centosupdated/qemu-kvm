@@ -1,4 +1,4 @@
-From aa310a9247019b3858150e48f41900105e6541cd Mon Sep 17 00:00:00 2001
+From 2f080efe2f5055117b1083c01618305dd08e4aa9 Mon Sep 17 00:00:00 2001
 From: Fam Zheng <famz@redhat.com>
 Date: Fri, 4 Apr 2014 05:55:56 +0200
 Subject: [PATCH 01/12] iscsi: fix indentation
@@ -7,7 +7,7 @@ RH-Author: Fam Zheng <famz@redhat.com>
 Message-id: <1396590962-25815-2-git-send-email-famz@redhat.com>
 Patchwork-id: 58338
 O-Subject: [RHEL-7 0day qemu-kvm PATCH 1/7] iscsi: fix indentation
-Bugzilla: 1090978
+Bugzilla: 1083413
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Markus Armbruster <armbru@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>

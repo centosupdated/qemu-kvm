@@ -1,12 +1,12 @@
-From c1c69c1b13d64f7d892c8b661714fe388b1a6047 Mon Sep 17 00:00:00 2001
+From 96f8c9bed66c9c910332d86368b7e0e94c190f62 Mon Sep 17 00:00:00 2001
 From: Eric Blake <eblake@redhat.com>
 Date: Wed, 20 Aug 2014 16:40:09 +0200
-Subject: [PATCH 2/7] blockjob: Add block_job_yield()
+Subject: [PATCH 06/11] blockjob: Add block_job_yield()
 
 Message-id: <1408552814-23031-3-git-send-email-eblake@redhat.com>
 Patchwork-id: 60644
 O-Subject: [qemu-kvm-rhev 7.0.z PATCH 2/7] blockjob: Add block_job_yield()
-Bugzilla: 1132806
+Bugzilla: 1130603
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Fam Zheng <famz@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
