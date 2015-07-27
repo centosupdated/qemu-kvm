@@ -28,13 +28,16 @@
 %ifarch x86_64
     %global kvm_target    x86_64
 %endif
-%ifarch ppc64
+%ifarch %{power64}
     %global kvm_target    ppc64
 %endif
-%ifarch s390x
+%ifarch s390x s390
     %global kvm_target    s390x
 %endif
+%ifarch ppc
+    %global kvm_target    ppc
 
+%endif
 #Versions of various parts:
 
 %define pkgname qemu-kvm
@@ -69,7 +72,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 86%{?dist}.2
+Release: 86%{?dist}.5
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -2832,6 +2835,16 @@ Patch1391: kvm-cirrus-don-t-overflow-CirrusVGAState-cirrus_bltbuf.patch
 Patch1392: kvm-pc-add-rhel6.6.0-machine-type.patch
 # For bz#1219269 - EMBARGOED CVE-2015-3456 qemu-kvm: qemu: floppy disk controller flaw [rhel-7.1.z]
 Patch1393: kvm-fdc-force-the-fifo-access-to-be-in-bounds-of-the-all.patch
+# For bz#1233643 - [abrt] qemu-kvm: bdrv_error_action(): qemu-kvm killed by SIGABRT
+Patch1394: kvm-atomics-add-explicit-compiler-fence-in-__atomic-memo.patch
+# For bz#1243689 - EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.1.z]
+Patch1395: kvm-ide-Check-array-bounds-before-writing-to-io_buffer-C.patch
+# For bz#1243689 - EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.1.z]
+Patch1396: kvm-ide-atapi-Fix-START-STOP-UNIT-command-completion.patch
+# For bz#1243689 - EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.1.z]
+Patch1397: kvm-ide-Clear-DRQ-after-handling-all-expected-accesses.patch
+# For bz#1243726 - CVE-2015-3214 qemu-kvm: qemu: i8254: out-of-bounds memory access in pit_ioport_read function [rhel-7.1.z]
+Patch1398: kvm-i8254-fix-out-of-bounds-memory-access-in-pit_ioport_.patch
 
 
 BuildRequires: zlib-devel
@@ -4433,6 +4446,11 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1391 -p1
 %patch1392 -p1
 %patch1393 -p1
+%patch1394 -p1
+%patch1395 -p1
+%patch1396 -p1
+%patch1397 -p1
+%patch1398 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -4523,7 +4541,7 @@ dobuild() {
                --libdir=%{_libdir} \
                --with-pkgversion=%{pkgname}-%{version}-%{release} \
                --disable-guest-agent \
-               --target-list= --cpu=%{_arch}
+               "$@"
 
    make libcacard.la %{?_smp_mflags} $buildldflags
    make vscclient %{?_smp_mflags} $buildldflags
@@ -4877,6 +4895,23 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
+* Mon Jul 20 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-86.el7_1.5
+- kvm-i8254-fix-out-of-bounds-memory-access-in-pit_ioport_.patch [bz#1243726]
+- Resolves: bz#1243726
+  (CVE-2015-3214 qemu-kvm: qemu: i8254: out-of-bounds memory access in pit_ioport_read function [rhel-7.1.z])
+
+* Fri Jul 17 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-86.el7_1.4
+- kvm-ide-Check-array-bounds-before-writing-to-io_buffer-C.patch [bz#1243689]
+- kvm-ide-atapi-Fix-START-STOP-UNIT-command-completion.patch [bz#1243689]
+- kvm-ide-Clear-DRQ-after-handling-all-expected-accesses.patch [bz#1243689]
+- Resolves: bz#1243689
+  (EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.1.z])
+
+* Wed Jun 24 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-86.el7_1.3
+- kvm-atomics-add-explicit-compiler-fence-in-__atomic-memo.patch [bz#1233643]
+- Resolves: bz#1233643
+  ([abrt] qemu-kvm: bdrv_error_action(): qemu-kvm killed by SIGABRT)
+
 * Fri May 08 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-86.el7_1.2
 - kvm-fdc-force-the-fifo-access-to-be-in-bounds-of-the-all.patch [bz#1219269]
 - Resolves: bz#1219269
