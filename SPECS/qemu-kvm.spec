@@ -16,6 +16,7 @@
 
 %ifnarch s390 s390x
     %global have_librdma 1
+    %global have_tcmalloc 1
 %endif
 
 %ifnarch x86_64
@@ -36,8 +37,11 @@
 %endif
 %ifarch ppc
     %global kvm_target    ppc
-
 %endif
+%ifarch aarch64
+    %global kvm_target    aarch64
+%endif
+
 #Versions of various parts:
 
 %define pkgname qemu-kvm
@@ -72,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 86%{?dist}.8
+Release: 105%{?dist}
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -2833,38 +2837,330 @@ Patch1390: kvm-cirrus-fix-blit-region-check.patch
 Patch1391: kvm-cirrus-don-t-overflow-CirrusVGAState-cirrus_bltbuf.patch
 # For bz#1198958 - Add rhel-6.6.0 machine type to RHEL 7.1.z to support RHEL 6.6 to RHEL 7.1 live migration
 Patch1392: kvm-pc-add-rhel6.6.0-machine-type.patch
-# For bz#1219269 - EMBARGOED CVE-2015-3456 qemu-kvm: qemu: floppy disk controller flaw [rhel-7.1.z]
-Patch1393: kvm-fdc-force-the-fifo-access-to-be-in-bounds-of-the-all.patch
-# For bz#1233643 - [abrt] qemu-kvm: bdrv_error_action(): qemu-kvm killed by SIGABRT
-Patch1394: kvm-atomics-add-explicit-compiler-fence-in-__atomic-memo.patch
-# For bz#1243689 - EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.1.z]
-Patch1395: kvm-ide-Check-array-bounds-before-writing-to-io_buffer-C.patch
-# For bz#1243689 - EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.1.z]
-Patch1396: kvm-ide-atapi-Fix-START-STOP-UNIT-command-completion.patch
-# For bz#1243689 - EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.1.z]
-Patch1397: kvm-ide-Clear-DRQ-after-handling-all-expected-accesses.patch
-# For bz#1243726 - CVE-2015-3214 qemu-kvm: qemu: i8254: out-of-bounds memory access in pit_ioport_read function [rhel-7.1.z]
-Patch1398: kvm-i8254-fix-out-of-bounds-memory-access-in-pit_ioport_.patch
-# For bz#1248764 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.1.z]
-Patch1399: kvm-rtl8139-avoid-nested-ifs-in-IP-header-parsing-CVE-20.patch
-# For bz#1248764 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.1.z]
-Patch1400: kvm-rtl8139-drop-tautologous-if-ip-.-statement-CVE-2015-.patch
-# For bz#1248764 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.1.z]
-Patch1401: kvm-rtl8139-skip-offload-on-short-Ethernet-IP-header-CVE.patch
-# For bz#1248764 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.1.z]
-Patch1402: kvm-rtl8139-check-IP-Header-Length-field-CVE-2015-5165.patch
-# For bz#1248764 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.1.z]
-Patch1403: kvm-rtl8139-check-IP-Total-Length-field-CVE-2015-5165.patch
-# For bz#1248764 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.1.z]
-Patch1404: kvm-rtl8139-skip-offload-on-short-TCP-header-CVE-2015-51.patch
-# For bz#1248764 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.1.z]
-Patch1405: kvm-rtl8139-check-TCP-Data-Offset-field-CVE-2015-5165.patch
-# For bz#1205050 - CVE-2015-1779 qemu-kvm: qemu: vnc: insufficient resource limiting in VNC websockets decoder [rhel-7.1.z]
-Patch1406: kvm-CVE-2015-1779-incrementally-decode-websocket-frames.patch
-# For bz#1205050 - CVE-2015-1779 qemu-kvm: qemu: vnc: insufficient resource limiting in VNC websockets decoder [rhel-7.1.z]
-Patch1407: kvm-CVE-2015-1779-limit-size-of-HTTP-headers-from-websoc.patch
-# For bz#1273098 - qemu-kvm build failure race condition in tests/ide-test
-Patch1408: kvm-qtest-ide-test-disable-flush-test.patch
+# For bz#1155671 - [Fujitsu 7.2 FEAT]: QEMU: Add tracepoints in system shutdown
+Patch1393: kvm-trace-add-qemu_system_powerdown_request-and-qemu_sys.patch
+# For bz#1139562 - qemu-kvm with vhost=off and sndbuf=100 crashed when stop it during pktgen test from guest to host
+Patch1394: kvm-virtio-net-drop-assert-on-vm-stop.patch
+# For bz#1086168 - qemu-kvm can not cancel migration in src host when network of dst host failed
+Patch1395: kvm-socket-shutdown.patch
+# For bz#1086168 - qemu-kvm can not cancel migration in src host when network of dst host failed
+Patch1396: kvm-Handle-bi-directional-communication-for-fd-migration.patch
+# For bz#1086168 - qemu-kvm can not cancel migration in src host when network of dst host failed
+Patch1397: kvm-migration_cancel-shutdown-migration-socket.patch
+# For bz#1032412 - opening read-only iscsi lun as read-write should fail
+Patch1398: kvm-iscsi-Refuse-to-open-as-writable-if-the-LUN-is-write.patch
+# For bz#1176283 - [migration]migration failed when configure guest with OVMF bios + machine type=rhel6.5.0
+Patch1399: kvm-main-set-current_machine-before-calling-machine-init.patch
+# For bz#1176283 - [migration]migration failed when configure guest with OVMF bios + machine type=rhel6.5.0
+Patch1400: kvm-pc_sysfw-prevent-pflash-and-or-mis-sized-firmware-fo.patch
+# For bz#892258 - ide CDROM io/data errors after migration
+Patch1401: kvm-Restore-atapi_dma-flag-across-migration.patch
+# For bz#892258 - ide CDROM io/data errors after migration
+Patch1402: kvm-atapi-migration-Throw-recoverable-error-to-avoid-rec.patch
+Patch1403: kvm-build-reenable-local-builds-to-pass-enable-debug-RHE.patch
+# For bz#1184363 - Qemu process fails to start with a multipath device with all paths failed
+Patch1404: kvm-raw-posix-Fail-gracefully-if-no-working-alignment-is.patch
+# For bz#1184363 - Qemu process fails to start with a multipath device with all paths failed
+Patch1405: kvm-block-Add-Error-argument-to-bdrv_refresh_limits.patch
+# For bz#828493 - [Hitachi 7.2 FEAT] Extract guest memory dump from qemu-kvm core
+Patch1406: kvm-Python-lang-gdb-script-to-extract-x86_64-guest-vmcor.patch
+# For bz#1210503 - vfio improve PCI ROM loading error handling
+Patch1407: kvm-vfio-warn-if-host-device-rom-can-t-be-read.patch
+# For bz#1210503 - vfio improve PCI ROM loading error handling
+Patch1408: kvm-vfio-Do-not-reattempt-a-failed-rom-read.patch
+# For bz#1210503 - vfio improve PCI ROM loading error handling
+Patch1409: kvm-vfio-Correction-in-vfio_rom_read-when-attempting-rom.patch
+# For bz#1210504 - vfio: Fix overrun after readlink() fills buffer completely
+Patch1410: kvm-vfio-Fix-overrun-after-readlink-fills-buffer-complet.patch
+# For bz#1210505 - vfio: use correct runstate
+Patch1411: kvm-vfio-use-correct-runstate.patch
+# For bz#1181267 - vfio-pci: Fix BAR size overflow
+Patch1412: kvm-vfio-pci-Fix-BAR-size-overflow.patch
+# For bz#1210508 - vfio: Use vfio type1 v2 IOMMU interface
+Patch1413: kvm-vfio-Use-vfio-type1-v2-IOMMU-interface.patch
+# For bz#1210509 - vfio-pci: Enable device request notification support
+Patch1414: kvm-vfio-pci-Enable-device-request-notification-support.patch
+# For bz#1181267 - vfio-pci: Fix BAR size overflow
+Patch1415: kvm-vfio-pci-Further-fix-BAR-size-overflow.patch
+# For bz#1210504 - vfio: Fix overrun after readlink() fills buffer completely
+Patch1416: kvm-vfio-pci-Fix-error-path-sign.patch
+# For bz#1210510 - Sync MTRRs with KVM and disable on reset
+Patch1417: kvm-x86-Use-common-variable-range-MTRR-counts.patch
+# For bz#1210510 - Sync MTRRs with KVM and disable on reset
+Patch1418: kvm-x86-kvm-Add-MTRR-support-for-kvm_get-put_msrs.patch
+# For bz#1210510 - Sync MTRRs with KVM and disable on reset
+Patch1419: kvm-x86-Clear-MTRRs-on-vCPU-reset.patch
+# For bz#1206497 - CVE-2015-1779 qemu-kvm: qemu: vnc: insufficient resource limiting in VNC websockets decoder [rhel-7.2]
+Patch1420: kvm-CVE-2015-1779-incrementally-decode-websocket-frames.patch
+# For bz#1206497 - CVE-2015-1779 qemu-kvm: qemu: vnc: insufficient resource limiting in VNC websockets decoder [rhel-7.2]
+Patch1421: kvm-CVE-2015-1779-limit-size-of-HTTP-headers-from-websoc.patch
+# For bz#1200295 - QEMU segfault when doing unaligned zero write to non-512 disk
+Patch1422: kvm-qemu-iotests-Test-unaligned-4k-zero-write.patch
+# For bz#1200295 - QEMU segfault when doing unaligned zero write to non-512 disk
+Patch1423: kvm-block-Fix-NULL-deference-for-unaligned-write-if-qiov.patch
+# For bz#1200295 - QEMU segfault when doing unaligned zero write to non-512 disk
+Patch1424: kvm-qemu-iotests-Test-unaligned-sub-block-zero-write.patch
+# For bz#1219270 - CVE-2015-3456 qemu-kvm: qemu: floppy disk controller flaw [rhel-7.2]
+Patch1425: kvm-fdc-force-the-fifo-access-to-be-in-bounds-of-the-all.patch
+# For bz#1208808 - creating second and further snapshot takes ages
+Patch1426: kvm-qcow2-Pass-discard-type-to-qcow2_discard_clusters.patch
+# For bz#1208808 - creating second and further snapshot takes ages
+Patch1427: kvm-qcow2-Discard-VM-state-in-active-L1-after-creating-s.patch
+# For bz#1217850 - qemu-kvm: Enable build on aarch64
+Patch1428: kvm-configure-Require-libfdt-for-arm-ppc-microblaze-soft.patch
+# For bz#1217850 - qemu-kvm: Enable build on aarch64
+Patch1429: kvm-configure-Add-handling-code-for-AArch64-targets.patch
+# For bz#1217850 - qemu-kvm: Enable build on aarch64
+Patch1430: kvm-configure-permit-compilation-on-arm-aarch64.patch
+# For bz#1217850 - qemu-kvm: Enable build on aarch64
+Patch1431: kvm-Remove-redhat-extensions-from-qmp-events.txt.patch
+# For bz#1217351 - Overflow in malloc size calculation in VMDK driver
+Patch1432: kvm-vmdk-Fix-overflow-if-l1_size-is-0x20000000.patch
+# For bz#1226683 - [virt-v2v] Backport upstream ssh driver to qemu-kvm
+Patch1433: kvm-block-ssh-Drop-superfluous-libssh2_session_last_errn.patch
+# For bz#1226683 - [virt-v2v] Backport upstream ssh driver to qemu-kvm
+Patch1434: kvm-block-ssh-Propagate-errors-through-check_host_key.patch
+# For bz#1226683 - [virt-v2v] Backport upstream ssh driver to qemu-kvm
+Patch1435: kvm-block-ssh-Propagate-errors-through-authenticate.patch
+# For bz#1226683 - [virt-v2v] Backport upstream ssh driver to qemu-kvm
+Patch1436: kvm-block-ssh-Propagate-errors-through-connect_to_ssh.patch
+# For bz#1226683 - [virt-v2v] Backport upstream ssh driver to qemu-kvm
+Patch1437: kvm-block-ssh-Propagate-errors-to-open-and-create-method.patch
+# For bz#1226683 - [virt-v2v] Backport upstream ssh driver to qemu-kvm
+Patch1438: kvm-ssh-Don-t-crash-if-either-host-or-path-is-not-specif.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1439: kvm-curl-Replaced-old-error-handling-with-error-reportin.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1440: kvm-curl-Fix-long-line.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1441: kvm-curl-Remove-unnecessary-use-of-goto.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1442: kvm-curl-Fix-return-from-curl_read_cb-with-invalid-state.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1443: kvm-curl-Remove-erroneous-sleep-waiting-for-curl-complet.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1444: kvm-curl-Whitespace-only-changes.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1445: kvm-block-curl-Implement-the-libcurl-timer-callback-inte.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1446: kvm-curl-Remove-unnecessary-explicit-calls-to-internal-e.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1447: kvm-curl-Eliminate-unnecessary-use-of-curl_multi_socket_.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1448: kvm-curl-Ensure-all-informationals-are-checked-for-compl.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1449: kvm-curl-Fix-hang-reading-from-slow-connections.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1450: kvm-curl-Fix-build-when-curl_multi_socket_action-isn-t-a.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1451: kvm-curl-Remove-broken-parsing-of-options-from-url.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1452: kvm-curl-refuse-to-open-URL-from-HTTP-server-without-ran.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1453: kvm-curl-Add-sslverify-option.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1454: kvm-block-Drop-superfluous-conditionals-around-g_free.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1455: kvm-curl-Handle-failure-for-potentially-large-allocation.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1456: kvm-block.curl-adding-timeout-option.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1457: kvm-curl-Allow-a-cookie-or-cookies-to-be-sent-with-http-.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1458: kvm-curl-The-macro-that-you-have-to-uncomment-to-get-deb.patch
+# For bz#1226684 - [virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https
+Patch1459: kvm-block-curl-Improve-type-safety-of-s-timeout.patch
+# For bz#1185737 - qemu-kvm hang when boot with usb-host and sandbox was enabled
+Patch1460: kvm-seccomp-add-timerfd_create-and-timerfd_settime-to-th.patch
+# For bz#1226697 - [virt-v2v] Allow json: filenames in qemu-img
+Patch1461: kvm-qdict-Add-qdict_join.patch
+# For bz#1226697 - [virt-v2v] Allow json: filenames in qemu-img
+Patch1462: kvm-block-Allow-JSON-filenames.patch
+# For bz#1230808 - [abrt] qemu-system-x86: __memcmp_sse4_1(): qemu-system-x86_64 killed by SIGSEGV
+Patch1463: kvm-spice-display-fix-segfault-in-qemu_spice_create_upda.patch
+# For bz#1142857 - [abrt] qemu-kvm: bdrv_error_action(): qemu-kvm killed by SIGABRT
+# For bz#1142857 - [abrt] qemu-kvm: bdrv_error_action(): qemu-kvm killed by SIGABRT
+# For bz#(aka - 
+# For bz#8*10^6/7) - XFree86 apparently sets xhost to ill inital values
+Patch1464: kvm-atomics-add-explicit-compiler-fence-in-__atomic-memo.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1465: kvm-qcow2-Put-cache-reference-in-error-case.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1466: kvm-qcow2-Catch-bdrv_getlength-error.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1467: kvm-block-Introduce-qemu_try_blockalign.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1468: kvm-qcow2-Catch-host_offset-for-data-allocation.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1469: kvm-iotests-Add-test-for-image-header-overlap.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1470: kvm-block-Catch-bs-drv-in-bdrv_check.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1471: kvm-qapi-block-Add-fatal-to-BLOCK_IMAGE_CORRUPTED.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1472: kvm-qcow2-Add-qcow2_signal_corruption.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1473: kvm-qcow2-Use-qcow2_signal_corruption-for-overlaps.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1474: kvm-qcow2-Check-L1-L2-reftable-entries-for-alignment.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1475: kvm-iotests-Add-more-tests-for-qcow2-corruption.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1476: kvm-qcow2-fix-leak-of-Qcow2DiscardRegion-in-update_refco.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1477: kvm-qcow2-Do-not-overflow-when-writing-an-L1-sector.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1478: kvm-iotests-Add-test-for-qcow2-L1-table-update.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1479: kvm-block-Add-qemu_-try_-blockalign0.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1480: kvm-qcow2-Calculate-refcount-block-entry-count.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1481: kvm-qcow2-Fix-leaks-in-dirty-images.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1482: kvm-qcow2-Split-qcow2_check_refcounts.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1483: kvm-qcow2-Use-sizeof-refcount_table.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1484: kvm-qcow2-Pull-check_refblocks-up.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1485: kvm-qcow2-Use-int64_t-for-in-memory-reftable-size.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1486: kvm-qcow2-Split-fail-code-in-L1-and-L2-checks.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1487: kvm-qcow2-Let-inc_refcounts-return-errno.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1488: kvm-qcow2-Let-inc_refcounts-resize-the-reftable.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1489: kvm-qcow2-Reuse-refcount-table-in-calculate_refcounts.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1490: kvm-qcow2-Fix-refcount-blocks-beyond-image-end.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1491: kvm-qcow2-Do-not-perform-potentially-damaging-repairs.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1492: kvm-qcow2-Rebuild-refcount-structure-during-check.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1493: kvm-qcow2-Clean-up-after-refcount-rebuild.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1494: kvm-iotests-Fix-test-outputs.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1495: kvm-iotests-Add-test-for-potentially-damaging-repairs.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1496: kvm-qcow2-Drop-REFCOUNT_SHIFT.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1497: kvm-block-Respect-underlying-file-s-EOF.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1498: kvm-qcow2-Fix-header-extension-size-check.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1499: kvm-qcow2.py-Add-required-padding-for-header-extensions.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1500: kvm-block-Don-t-probe-for-unknown-backing-file-format.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1501: kvm-qcow2-Add-two-more-unalignment-checks.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1502: kvm-iotests-Add-tests-for-more-corruption-cases.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1503: kvm-qcow2-Respect-new_block-in-alloc_refcount_block.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1504: kvm-iotests-Add-tests-for-refcount-table-growth.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1505: kvm-qcow2-Fix-header-update-with-overridden-backing-file.patch
+# For bz#1129893 - Backport additional qcow2 corruption prevention and image repair patches
+Patch1506: kvm-qcow2-Flush-pending-discards-before-allocating-clust.patch
+# For bz#1229646 - CVE-2015-3214 qemu-kvm: qemu: i8254: out-of-bounds memory access in pit_ioport_read function [rhel-7.2]
+Patch1507: kvm-i8254-fix-out-of-bounds-memory-access-in-pit_ioport_.patch
+# For bz#1233350 - [Intel 7.2 FEAT] Expose MPX feature to guest - qemu-kvm
+Patch1508: kvm-target-i386-fix-cpuid-leaf-0x0d.patch
+# For bz#1233350 - [Intel 7.2 FEAT] Expose MPX feature to guest - qemu-kvm
+Patch1509: kvm-target-i386-Intel-MPX.patch
+# For bz#1233350 - [Intel 7.2 FEAT] Expose MPX feature to guest - qemu-kvm
+Patch1510: kvm-always-update-the-MPX-model-specific-register.patch
+# For bz#1233350 - [Intel 7.2 FEAT] Expose MPX feature to guest - qemu-kvm
+Patch1511: kvm-target-i386-bugfix-of-Intel-MPX.patch
+# For bz#1233350 - [Intel 7.2 FEAT] Expose MPX feature to guest - qemu-kvm
+Patch1512: kvm-target-i386-fix-set-of-registers-zeroed-on-reset.patch
+# For bz#1233350 - [Intel 7.2 FEAT] Expose MPX feature to guest - qemu-kvm
+Patch1513: kvm-target-i386-Add-mpx-CPU-feature-name.patch
+# For bz#1233350 - [Intel 7.2 FEAT] Expose MPX feature to guest - qemu-kvm
+Patch1514: kvm-target-i386-Avoid-shifting-left-into-sign-bit.patch
+# For bz#1233350 - [Intel 7.2 FEAT] Expose MPX feature to guest - qemu-kvm
+Patch1515: kvm-target-i386-add-Intel-AVX-512-support.patch
+# For bz#1213881 - enable using tcmalloc for memory allocation in qemu-kvm
+Patch1516: kvm-configure-Add-support-for-tcmalloc.patch
+# For bz#1205100 - qemu-kvm: Qemu: PRDT overflow from guest to host [rhel-7.2]
+Patch1517: kvm-ahci.c-mask-unused-flags-when-reading-size-PRDT-DBC.patch
+# For bz#1205100 - qemu-kvm: Qemu: PRDT overflow from guest to host [rhel-7.2]
+Patch1518: kvm-ide-Correct-handling-of-malformed-short-PRDTs.patch
+# For bz#1243690 - EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.2]
+Patch1519: kvm-ide-Check-array-bounds-before-writing-to-io_buffer-C.patch
+# For bz#1243690 - EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.2]
+Patch1520: kvm-ide-atapi-Fix-START-STOP-UNIT-command-completion.patch
+# For bz#1243690 - EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.2]
+Patch1521: kvm-ide-Clear-DRQ-after-handling-all-expected-accesses.patch
+# For bz#1235812 - block/curl: Fix generic "Input/output error" on failure
+Patch1522: kvm-block-curl-Don-t-lose-original-error-when-a-connecti.patch
+# For bz#1244347 - Quirk for Chelsio T5 MSI-X PBA
+Patch1523: kvm-vfio-pci-Add-pba_offset-PCI-quirk-for-Chelsio-T5-dev.patch
+# For bz#1238639 - qemu-img shows error message for backing file twice
+Patch1524: kvm-block-Print-its-file-name-if-backing-file-opening-fa.patch
+# For bz#1238639 - qemu-img shows error message for backing file twice
+Patch1525: kvm-block-Propagate-error-in-bdrv_img_create.patch
+# For bz#1238639 - qemu-img shows error message for backing file twice
+Patch1526: kvm-iotests-Add-test-for-non-existing-backing-file.patch
+# For bz#1243731 - smart card emulation doesn't work with USB3 (nec-xhci) controller
+Patch1527: kvm-usb-ccid-add-missing-wakeup-calls.patch
+# For bz#1217349 - qemu-img vpc driver segfault
+Patch1528: kvm-vpc-Handle-failure-for-potentially-large-allocations.patch
+# For bz#1217349 - qemu-img vpc driver segfault
+Patch1529: kvm-block-vpc-prevent-overflow-if-max_table_entries-0x40.patch
+# For bz#1217349 - qemu-img vpc driver segfault
+Patch1530: kvm-block-qemu-iotests-add-check-for-multiplication-over.patch
+# For bz#1249718 - Segfault occurred at Dst VM while completed migration upon ENOSPC
+Patch1531: kvm-virtio-scsi-use-virtqueue_map_sg-when-loading-reques.patch
+# For bz#1249718 - Segfault occurred at Dst VM while completed migration upon ENOSPC
+Patch1532: kvm-scsi-disk-fix-cmd.mode-field-typo.patch
+# For bz#1248766 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.2]
+Patch1533: kvm-rtl8139-avoid-nested-ifs-in-IP-header-parsing-CVE-20.patch
+# For bz#1248766 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.2]
+Patch1534: kvm-rtl8139-drop-tautologous-if-ip-.-statement-CVE-2015-.patch
+# For bz#1248766 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.2]
+Patch1535: kvm-rtl8139-skip-offload-on-short-Ethernet-IP-header-CVE.patch
+# For bz#1248766 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.2]
+Patch1536: kvm-rtl8139-check-IP-Header-Length-field-CVE-2015-5165.patch
+# For bz#1248766 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.2]
+Patch1537: kvm-rtl8139-check-IP-Total-Length-field-CVE-2015-5165.patch
+# For bz#1248766 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.2]
+Patch1538: kvm-rtl8139-skip-offload-on-short-TCP-header-CVE-2015-51.patch
+# For bz#1248766 - CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.2]
+Patch1539: kvm-rtl8139-check-TCP-Data-Offset-field-CVE-2015-5165.patch
+# For bz#1171576 - test case 064 and 070 of qemu-iotests fail for vhdx with qemu-kvm-1.5.3-83.el7
+Patch1540: kvm-block-update-test-070-for-vhdx.patch
+# For bz#1219217 - Coverity-detected defect: call to fcntl without checking return value
+Patch1541: kvm-block-coverity-fix-check-return-value-for-fcntl-in-g.patch
+# For bz#922014 - RFE: support hotplugging chardev & serial ports (Windows guests)
+Patch1542: kvm-serial-reset-state-at-startup.patch
+# For bz#1134670 - fail to specify the physical_block_size/logical_block_size value not 512 for IDE disk
+Patch1543: kvm-ide-Check-validity-of-logical-block-size.patch
+# For bz#1191226 - libvirt requires rtc-reset-reinjection command, backport it to RHEL7.1
+Patch1544: kvm-mc146818rtc-add-rtc-reset-reinjection-QMP-command.patch
+# For bz#1218919 - Coverity-detected defect: buffer overrun at uri.c:2035
+Patch1545: kvm-Drop-superfluous-conditionals-around-g_strdup.patch
+# For bz#1218919 - Coverity-detected defect: buffer overrun at uri.c:2035
+Patch1546: kvm-util-Drop-superfluous-conditionals-around-g_free.patch
+# For bz#1218919 - Coverity-detected defect: buffer overrun at uri.c:2035
+Patch1547: kvm-util-Fuse-g_malloc-memset-into-g_new0.patch
+# For bz#1218919 - Coverity-detected defect: buffer overrun at uri.c:2035
+Patch1548: kvm-util-uri-uri_new-can-t-fail-drop-dead-error-handling.patch
+# For bz#1218919 - Coverity-detected defect: buffer overrun at uri.c:2035
+Patch1549: kvm-util-uri-realloc2n-can-t-fail-drop-dead-error-handli.patch
+# For bz#1218919 - Coverity-detected defect: buffer overrun at uri.c:2035
+Patch1550: kvm-util-uri-URI-member-path-can-be-null-compare-more-ca.patch
+# For bz#1218919 - Coverity-detected defect: buffer overrun at uri.c:2035
+Patch1551: kvm-util-uri-Add-overflow-check-to-rfc3986_parse_port.patch
+# For bz#1170974 - test case 025 of qemu-iotests fail for raw with qemu-kvm-1.5.3-83.el7.x86_64
+Patch1552: kvm-qemu-iotests-Filter-qemu-io-output-in-025.patch
+# For bz#1270341 - qemu-kvm build failure race condition in tests/ide-test
+Patch1553: kvm-qtest-ide-test-disable-flush-test.patch
 
 
 BuildRequires: zlib-devel
@@ -2895,6 +3191,9 @@ BuildRequires: spice-server-devel >= 0.12.0
 %endif
 %if 0%{?have_seccomp:1}
 BuildRequires: libseccomp-devel >= 1.0.0
+%endif
+%if 0%{?have_tcmalloc:1}
+BuildRequires: gperftools-devel
 %endif
 # For network block driver
 BuildRequires: libcurl-devel
@@ -2946,6 +3245,8 @@ BuildRequires: cpp
 # For compressed guest memory dumps
 BuildRequires: lzo-devel snappy-devel
 %endif
+BuildRequires: libssh2-devel
+BuildRequires: libcurl-devel
 
 
 %if 0%{!?build_only_sub:1}
@@ -4481,6 +4782,151 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1406 -p1
 %patch1407 -p1
 %patch1408 -p1
+%patch1409 -p1
+%patch1410 -p1
+%patch1411 -p1
+%patch1412 -p1
+%patch1413 -p1
+%patch1414 -p1
+%patch1415 -p1
+%patch1416 -p1
+%patch1417 -p1
+%patch1418 -p1
+%patch1419 -p1
+%patch1420 -p1
+%patch1421 -p1
+%patch1422 -p1
+%patch1423 -p1
+%patch1424 -p1
+%patch1425 -p1
+%patch1426 -p1
+%patch1427 -p1
+%patch1428 -p1
+%patch1429 -p1
+%patch1430 -p1
+%patch1431 -p1
+%patch1432 -p1
+%patch1433 -p1
+%patch1434 -p1
+%patch1435 -p1
+%patch1436 -p1
+%patch1437 -p1
+%patch1438 -p1
+%patch1439 -p1
+%patch1440 -p1
+%patch1441 -p1
+%patch1442 -p1
+%patch1443 -p1
+%patch1444 -p1
+%patch1445 -p1
+%patch1446 -p1
+%patch1447 -p1
+%patch1448 -p1
+%patch1449 -p1
+%patch1450 -p1
+%patch1451 -p1
+%patch1452 -p1
+%patch1453 -p1
+%patch1454 -p1
+%patch1455 -p1
+%patch1456 -p1
+%patch1457 -p1
+%patch1458 -p1
+%patch1459 -p1
+%patch1460 -p1
+%patch1461 -p1
+%patch1462 -p1
+%patch1463 -p1
+%patch1464 -p1
+%patch1465 -p1
+%patch1466 -p1
+%patch1467 -p1
+%patch1468 -p1
+%patch1469 -p1
+%patch1470 -p1
+%patch1471 -p1
+%patch1472 -p1
+%patch1473 -p1
+%patch1474 -p1
+%patch1475 -p1
+%patch1476 -p1
+%patch1477 -p1
+%patch1478 -p1
+%patch1479 -p1
+%patch1480 -p1
+%patch1481 -p1
+%patch1482 -p1
+%patch1483 -p1
+%patch1484 -p1
+%patch1485 -p1
+%patch1486 -p1
+%patch1487 -p1
+%patch1488 -p1
+%patch1489 -p1
+%patch1490 -p1
+%patch1491 -p1
+%patch1492 -p1
+%patch1493 -p1
+%patch1494 -p1
+%patch1495 -p1
+%patch1496 -p1
+%patch1497 -p1
+%patch1498 -p1
+%patch1499 -p1
+%patch1500 -p1
+%patch1501 -p1
+%patch1502 -p1
+%patch1503 -p1
+%patch1504 -p1
+%patch1505 -p1
+%patch1506 -p1
+%patch1507 -p1
+%patch1508 -p1
+%patch1509 -p1
+%patch1510 -p1
+%patch1511 -p1
+%patch1512 -p1
+%patch1513 -p1
+%patch1514 -p1
+%patch1515 -p1
+%patch1516 -p1
+%patch1517 -p1
+%patch1518 -p1
+%patch1519 -p1
+%patch1520 -p1
+%patch1521 -p1
+%patch1522 -p1
+%patch1523 -p1
+%patch1524 -p1
+%patch1525 -p1
+%patch1526 -p1
+%patch1527 -p1
+%patch1528 -p1
+%patch1529 -p1
+%patch1530 -p1
+%patch1531 -p1
+%patch1532 -p1
+%patch1533 -p1
+%patch1534 -p1
+%patch1535 -p1
+%patch1536 -p1
+%patch1537 -p1
+%patch1538 -p1
+%patch1539 -p1
+%patch1540 -p1
+%patch1541 -p1
+%patch1542 -p1
+%patch1543 -p1
+%patch1544 -p1
+%patch1545 -p1
+%patch1546 -p1
+%patch1547 -p1
+%patch1548 -p1
+%patch1549 -p1
+%patch1550 -p1
+%patch1551 -p1
+%patch1552 -p1
+%patch1553 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -4488,6 +4934,9 @@ buildarch="%{kvm_target}-softmmu"
 # --build-id option is used for giving info to the debug packages.
 extraldflags="-Wl,--build-id";
 buildldflags="VL_LDFLAGS=-Wl,--build-id"
+
+# QEMU already knows how to set _FORTIFY_SOURCE
+%global optflags %(echo %{optflags} | sed 's/-Wp,-D_FORTIFY_SOURCE=2//')
 
 %ifarch s390
     # drop -g flag to prevent memory exhaustion by linker
@@ -4528,7 +4977,8 @@ dobuild() {
         --disable-bluez \
         --disable-vde \
         --disable-curses \
-        --disable-curl \
+        --enable-curl \
+        --enable-libssh2 \
         --enable-vnc-tls \
         --enable-vnc-sasl \
         --enable-linux-aio \
@@ -4556,8 +5006,11 @@ dobuild() {
         --enable-rbd \
 %endif
         --enable-glusterfs \
+%if 0%{?have_tcmalloc:1}
+        --enable-tcmalloc \
+%endif
         --block-drv-rw-whitelist=qcow2,raw,file,host_device,blkdebug,nbd,iscsi,gluster,rbd \
-        --block-drv-ro-whitelist=vmdk,vhdx,vpc \
+        --block-drv-ro-whitelist=vmdk,vhdx,vpc,ssh,https \
         "$@"
 
     echo "config-host.mak contents:"
@@ -4620,16 +5073,18 @@ dobuild --target-list="$buildarch"
 
     mkdir -p $RPM_BUILD_ROOT%{_bindir}/
     mkdir -p $RPM_BUILD_ROOT%{_udevdir}
+    mkdir -p $RPM_BUILD_ROOT%{_datadir}/%{pkgname}
 
     install -m 0755 scripts/kvm/kvm_stat $RPM_BUILD_ROOT%{_bindir}/
     install -m 0644 %{SOURCE3} $RPM_BUILD_ROOT%{_udevdir}
+    install -m 0644 scripts/dump-guest-memory.py \
+                    $RPM_BUILD_ROOT%{_datadir}/%{pkgname}
 
     make DESTDIR=$RPM_BUILD_ROOT \
         sharedir="%{_datadir}/%{pkgname}" \
         datadir="%{_datadir}/%{pkgname}" \
         install
 
-    mkdir -p $RPM_BUILD_ROOT%{_datadir}/%{pkgname}
     mkdir -p $RPM_BUILD_ROOT%{_datadir}/systemtap/tapset
 
     # Install compatibility roms
@@ -4657,7 +5112,7 @@ dobuild --target-list="$buildarch"
     install -m 0644 -t $RPM_BUILD_ROOT%{_datadir}/%{pkgname}/tracetool/format scripts/tracetool/format/*.py
 
     mkdir -p $RPM_BUILD_ROOT%{qemudocdir}
-    install -p -m 0644 -t ${RPM_BUILD_ROOT}%{qemudocdir} Changelog README README.systemtap COPYING COPYING.LIB LICENSE %{SOURCE19}
+    install -p -m 0644 -t ${RPM_BUILD_ROOT}%{qemudocdir} Changelog README README.systemtap COPYING COPYING.LIB LICENSE %{SOURCE19} QMP/qmp-spec.txt QMP/qmp-events.txt
     mv ${RPM_BUILD_ROOT}%{_docdir}/qemu/qemu-doc.html $RPM_BUILD_ROOT%{qemudocdir}
     mv ${RPM_BUILD_ROOT}%{_docdir}/qemu/qemu-tech.html $RPM_BUILD_ROOT%{qemudocdir}
     mv ${RPM_BUILD_ROOT}%{_docdir}/qemu/qmp-commands.txt $RPM_BUILD_ROOT%{qemudocdir}
@@ -4834,6 +5289,8 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
     %doc %{qemudocdir}/LICENSE
     %doc %{qemudocdir}/README.rhel6-gpxe-source
     %doc %{qemudocdir}/README.systemtap
+    %doc %{qemudocdir}/qmp-spec.txt
+    %doc %{qemudocdir}/qmp-events.txt
     %dir %{_datadir}/%{pkgname}/
     %{_datadir}/%{pkgname}/keymaps/
     %{_mandir}/man1/%{pkgname}.1*
@@ -4893,6 +5350,7 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
     %{_datadir}/%{pkgname}/rhel6-rtl8139.rom
     %{_datadir}/%{pkgname}/rhel6-ne2k_pci.rom
     %{_datadir}/%{pkgname}/rhel6-e1000.rom
+    %{_datadir}/%{pkgname}/dump-guest-memory.py*
     %config(noreplace) %{_sysconfdir}/%{pkgname}/target-x86_64.conf
     %{?kvm_files:}
     %{?qemu_kvm_files:}
@@ -4925,49 +5383,317 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
-* Mon Oct 19 2015 Jeff E. Nelson <jen@redhat.com> - 1.5.3-86.el7_1.8
-- kvm-qtest-ide-test-disable-flush-test.patch [bz#1273098]
-- Resolves: bz#1273098
+* Fri Oct 16 2015 Jeff E. Nelson <jen@redhat.com> - 1.5.3-105.el7
+- kvm-qtest-ide-test-disable-flush-test.patch [bz#1270341]
+- Resolves: bz#1270341
   (qemu-kvm build failure race condition in tests/ide-test)
 
-* Fri Oct 09 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-86.el7_1.7
-- kvm-CVE-2015-1779-incrementally-decode-websocket-frames.patch [bz#1205050]
-- kvm-CVE-2015-1779-limit-size-of-HTTP-headers-from-websoc.patch [bz#1205050]
-- Resolves: bz#1205050
-  (CVE-2015-1779 qemu-kvm: qemu: vnc: insufficient resource limiting in VNC websockets decoder [rhel-7.1.z])
+* Wed Sep 23 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-104.el7
+- kvm-qemu-iotests-Filter-qemu-io-output-in-025.patch [bz#1170974]
+- Resolves: bz#1170974
+  (test case 025 of qemu-iotests fail for raw with qemu-kvm-1.5.3-83.el7.x86_64)
 
-* Thu Aug 06 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-86.el7_1.6
-- kvm-rtl8139-avoid-nested-ifs-in-IP-header-parsing-CVE-20.patch [bz#1248764]
-- kvm-rtl8139-drop-tautologous-if-ip-.-statement-CVE-2015-.patch [bz#1248764]
-- kvm-rtl8139-skip-offload-on-short-Ethernet-IP-header-CVE.patch [bz#1248764]
-- kvm-rtl8139-check-IP-Header-Length-field-CVE-2015-5165.patch [bz#1248764]
-- kvm-rtl8139-check-IP-Total-Length-field-CVE-2015-5165.patch [bz#1248764]
-- kvm-rtl8139-skip-offload-on-short-TCP-header-CVE-2015-51.patch [bz#1248764]
-- kvm-rtl8139-check-TCP-Data-Offset-field-CVE-2015-5165.patch [bz#1248764]
-- Resolves: bz#1248764
-  (CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.1.z])
+* Thu Sep 10 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-103.el7
+- kvm-Drop-superfluous-conditionals-around-g_strdup.patch [bz#1218919]
+- kvm-util-Drop-superfluous-conditionals-around-g_free.patch [bz#1218919]
+- kvm-util-Fuse-g_malloc-memset-into-g_new0.patch [bz#1218919]
+- kvm-util-uri-uri_new-can-t-fail-drop-dead-error-handling.patch [bz#1218919]
+- kvm-util-uri-realloc2n-can-t-fail-drop-dead-error-handli.patch [bz#1218919]
+- kvm-util-uri-URI-member-path-can-be-null-compare-more-ca.patch [bz#1218919]
+- kvm-util-uri-Add-overflow-check-to-rfc3986_parse_port.patch [bz#1218919]
+- Resolves: bz#1218919
+  (Coverity-detected defect: buffer overrun at uri.c:2035)
 
-* Mon Jul 20 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-86.el7_1.5
-- kvm-i8254-fix-out-of-bounds-memory-access-in-pit_ioport_.patch [bz#1243726]
-- Resolves: bz#1243726
-  (CVE-2015-3214 qemu-kvm: qemu: i8254: out-of-bounds memory access in pit_ioport_read function [rhel-7.1.z])
+* Thu Sep 03 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-102.el7
+- kvm-mc146818rtc-add-rtc-reset-reinjection-QMP-command.patch [bz#1191226]
+- Resolves: bz#1191226
+  (libvirt requires rtc-reset-reinjection command, backport it to RHEL7.1)
 
-* Fri Jul 17 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-86.el7_1.4
-- kvm-ide-Check-array-bounds-before-writing-to-io_buffer-C.patch [bz#1243689]
-- kvm-ide-atapi-Fix-START-STOP-UNIT-command-completion.patch [bz#1243689]
-- kvm-ide-Clear-DRQ-after-handling-all-expected-accesses.patch [bz#1243689]
-- Resolves: bz#1243689
-  (EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.1.z])
+* Fri Aug 14 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-101.el7
+- kvm-serial-reset-state-at-startup.patch [bz#922014]
+- kvm-ide-Check-validity-of-logical-block-size.patch [bz#1134670]
+- Resolves: bz#1134670
+  (fail to specify the physical_block_size/logical_block_size value not 512 for IDE disk)
+- Resolves: bz#922014
+  (RFE: support hotplugging chardev & serial ports (Windows guests))
 
-* Wed Jun 24 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-86.el7_1.3
-- kvm-atomics-add-explicit-compiler-fence-in-__atomic-memo.patch [bz#1233643]
-- Resolves: bz#1233643
+* Mon Aug 10 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-100.el7
+- kvm-block-update-test-070-for-vhdx.patch [bz#1171576]
+- kvm-block-coverity-fix-check-return-value-for-fcntl-in-g.patch [bz#1219217]
+- Resolves: bz#1171576
+  (test case 064 and 070 of qemu-iotests fail for vhdx with qemu-kvm-1.5.3-83.el7)
+- Resolves: bz#1219217
+  (Coverity-detected defect: call to fcntl without checking return value)
+
+* Thu Aug 06 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-99.el7
+- kvm-usb-ccid-add-missing-wakeup-calls.patch [bz#1243731]
+- kvm-vpc-Handle-failure-for-potentially-large-allocations.patch [bz#1217349]
+- kvm-block-vpc-prevent-overflow-if-max_table_entries-0x40.patch [bz#1217349]
+- kvm-block-qemu-iotests-add-check-for-multiplication-over.patch [bz#1217349]
+- kvm-virtio-scsi-use-virtqueue_map_sg-when-loading-reques.patch [bz#1249718]
+- kvm-scsi-disk-fix-cmd.mode-field-typo.patch [bz#1249718]
+- kvm-rtl8139-avoid-nested-ifs-in-IP-header-parsing-CVE-20.patch [bz#1248766]
+- kvm-rtl8139-drop-tautologous-if-ip-.-statement-CVE-2015-.patch [bz#1248766]
+- kvm-rtl8139-skip-offload-on-short-Ethernet-IP-header-CVE.patch [bz#1248766]
+- kvm-rtl8139-check-IP-Header-Length-field-CVE-2015-5165.patch [bz#1248766]
+- kvm-rtl8139-check-IP-Total-Length-field-CVE-2015-5165.patch [bz#1248766]
+- kvm-rtl8139-skip-offload-on-short-TCP-header-CVE-2015-51.patch [bz#1248766]
+- kvm-rtl8139-check-TCP-Data-Offset-field-CVE-2015-5165.patch [bz#1248766]
+- Resolves: bz#1217349
+  (qemu-img vpc driver segfault)
+- Resolves: bz#1243731
+  (smart card emulation doesn't work with USB3 (nec-xhci) controller)
+- Resolves: bz#1248766
+  (CVE-2015-5165 qemu-kvm: Qemu: rtl8139 uninitialized heap memory information leakage to guest [rhel-7.2])
+- Resolves: bz#1249718
+  (Segfault occurred at Dst VM while completed migration upon ENOSPC)
+
+* Fri Jul 24 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-98.el7
+- kvm-block-curl-Don-t-lose-original-error-when-a-connecti.patch [bz#1235812]
+- kvm-vfio-pci-Add-pba_offset-PCI-quirk-for-Chelsio-T5-dev.patch [bz#1244347]
+- kvm-block-Print-its-file-name-if-backing-file-opening-fa.patch [bz#1238639]
+- kvm-block-Propagate-error-in-bdrv_img_create.patch [bz#1238639]
+- kvm-iotests-Add-test-for-non-existing-backing-file.patch [bz#1238639]
+- Resolves: bz#1235812
+  (block/curl: Fix generic "Input/output error" on failure)
+- Resolves: bz#1238639
+  (qemu-img shows error message for backing file twice)
+- Resolves: bz#1244347
+  (Quirk for Chelsio T5 MSI-X PBA)
+
+* Fri Jul 17 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-97.el7
+- kvm-ide-Check-array-bounds-before-writing-to-io_buffer-C.patch [bz#1243690]
+- kvm-ide-atapi-Fix-START-STOP-UNIT-command-completion.patch [bz#1243690]
+- kvm-ide-Clear-DRQ-after-handling-all-expected-accesses.patch [bz#1243690]
+- Resolves: bz#1243690
+  (EMBARGOED CVE-2015-5154 qemu-kvm: qemu: ide: atapi: heap overflow during I/O buffer memory access [rhel-7.2])
+
+* Thu Jul 16 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-96.el7
+- kvm-ahci.c-mask-unused-flags-when-reading-size-PRDT-DBC.patch [bz#1205100]
+- kvm-ide-Correct-handling-of-malformed-short-PRDTs.patch [bz#1205100]
+- Resolves: bz#1205100
+  (qemu-kvm: Qemu: PRDT overflow from guest to host [rhel-7.2])
+
+* Tue Jul 07 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-95.el7
+- kvm-i8254-fix-out-of-bounds-memory-access-in-pit_ioport_.patch [bz#1229646]
+- kvm-target-i386-fix-cpuid-leaf-0x0d.patch [bz#1233350]
+- kvm-target-i386-Intel-MPX.patch [bz#1233350]
+- kvm-always-update-the-MPX-model-specific-register.patch [bz#1233350]
+- kvm-target-i386-bugfix-of-Intel-MPX.patch [bz#1233350]
+- kvm-target-i386-fix-set-of-registers-zeroed-on-reset.patch [bz#1233350]
+- kvm-target-i386-Add-mpx-CPU-feature-name.patch [bz#1233350]
+- kvm-target-i386-Avoid-shifting-left-into-sign-bit.patch [bz#1233350]
+- kvm-target-i386-add-Intel-AVX-512-support.patch [bz#1233350]
+- kvm-configure-Add-support-for-tcmalloc.patch [bz#1213881]
+- Resolves: bz#1213881
+  (enable using tcmalloc for memory allocation in qemu-kvm)
+- Resolves: bz#1229646
+  (CVE-2015-3214 qemu-kvm: qemu: i8254: out-of-bounds memory access in pit_ioport_read function [rhel-7.2])
+- Resolves: bz#1233350
+  ([Intel 7.2 FEAT] Expose MPX feature to guest - qemu-kvm)
+
+* Fri Jun 26 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-94.el7
+- kvm-qcow2-Put-cache-reference-in-error-case.patch [bz#1129893]
+- kvm-qcow2-Catch-bdrv_getlength-error.patch [bz#1129893]
+- kvm-block-Introduce-qemu_try_blockalign.patch [bz#1129893]
+- kvm-qcow2-Catch-host_offset-for-data-allocation.patch [bz#1129893]
+- kvm-iotests-Add-test-for-image-header-overlap.patch [bz#1129893]
+- kvm-block-Catch-bs-drv-in-bdrv_check.patch [bz#1129893]
+- kvm-qapi-block-Add-fatal-to-BLOCK_IMAGE_CORRUPTED.patch [bz#1129893]
+- kvm-qcow2-Add-qcow2_signal_corruption.patch [bz#1129893]
+- kvm-qcow2-Use-qcow2_signal_corruption-for-overlaps.patch [bz#1129893]
+- kvm-qcow2-Check-L1-L2-reftable-entries-for-alignment.patch [bz#1129893]
+- kvm-iotests-Add-more-tests-for-qcow2-corruption.patch [bz#1129893]
+- kvm-qcow2-fix-leak-of-Qcow2DiscardRegion-in-update_refco.patch [bz#1129893]
+- kvm-qcow2-Do-not-overflow-when-writing-an-L1-sector.patch [bz#1129893]
+- kvm-iotests-Add-test-for-qcow2-L1-table-update.patch [bz#1129893]
+- kvm-block-Add-qemu_-try_-blockalign0.patch [bz#1129893]
+- kvm-qcow2-Calculate-refcount-block-entry-count.patch [bz#1129893]
+- kvm-qcow2-Fix-leaks-in-dirty-images.patch [bz#1129893]
+- kvm-qcow2-Split-qcow2_check_refcounts.patch [bz#1129893]
+- kvm-qcow2-Use-sizeof-refcount_table.patch [bz#1129893]
+- kvm-qcow2-Pull-check_refblocks-up.patch [bz#1129893]
+- kvm-qcow2-Use-int64_t-for-in-memory-reftable-size.patch [bz#1129893]
+- kvm-qcow2-Split-fail-code-in-L1-and-L2-checks.patch [bz#1129893]
+- kvm-qcow2-Let-inc_refcounts-return-errno.patch [bz#1129893]
+- kvm-qcow2-Let-inc_refcounts-resize-the-reftable.patch [bz#1129893]
+- kvm-qcow2-Reuse-refcount-table-in-calculate_refcounts.patch [bz#1129893]
+- kvm-qcow2-Fix-refcount-blocks-beyond-image-end.patch [bz#1129893]
+- kvm-qcow2-Do-not-perform-potentially-damaging-repairs.patch [bz#1129893]
+- kvm-qcow2-Rebuild-refcount-structure-during-check.patch [bz#1129893]
+- kvm-qcow2-Clean-up-after-refcount-rebuild.patch [bz#1129893]
+- kvm-iotests-Fix-test-outputs.patch [bz#1129893]
+- kvm-iotests-Add-test-for-potentially-damaging-repairs.patch [bz#1129893]
+- kvm-qcow2-Drop-REFCOUNT_SHIFT.patch [bz#1129893]
+- kvm-block-Respect-underlying-file-s-EOF.patch [bz#1129893]
+- kvm-qcow2-Fix-header-extension-size-check.patch [bz#1129893]
+- kvm-qcow2.py-Add-required-padding-for-header-extensions.patch [bz#1129893]
+- kvm-block-Don-t-probe-for-unknown-backing-file-format.patch [bz#1129893]
+- kvm-qcow2-Add-two-more-unalignment-checks.patch [bz#1129893]
+- kvm-iotests-Add-tests-for-more-corruption-cases.patch [bz#1129893]
+- kvm-qcow2-Respect-new_block-in-alloc_refcount_block.patch [bz#1129893]
+- kvm-iotests-Add-tests-for-refcount-table-growth.patch [bz#1129893]
+- kvm-qcow2-Fix-header-update-with-overridden-backing-file.patch [bz#1129893]
+- kvm-qcow2-Flush-pending-discards-before-allocating-clust.patch [bz#1129893]
+- Resolves: bz#1129893
+  (Backport additional qcow2 corruption prevention and image repair patches)
+
+* Wed Jun 24 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-93.el7
+- kvm-atomics-add-explicit-compiler-fence-in-__atomic-memo.patch [bz#1142857 bz#1142857 (aka bz#8*bz#10^bz#6/bz#7)]
+- Resolves: bz#1142857
   ([abrt] qemu-kvm: bdrv_error_action(): qemu-kvm killed by SIGABRT)
+- Resolves: bz#8*10^6/7)
+  (XFree86 apparently sets xhost to ill inital values)
+- Resolves: bz#(aka
+  ()
 
-* Fri May 08 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-86.el7_1.2
-- kvm-fdc-force-the-fifo-access-to-be-in-bounds-of-the-all.patch [bz#1219269]
-- Resolves: bz#1219269
-  (EMBARGOED CVE-2015-3456 qemu-kvm: qemu: floppy disk controller flaw [rhel-7.1.z])
+* Tue Jun 16 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-92.el7
+- kvm-seccomp-add-timerfd_create-and-timerfd_settime-to-th.patch [bz#1185737]
+- kvm-qdict-Add-qdict_join.patch [bz#1226697]
+- kvm-block-Allow-JSON-filenames.patch [bz#1226697]
+- kvm-spice-display-fix-segfault-in-qemu_spice_create_upda.patch [bz#1230808]
+- Resolves: bz#1185737
+  (qemu-kvm hang when boot with usb-host and sandbox was enabled)
+- Resolves: bz#1226697
+  ([virt-v2v] Allow json: filenames in qemu-img)
+- Resolves: bz#1230808
+  ([abrt] qemu-system-x86: __memcmp_sse4_1(): qemu-system-x86_64 killed by SIGSEGV)
+
+* Mon Jun 15 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-91.el7
+- kvm-vmdk-Fix-overflow-if-l1_size-is-0x20000000.patch [bz#1217351]
+- kvm-block-ssh-Drop-superfluous-libssh2_session_last_errn.patch [bz#1226683]
+- kvm-block-ssh-Propagate-errors-through-check_host_key.patch [bz#1226683]
+- kvm-block-ssh-Propagate-errors-through-authenticate.patch [bz#1226683]
+- kvm-block-ssh-Propagate-errors-through-connect_to_ssh.patch [bz#1226683]
+- kvm-block-ssh-Propagate-errors-to-open-and-create-method.patch [bz#1226683]
+- kvm-ssh-Don-t-crash-if-either-host-or-path-is-not-specif.patch [bz#1226683]
+- kvm-curl-Replaced-old-error-handling-with-error-reportin.patch [bz#1226684]
+- kvm-curl-Fix-long-line.patch [bz#1226684]
+- kvm-curl-Remove-unnecessary-use-of-goto.patch [bz#1226684]
+- kvm-curl-Fix-return-from-curl_read_cb-with-invalid-state.patch [bz#1226684]
+- kvm-curl-Remove-erroneous-sleep-waiting-for-curl-complet.patch [bz#1226684]
+- kvm-curl-Whitespace-only-changes.patch [bz#1226684]
+- kvm-block-curl-Implement-the-libcurl-timer-callback-inte.patch [bz#1226684]
+- kvm-curl-Remove-unnecessary-explicit-calls-to-internal-e.patch [bz#1226684]
+- kvm-curl-Eliminate-unnecessary-use-of-curl_multi_socket_.patch [bz#1226684]
+- kvm-curl-Ensure-all-informationals-are-checked-for-compl.patch [bz#1226684]
+- kvm-curl-Fix-hang-reading-from-slow-connections.patch [bz#1226684]
+- kvm-curl-Fix-build-when-curl_multi_socket_action-isn-t-a.patch [bz#1226684]
+- kvm-curl-Remove-broken-parsing-of-options-from-url.patch [bz#1226684]
+- kvm-curl-refuse-to-open-URL-from-HTTP-server-without-ran.patch [bz#1226684]
+- kvm-curl-Add-sslverify-option.patch [bz#1226684]
+- kvm-block-Drop-superfluous-conditionals-around-g_free.patch [bz#1226684]
+- kvm-curl-Handle-failure-for-potentially-large-allocation.patch [bz#1226684]
+- kvm-block.curl-adding-timeout-option.patch [bz#1226684]
+- kvm-curl-Allow-a-cookie-or-cookies-to-be-sent-with-http-.patch [bz#1226684]
+- kvm-curl-The-macro-that-you-have-to-uncomment-to-get-deb.patch [bz#1226684]
+- kvm-block-curl-Improve-type-safety-of-s-timeout.patch [bz#1226684]
+- kvm-Enable-ssh-driver-read-only.patch [bz#1226683]
+- kvm-Enable-curl-driver-read-only.patch [bz#1226684]
+- Resolves: bz#1217351
+  (Overflow in malloc size calculation in VMDK driver)
+- Resolves: bz#1226683
+  ([virt-v2v] Backport upstream ssh driver to qemu-kvm)
+- Resolves: bz#1226684
+  ([virt-v2v] Enable curl driver + upstream features + fixes in qemu-kvm and enable https)
+
+* Thu Jun 04 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-90.el7
+- kvm-qcow2-Pass-discard-type-to-qcow2_discard_clusters.patch [bz#1208808]
+- kvm-qcow2-Discard-VM-state-in-active-L1-after-creating-s.patch [bz#1208808]
+- kvm-configure-Require-libfdt-for-arm-ppc-microblaze-soft.patch [bz#1217850]
+- kvm-configure-Add-handling-code-for-AArch64-targets.patch [bz#1217850]
+- kvm-configure-permit-compilation-on-arm-aarch64.patch [bz#1217850]
+- kvm-spec-Allow-build-on-aarch64.patch [bz#1217850]
+- kvm-Remove-redhat-extensions-from-qmp-events.txt.patch [bz#1222833]
+- kvm-spec-Add-misssing-QMP-documentation-files.patch [bz#1222833]
+- Resolves: bz#1208808
+  (creating second and further snapshot takes ages)
+- Resolves: bz#1217850
+  (qemu-kvm: Enable build on aarch64)
+- Resolves: bz#1222833
+  (We ship incomplete QMP documentation)
+
+* Wed May 27 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-89.el7
+- kvm-CVE-2015-1779-incrementally-decode-websocket-frames.patch [bz#1206497]
+- kvm-CVE-2015-1779-limit-size-of-HTTP-headers-from-websoc.patch [bz#1206497]
+- kvm-qemu-iotests-Test-unaligned-4k-zero-write.patch [bz#1200295]
+- kvm-block-Fix-NULL-deference-for-unaligned-write-if-qiov.patch [bz#1200295]
+- kvm-qemu-iotests-Test-unaligned-sub-block-zero-write.patch [bz#1200295]
+- kvm-fdc-force-the-fifo-access-to-be-in-bounds-of-the-all.patch [bz#1219270]
+- Resolves: bz#1200295
+  (QEMU segfault when doing unaligned zero write to non-512 disk)
+- Resolves: bz#1206497
+  (CVE-2015-1779 qemu-kvm: qemu: vnc: insufficient resource limiting in VNC websockets decoder [rhel-7.2])
+- Resolves: bz#1219270
+  (CVE-2015-3456 qemu-kvm: qemu: floppy disk controller flaw [rhel-7.2])
+
+* Wed May 06 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-88.el7
+- kvm-vfio-warn-if-host-device-rom-can-t-be-read.patch [bz#1210503]
+- kvm-vfio-Do-not-reattempt-a-failed-rom-read.patch [bz#1210503]
+- kvm-vfio-Correction-in-vfio_rom_read-when-attempting-rom.patch [bz#1210503]
+- kvm-vfio-Fix-overrun-after-readlink-fills-buffer-complet.patch [bz#1210504]
+- kvm-vfio-use-correct-runstate.patch [bz#1210505]
+- kvm-vfio-pci-Fix-BAR-size-overflow.patch [bz#1181267]
+- kvm-vfio-Use-vfio-type1-v2-IOMMU-interface.patch [bz#1210508]
+- kvm-vfio-pci-Enable-device-request-notification-support.patch [bz#1210509]
+- kvm-vfio-pci-Further-fix-BAR-size-overflow.patch [bz#1181267]
+- kvm-vfio-pci-Fix-error-path-sign.patch [bz#1210504]
+- kvm-x86-Use-common-variable-range-MTRR-counts.patch [bz#1210510]
+- kvm-x86-kvm-Add-MTRR-support-for-kvm_get-put_msrs.patch [bz#1210510]
+- kvm-x86-Clear-MTRRs-on-vCPU-reset.patch [bz#1210510]
+- kvm-spec-Exclude-aarch64.patch [bz#1217850]
+- Resolves: bz#1181267
+  (vfio-pci: Fix BAR size overflow)
+- Resolves: bz#1210503
+  (vfio improve PCI ROM loading error handling)
+- Resolves: bz#1210504
+  (vfio: Fix overrun after readlink() fills buffer completely)
+- Resolves: bz#1210505
+  (vfio: use correct runstate)
+- Resolves: bz#1210508
+  (vfio: Use vfio type1 v2 IOMMU interface)
+- Resolves: bz#1210509
+  (vfio-pci: Enable device request notification support)
+- Resolves: bz#1210510
+  (Sync MTRRs with KVM and disable on reset)
+- Resolves: bz#1217850
+  (qemu-kvm: ExcludeArch: aarch64)
+
+* Tue Mar 17 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-87.el7
+- kvm-trace-add-qemu_system_powerdown_request-and-qemu_sys.patch [bz#1155671]
+- kvm-virtio-net-drop-assert-on-vm-stop.patch [bz#1139562]
+- kvm-socket-shutdown.patch [bz#1086168]
+- kvm-Handle-bi-directional-communication-for-fd-migration.patch [bz#1086168]
+- kvm-migration_cancel-shutdown-migration-socket.patch [bz#1086168]
+- kvm-iscsi-Refuse-to-open-as-writable-if-the-LUN-is-write.patch [bz#1032412]
+- kvm-main-set-current_machine-before-calling-machine-init.patch [bz#1176283]
+- kvm-pc_sysfw-prevent-pflash-and-or-mis-sized-firmware-fo.patch [bz#1176283]
+- kvm-Restore-atapi_dma-flag-across-migration.patch [bz#892258]
+- kvm-atapi-migration-Throw-recoverable-error-to-avoid-rec.patch [bz#892258]
+- kvm-build-reenable-local-builds-to-pass-enable-debug-RHE.patch []
+- kvm-raw-posix-Fail-gracefully-if-no-working-alignment-is.patch [bz#1184363]
+- kvm-block-Add-Error-argument-to-bdrv_refresh_limits.patch [bz#1184363]
+- kvm-Python-lang-gdb-script-to-extract-x86_64-guest-vmcor.patch [bz#828493]
+- kvm-RPM-spec-install-dump-guest-memory.py-RHEL-only.patch [bz#828493]
+- kvm-spec-Enable-build-of-qemu-img-and-libcacard-for-ppc6.patch [bz#1190086]
+- Resolves: bz#1032412
+  (opening read-only iscsi lun as read-write should fail)
+- Resolves: bz#1086168
+  (qemu-kvm can not cancel migration in src host when network of dst host failed)
+- Resolves: bz#1139562
+  (qemu-kvm with vhost=off and sndbuf=100 crashed when stop it during pktgen test from guest to host)
+- Resolves: bz#1155671
+  ([Fujitsu 7.2 FEAT]: QEMU: Add tracepoints in system shutdown)
+- Resolves: bz#1176283
+  ([migration]migration failed when configure guest with OVMF bios + machine type=rhel6.5.0)
+- Resolves: bz#1184363
+  (Qemu process fails to start with a multipath device with all paths failed)
+- Resolves: bz#1190086
+  (build qemu-img/libcacard on ppc64le for 7.2)
+- Resolves: bz#828493
+  ([Hitachi 7.2 FEAT] Extract guest memory dump from qemu-kvm core)
+- Resolves: bz#892258
+  (ide CDROM io/data errors after migration)
 
 * Thu Mar 05 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-86.el7_1.1
 - kvm-pc-add-rhel6.6.0-machine-type.patch [bz#1198958]

@@ -1,10 +1,16 @@
-From e3b51a8b94859d175b4733d3c17a960934f5edc6 Mon Sep 17 00:00:00 2001
+From ef9148789f335927506b9f86fe6805b764d57d27 Mon Sep 17 00:00:00 2001
 From: Miroslav Rezanina <mrezanin@redhat.com>
-Date: Fri, 8 May 2015 17:40:22 +0200
-Subject: [PATCH] fdc: force the fifo access to be in bounds of the allocated
- buffer
+Date: Mon, 11 May 2015 10:13:23 +0200
+Subject: [PATCH 6/6] fdc: force the fifo access to be in bounds of the
+ allocated buffer
 
-Bugzilla: 1219269
+Message-id: <1431332003-30588-1-git-send-email-mrezanin@redhat.com>
+O-Subject: [RHEL-7.2 qemu-kvm EMBARGOED PATCH] fdc: force the fifo access
+           to be in bounds of the allocated buffer
+Bugzilla: 1219270
+RH-Acked-by: Reviewed-by: Markus Armbruster <armbru@redhat.com>
+RH-Acked-by: Reviewed-by: Kevin Wolf <kwolf@redhat.com>
+RH-Acked-by: Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 
 During processing of certain commands such as FD_CMD_READ_ID and
 FD_CMD_DRIVE_SPECIFICATION_COMMAND the fifo memory access could
@@ -16,7 +22,7 @@ allocated memory.
 
 This is CVE-2015-3456.
 
-Signed-off-by: Petr Matousek <pmatouse@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  hw/block/fdc.c | 17 +++++++++++------
  1 file changed, 11 insertions(+), 6 deletions(-)

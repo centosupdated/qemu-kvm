@@ -1,7 +1,8 @@
-From 72e9da46b9dbbaa0e8d1ec332b876336df99e769 Mon Sep 17 00:00:00 2001
+From 5ba6a1889f6da826b7a3b16381977806d8efe553 Mon Sep 17 00:00:00 2001
 From: Petr Matousek <pmatouse@redhat.com>
 Date: Thu, 25 Jun 2015 12:46:37 +0200
-Subject: [PATCH] i8254: fix out-of-bounds memory access in pit_ioport_read()
+Subject: [PATCH 01/10] i8254: fix out-of-bounds memory access in
+ pit_ioport_read()
 
 Message-id: <20150625124637.GJ18896@dhcp-25-225.brq.redhat.com>
 Patchwork-id: 66478

@@ -1,23 +1,23 @@
-From 699e404550228859f73ce42f36c6da538e1b0fb1 Mon Sep 17 00:00:00 2001
-Message-Id: <699e404550228859f73ce42f36c6da538e1b0fb1.1445289321.git.jen@redhat.com>
+From 228e49fabffa644ab7a6a03e98205f293115dc89 Mon Sep 17 00:00:00 2001
+Message-Id: <228e49fabffa644ab7a6a03e98205f293115dc89.1445029944.git.jen@redhat.com>
 From: John Snow <jsnow@redhat.com>
-Date: Mon, 19 Oct 2015 17:58:34 -0400
+Date: Fri, 16 Oct 2015 16:26:24 -0500
 Subject: [CHANGE] qtest/ide-test: disable flush-test
 To: rhvirt-patches@redhat.com,
     jen@redhat.com
 
 RH-Author: John Snow <jsnow@redhat.com>
-Message-id: <1445277514-26179-2-git-send-email-jsnow@redhat.com>
-Patchwork-id: 68184
-O-Subject: [RHEL-7.1.z qemu-kvm PATCH 1/1] qtest/ide-test: disable flush-test
-Bugzilla: 1273098
-RH-Acked-by: Jeff Nelson <jenelson@redhat.com>
-RH-Acked-by: Wei Huang <wei@redhat.com>
+Message-id: <1445012784-22604-2-git-send-email-jsnow@redhat.com>
+Patchwork-id: 68169
+O-Subject: [RHEL-7.2 qemu-kvm PATCH 1/1] qtest/ide-test: disable flush-test
+Bugzilla: 1270341
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
+RH-Acked-by: Wei Huang <wei@redhat.com>
+RH-Acked-by: Jeff Nelson <jenelson@redhat.com>
 
 One of the tests downstream causes a race that can result in build
-failures. For 7.3, we intend to fix the test properly, but for 7.1.z
-and 7.2.*, we disable the test as a workaround.
+failures. For 7.3, we intend to fix the test properly, but for 7.2,
+we disable the test as a workaround.
 
 Signed-off-by: John Snow <jsnow@redhat.com>
 Signed-off-by: Jeff E. Nelson <jen@redhat.com>

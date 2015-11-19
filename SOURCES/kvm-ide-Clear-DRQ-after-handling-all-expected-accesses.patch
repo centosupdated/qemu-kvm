@@ -1,4 +1,4 @@
-From a6bc46fecbb3463447cd1e79afe60704afaa55e8 Mon Sep 17 00:00:00 2001
+From c887704e6425ee43d8b65e34dc0f57a4878231cf Mon Sep 17 00:00:00 2001
 From: Kevin Wolf <kwolf@redhat.com>
 Date: Thu, 16 Jul 2015 16:16:00 +0200
 Subject: [PATCH 3/3] ide: Clear DRQ after handling all expected accesses
@@ -7,7 +7,7 @@ Message-id: <1437056160-3284-4-git-send-email-kwolf@redhat.com>
 Patchwork-id: n/a
 O-Subject: [virt-devel] [RHEL/RHEV-7 qemu-kvm(-rhev) EMBARGOED PATCH 3/3] ide:
         Clear DRQ after handling all expected accesses
-Bugzilla: 1243689
+Bugzilla: 1243690
 RH-Acked-by: Petr Matousek <pmatouse@redhat.com>
 RH-Acked-by: John Snow <jsnow@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
@@ -24,10 +24,10 @@ Signed-off-by: Kevin Wolf <kwolf@redhat.com>
  1 file changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/hw/ide/core.c b/hw/ide/core.c
-index ada26c0..cd2e964 100644
+index 29bda6b..5d40093 100644
 --- a/hw/ide/core.c
 +++ b/hw/ide/core.c
-@@ -1856,8 +1856,10 @@ void ide_data_writew(void *opaque, uint32_t addr, uint32_t val)
+@@ -1857,8 +1857,10 @@ void ide_data_writew(void *opaque, uint32_t addr, uint32_t val)
      *(uint16_t *)p = le16_to_cpu(val);
      p += 2;
      s->data_ptr = p;
@@ -39,7 +39,7 @@ index ada26c0..cd2e964 100644
  }
  
  uint32_t ide_data_readw(void *opaque, uint32_t addr)
-@@ -1881,8 +1883,10 @@ uint32_t ide_data_readw(void *opaque, uint32_t addr)
+@@ -1882,8 +1884,10 @@ uint32_t ide_data_readw(void *opaque, uint32_t addr)
      ret = cpu_to_le16(*(uint16_t *)p);
      p += 2;
      s->data_ptr = p;
@@ -51,7 +51,7 @@ index ada26c0..cd2e964 100644
      return ret;
  }
  
-@@ -1906,8 +1910,10 @@ void ide_data_writel(void *opaque, uint32_t addr, uint32_t val)
+@@ -1907,8 +1911,10 @@ void ide_data_writel(void *opaque, uint32_t addr, uint32_t val)
      *(uint32_t *)p = le32_to_cpu(val);
      p += 4;
      s->data_ptr = p;
@@ -63,7 +63,7 @@ index ada26c0..cd2e964 100644
  }
  
  uint32_t ide_data_readl(void *opaque, uint32_t addr)
-@@ -1931,8 +1937,10 @@ uint32_t ide_data_readl(void *opaque, uint32_t addr)
+@@ -1932,8 +1938,10 @@ uint32_t ide_data_readl(void *opaque, uint32_t addr)
      ret = cpu_to_le32(*(uint32_t *)p);
      p += 4;
      s->data_ptr = p;

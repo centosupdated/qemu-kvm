@@ -1,13 +1,13 @@
-From 305025fe1852b99fcd84b6cd75ed7392d4f49efc Mon Sep 17 00:00:00 2001
+From 87c927af369a24b466b9429e9c785219ea718863 Mon Sep 17 00:00:00 2001
 From: Stefan Hajnoczi <stefanha@redhat.com>
 Date: Fri, 31 Jul 2015 15:59:44 +0200
-Subject: [PATCH 3/7] rtl8139: skip offload on short Ethernet/IP header
+Subject: [PATCH 09/13] rtl8139: skip offload on short Ethernet/IP header
  (CVE-2015-5165)
 
 Message-id: <1438358388-10575-4-git-send-email-stefanha@redhat.com>
 Patchwork-id: 67237
 O-Subject: [RHEL-7.1.z qemu-kvm EMBARGOED PATCH 3/7] rtl8139: skip offload on short Ethernet/IP header (CVE-2015-5165)
-Bugzilla: 1248764
+Bugzilla: 1248766
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 RH-Acked-by: Xiao Wang <jasowang@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>

@@ -1,4 +1,4 @@
-From 0f918da30dbb71e68e7fad4a2da8983b25536233 Mon Sep 17 00:00:00 2001
+From d37475eb567b61ce6a18f9fcbf35eb929be8d99f Mon Sep 17 00:00:00 2001
 From: Paolo Bonzini <pbonzini@redhat.com>
 Date: Fri, 19 Jun 2015 10:45:29 +0200
 Subject: [PATCH] atomics: add explicit compiler fence in __atomic memory
@@ -7,10 +7,14 @@ Subject: [PATCH] atomics: add explicit compiler fence in __atomic memory
 Message-id: <1434710730-26183-1-git-send-email-pbonzini@redhat.com>
 Patchwork-id: 66333
 O-Subject: [RHEL7.2/7.1.z qemu-kvm PATCH] atomics: add explicit compiler fence in __atomic memory barriers
-Bugzilla: 1233643
+Bugzilla: 1142857
 RH-Acked-by: Fam Zheng <famz@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
+
+Bugzilla: 1142857 (aka 8*10^6/7)
+
+Brew build: 9393725
 
 __atomic_thread_fence does not include a compiler barrier; in the
 C++11 memory model, fences take effect in combination with other
