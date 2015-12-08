@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 105%{?dist}
+Release: 105%{?dist}.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -3161,6 +3161,10 @@ Patch1551: kvm-util-uri-Add-overflow-check-to-rfc3986_parse_port.patch
 Patch1552: kvm-qemu-iotests-Filter-qemu-io-output-in-025.patch
 # For bz#1270341 - qemu-kvm build failure race condition in tests/ide-test
 Patch1553: kvm-qtest-ide-test-disable-flush-test.patch
+# For bz#1279389 - ceph.conf properties override qemu's command-line properties
+Patch1554: kvm-rbd-make-qemu-s-cache-setting-override-any-ceph-sett.patch
+# For bz#1279389 - ceph.conf properties override qemu's command-line properties
+Patch1555: kvm-rbd-fix-ceph-settings-precedence.patch
 
 
 BuildRequires: zlib-devel
@@ -4927,6 +4931,8 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1551 -p1
 %patch1552 -p1
 %patch1553 -p1
+%patch1554 -p1
+%patch1555 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -5383,6 +5389,12 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
+* Tue Nov 17 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-105.el7_2.1
+- kvm-rbd-make-qemu-s-cache-setting-override-any-ceph-sett.patch [bz#1279389]
+- kvm-rbd-fix-ceph-settings-precedence.patch [bz#1279389]
+- Resolves: bz#1279389
+  (ceph.conf properties override qemu's command-line properties)
+
 * Fri Oct 16 2015 Jeff E. Nelson <jen@redhat.com> - 1.5.3-105.el7
 - kvm-qtest-ide-test-disable-flush-test.patch [bz#1270341]
 - Resolves: bz#1270341
