@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 105%{?dist}.1
+Release: 105%{?dist}.3
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -3165,6 +3165,10 @@ Patch1553: kvm-qtest-ide-test-disable-flush-test.patch
 Patch1554: kvm-rbd-make-qemu-s-cache-setting-override-any-ceph-sett.patch
 # For bz#1279389 - ceph.conf properties override qemu's command-line properties
 Patch1555: kvm-rbd-fix-ceph-settings-precedence.patch
+# For bz#1298828 - [abrt] qemu-img: get_block_status(): qemu-img killed by SIGABRT
+Patch1556: kvm-raw-posix-Fix-.bdrv_co_get_block_status-for-unaligne.patch
+# For bz#1298047 - CVE-2016-1714 qemu-kvm: Qemu: nvram: OOB r/w access in processing firmware configurations [rhel-7.2.z]
+Patch1557: kvm-fw_cfg-add-check-to-validate-current-entry-value-CVE.patch
 
 
 BuildRequires: zlib-devel
@@ -4933,6 +4937,8 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1553 -p1
 %patch1554 -p1
 %patch1555 -p1
+%patch1556 -p1
+%patch1557 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -5389,6 +5395,16 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
+* Thu Jan 21 2016 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-105.el7_2.3
+- kvm-fw_cfg-add-check-to-validate-current-entry-value-CVE.patch [bz#1298047]
+- Resolves: bz#1298047
+  (CVE-2016-1714 qemu-kvm: Qemu: nvram: OOB r/w access in processing firmware configurations [rhel-7.2.z])
+
+* Wed Jan 20 2016 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-105.el7_2.2
+- kvm-raw-posix-Fix-.bdrv_co_get_block_status-for-unaligne.patch [bz#1298828]
+- Resolves: bz#1298828
+  ([abrt] qemu-img: get_block_status(): qemu-img killed by SIGABRT)
+
 * Tue Nov 17 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-105.el7_2.1
 - kvm-rbd-make-qemu-s-cache-setting-override-any-ceph-sett.patch [bz#1279389]
 - kvm-rbd-fix-ceph-settings-precedence.patch [bz#1279389]
