@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 105%{?dist}.3
+Release: 105%{?dist}.4
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -3169,6 +3169,18 @@ Patch1555: kvm-rbd-fix-ceph-settings-precedence.patch
 Patch1556: kvm-raw-posix-Fix-.bdrv_co_get_block_status-for-unaligne.patch
 # For bz#1298047 - CVE-2016-1714 qemu-kvm: Qemu: nvram: OOB r/w access in processing firmware configurations [rhel-7.2.z]
 Patch1557: kvm-fw_cfg-add-check-to-validate-current-entry-value-CVE.patch
+# For bz#1331412 - EMBARGOED CVE-2016-3710 qemu-kvm: qemu: incorrect banked access bounds checking in vga module [rhel-7.2.z]
+Patch1558: kvm-vga-Remove-some-should-be-done-in-BIOS-comments.patch
+# For bz#1331412 - EMBARGOED CVE-2016-3710 qemu-kvm: qemu: incorrect banked access bounds checking in vga module [rhel-7.2.z]
+Patch1559: kvm-vga-fix-banked-access-bounds-checking-CVE-2016-3710.patch
+# For bz#1331412 - EMBARGOED CVE-2016-3710 qemu-kvm: qemu: incorrect banked access bounds checking in vga module [rhel-7.2.z]
+Patch1560: kvm-vga-add-vbe_enabled-helper.patch
+# For bz#1331412 - EMBARGOED CVE-2016-3710 qemu-kvm: qemu: incorrect banked access bounds checking in vga module [rhel-7.2.z]
+Patch1561: kvm-vga-factor-out-vga-register-setup.patch
+# For bz#1331412 - EMBARGOED CVE-2016-3710 qemu-kvm: qemu: incorrect banked access bounds checking in vga module [rhel-7.2.z]
+Patch1562: kvm-vga-update-vga-register-setup-on-vbe-changes.patch
+# For bz#1331412 - EMBARGOED CVE-2016-3710 qemu-kvm: qemu: incorrect banked access bounds checking in vga module [rhel-7.2.z]
+Patch1563: kvm-vga-make-sure-vga-register-setup-for-vbe-stays-intac.patch
 
 
 BuildRequires: zlib-devel
@@ -4939,6 +4951,12 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1555 -p1
 %patch1556 -p1
 %patch1557 -p1
+%patch1558 -p1
+%patch1559 -p1
+%patch1560 -p1
+%patch1561 -p1
+%patch1562 -p1
+%patch1563 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -5395,6 +5413,16 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
+* Tue May 03 2016 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-105.el7_2.4
+- kvm-vga-Remove-some-should-be-done-in-BIOS-comments.patch [bz#1331412]
+- kvm-vga-fix-banked-access-bounds-checking-CVE-2016-3710.patch [bz#1331412]
+- kvm-vga-add-vbe_enabled-helper.patch [bz#1331412]
+- kvm-vga-factor-out-vga-register-setup.patch [bz#1331412]
+- kvm-vga-update-vga-register-setup-on-vbe-changes.patch [bz#1331412]
+- kvm-vga-make-sure-vga-register-setup-for-vbe-stays-intac.patch [bz#1331412]
+- Resolves: bz#1331412
+  (EMBARGOED CVE-2016-3710 qemu-kvm: qemu: incorrect banked access bounds checking in vga module [rhel-7.2.z])
+
 * Thu Jan 21 2016 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-105.el7_2.3
 - kvm-fw_cfg-add-check-to-validate-current-entry-value-CVE.patch [bz#1298047]
 - Resolves: bz#1298047
