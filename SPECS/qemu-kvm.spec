@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 105%{?dist}.4
+Release: 105%{?dist}.7
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -3181,6 +3181,12 @@ Patch1561: kvm-vga-factor-out-vga-register-setup.patch
 Patch1562: kvm-vga-update-vga-register-setup-on-vbe-changes.patch
 # For bz#1331412 - EMBARGOED CVE-2016-3710 qemu-kvm: qemu: incorrect banked access bounds checking in vga module [rhel-7.2.z]
 Patch1563: kvm-vga-make-sure-vga-register-setup-for-vbe-stays-intac.patch
+# For bz#1347527 - Regression from CVE-2016-3712: windows installer fails to start
+Patch1564: kvm-vga-add-sr_vbe-register-set.patch
+# For bz#1359728 - EMBARGOED CVE-2016-5403 qemu-kvm: Qemu: virtio: unbounded memory allocation on host via guest leading to DoS [rhel-7.2.z]
+Patch1565: kvm-virtio-error-out-if-guest-exceeds-virtqueue-size.patch
+# For bz#1358996 - CVE-2016-5126 qemu-kvm: Qemu: block: iscsi: buffer overflow in iscsi_aio_ioctl [rhel-7.2.z]
+Patch1566: kvm-block-iscsi-avoid-potential-overflow-of-acb-task-cdb.patch
 
 
 BuildRequires: zlib-devel
@@ -4957,6 +4963,9 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1561 -p1
 %patch1562 -p1
 %patch1563 -p1
+%patch1564 -p1
+%patch1565 -p1
+%patch1566 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -5413,6 +5422,21 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_libdir}/pkgconfig/libcacard.pc
 
 %changelog
+* Tue Aug 02 2016 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-105.el7_2.7
+- kvm-block-iscsi-avoid-potential-overflow-of-acb-task-cdb.patch [bz#1358996]
+- Resolves: bz#1358996
+  (CVE-2016-5126 qemu-kvm: Qemu: block: iscsi: buffer overflow in iscsi_aio_ioctl [rhel-7.2.z])
+
+* Wed Jul 27 2016 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-105.el7_2.6
+- kvm-virtio-error-out-if-guest-exceeds-virtqueue-size.patch [bz#1359728]
+- Resolves: bz#1359728
+  (EMBARGOED CVE-2016-5403 qemu-kvm: Qemu: virtio: unbounded memory allocation on host via guest leading to DoS [rhel-7.2.z])
+
+* Fri Jul 01 2016 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-105.el7_2.5
+- kvm-vga-add-sr_vbe-register-set.patch [bz#1347527]
+- Resolves: bz#1347527
+  (Regression from CVE-2016-3712: windows installer fails to start)
+
 * Tue May 03 2016 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-105.el7_2.4
 - kvm-vga-Remove-some-should-be-done-in-BIOS-comments.patch [bz#1331412]
 - kvm-vga-fix-banked-access-bounds-checking-CVE-2016-3710.patch [bz#1331412]
