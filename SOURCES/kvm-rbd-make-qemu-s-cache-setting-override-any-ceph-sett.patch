@@ -1,12 +1,12 @@
-From 6f293e47850a873d0ccc39882be7b3ef6e1043b6 Mon Sep 17 00:00:00 2001
+From 23bc583f18eb8ffc28604a4ae42e2f7a55b31c3e Mon Sep 17 00:00:00 2001
 From: Stefan Hajnoczi <stefanha@redhat.com>
 Date: Thu, 5 Nov 2015 15:20:57 +0100
-Subject: [PATCH 1/2] rbd: make qemu's cache setting override any ceph setting
+Subject: [PATCH 2/6] rbd: make qemu's cache setting override any ceph setting
 
 Message-id: <1446736858-29005-2-git-send-email-stefanha@redhat.com>
 Patchwork-id: 68293
 O-Subject: [RHEL-7.2.z qemu-kvm PATCH 1/2] rbd: make qemu's cache setting override any ceph setting
-Bugzilla: 1279389
+Bugzilla: 1277248
 RH-Acked-by: Max Reitz <mreitz@redhat.com>
 RH-Acked-by: Jeffrey Cody <jcody@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>

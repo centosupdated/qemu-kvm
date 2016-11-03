@@ -1,13 +1,13 @@
-From 1dfb069237e2ddf979407841a2907cd332017924 Mon Sep 17 00:00:00 2001
+From 6bf28a8a9e2e6d6505f2a906b7fc532427037c5f Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
-Date: Fri, 29 Apr 2016 07:02:50 +0200
-Subject: [PATCH 5/6] vga: update vga register setup on vbe changes
+Date: Thu, 28 Apr 2016 16:07:31 +0200
+Subject: [PATCH 26/27] vga: update vga register setup on vbe changes
 
 RH-Author: Gerd Hoffmann <kraxel@redhat.com>
-Message-id: <1461913371-3145-6-git-send-email-kraxel@redhat.com>
-Patchwork-id: 70305
-O-Subject: [virt-devel] [RHEL-7.2.z qemu-kvm PATCH 5/6] vga: update vga register setup on vbe changes
-Bugzilla: 1331412
+Message-id: <1461859652-20918-6-git-send-email-kraxel@redhat.com>
+Patchwork-id: 70296
+O-Subject: [virt-devel] [RHEL-7.3 qemu-kvm PATCH 5/6] vga: update vga register setup on vbe changes
+Bugzilla: 1331413
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>

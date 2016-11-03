@@ -1,13 +1,13 @@
-From c3eb11a92f0fa90fe2976c9c5ea59fe8ab862e77 Mon Sep 17 00:00:00 2001
+From 445ec835479fd06142078a59f1a88f2b30708930 Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
-Date: Fri, 29 Apr 2016 07:02:49 +0200
-Subject: [PATCH 4/6] vga: factor out vga register setup
+Date: Thu, 28 Apr 2016 16:07:30 +0200
+Subject: [PATCH 25/27] vga: factor out vga register setup
 
 RH-Author: Gerd Hoffmann <kraxel@redhat.com>
-Message-id: <1461913371-3145-5-git-send-email-kraxel@redhat.com>
-Patchwork-id: 70304
-O-Subject: [virt-devel] [RHEL-7.2.z qemu-kvm PATCH 4/6] vga: factor out vga register setup
-Bugzilla: 1331412
+Message-id: <1461859652-20918-5-git-send-email-kraxel@redhat.com>
+Patchwork-id: 70295
+O-Subject: [virt-devel] [RHEL-7.3 qemu-kvm PATCH 4/6] vga: factor out vga register setup
+Bugzilla: 1331413
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>

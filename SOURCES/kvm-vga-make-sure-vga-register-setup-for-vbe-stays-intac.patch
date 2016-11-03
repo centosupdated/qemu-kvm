@@ -1,13 +1,13 @@
-From d4916c5677937634c50737ac3caa9b6823789f4f Mon Sep 17 00:00:00 2001
+From 3c18025a495a2c105c2c33051ece0f3525d1e0c4 Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
-Date: Fri, 29 Apr 2016 07:02:51 +0200
-Subject: [PATCH 6/6] vga: make sure vga register setup for vbe stays intact.
+Date: Thu, 28 Apr 2016 16:07:32 +0200
+Subject: [PATCH 27/27] vga: make sure vga register setup for vbe stays intact.
 
 RH-Author: Gerd Hoffmann <kraxel@redhat.com>
-Message-id: <1461913371-3145-7-git-send-email-kraxel@redhat.com>
-Patchwork-id: 70306
-O-Subject: [virt-devel] [RHEL-7.2.z qemu-kvm PATCH 6/6] vga: make sure vga register setup for vbe stays intact.
-Bugzilla: 1331412
+Message-id: <1461859652-20918-7-git-send-email-kraxel@redhat.com>
+Patchwork-id: 70297
+O-Subject: [virt-devel] [RHEL-7.3 qemu-kvm PATCH 6/6] vga: make sure vga register setup for vbe stays intact.
+Bugzilla: 1331413
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>

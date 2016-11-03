@@ -1,13 +1,13 @@
-From 1a4a13c7c0f05f5a423c09607c7ef5151d315242 Mon Sep 17 00:00:00 2001
+From 4237964a9f433faaf643166a8ce9c070dc4cf165 Mon Sep 17 00:00:00 2001
 From: Max Reitz <mreitz@redhat.com>
-Date: Sat, 16 Jan 2016 14:02:12 +0100
+Date: Thu, 14 Jan 2016 15:10:31 +0100
 Subject: [PATCH] raw-posix: Fix .bdrv_co_get_block_status() for unaligned
  image size
 
-Message-id: <1452952932-2466-2-git-send-email-mreitz@redhat.com>
-Patchwork-id: 68783
-O-Subject: [RHEL-7.2.z qemu-kvm PATCH 1/1] raw-posix: Fix .bdrv_co_get_block_status() for unaligned image size
-Bugzilla: 1298828
+Message-id: <1452784231-14211-2-git-send-email-mreitz@redhat.com>
+Patchwork-id: 68756
+O-Subject: [RHEL-7.3 qemu-kvm PATCH 1/1] raw-posix: Fix .bdrv_co_get_block_status() for unaligned image size
+Bugzilla: 1283116
 RH-Acked-by: Fam Zheng <famz@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>

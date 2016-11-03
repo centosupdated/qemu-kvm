@@ -1,13 +1,13 @@
-From 0f24daf4c35cace529ae8441aa8b101ba53660ea Mon Sep 17 00:00:00 2001
+From 6e615e8fbbd979134868bcd63150365d48d12137 Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
-Date: Fri, 29 Apr 2016 07:02:48 +0200
-Subject: [PATCH 3/6] vga: add vbe_enabled() helper
+Date: Thu, 28 Apr 2016 16:07:29 +0200
+Subject: [PATCH 24/27] vga: add vbe_enabled() helper
 
 RH-Author: Gerd Hoffmann <kraxel@redhat.com>
-Message-id: <1461913371-3145-4-git-send-email-kraxel@redhat.com>
-Patchwork-id: 70303
-O-Subject: [virt-devel] [RHEL-7.2.z qemu-kvm PATCH 3/6] vga: add vbe_enabled() helper
-Bugzilla: 1331412
+Message-id: <1461859652-20918-4-git-send-email-kraxel@redhat.com>
+Patchwork-id: 70294
+O-Subject: [virt-devel] [RHEL-7.3 qemu-kvm PATCH 3/6] vga: add vbe_enabled() helper
+Bugzilla: 1331413
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>

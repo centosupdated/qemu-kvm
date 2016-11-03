@@ -1,7 +1,7 @@
-From 328d99710a005b9042c4d4c423f3f5a21f0e8ead Mon Sep 17 00:00:00 2001
+From acb67d9c43f3921861eebbabb447a85644e99320 Mon Sep 17 00:00:00 2001
 From: Stefan Hajnoczi <stefanha@redhat.com>
 Date: Mon, 25 Jul 2016 12:55:36 +0200
-Subject: [PATCH] virtio: error out if guest exceeds virtqueue size
+Subject: [PATCH 2/2] virtio: error out if guest exceeds virtqueue size
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -10,7 +10,7 @@ RH-Author: Stefan Hajnoczi <stefanha@redhat.com>
 Message-id: <1469451336-20117-2-git-send-email-stefanha@redhat.com>
 Patchwork-id: 71428
 O-Subject: [virt-devel] [RHEL-7.3 EMBARGOED qemu-kvm PATCH 1/1] virtio: error out if guest exceeds virtqueue size
-Bugzilla: 1359728
+Bugzilla: 1359729
 RH-Acked-by: Thomas Huth <thuth@redhat.com>
 RH-Acked-by: Marc-André Lureau <mlureau@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>

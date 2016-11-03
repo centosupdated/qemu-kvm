@@ -1,13 +1,13 @@
-From eaf59089f691d89a0811fa355e9579fd44011dbe Mon Sep 17 00:00:00 2001
+From 40d4a0ec487abcde65d4175dde0c9dda45b570f9 Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
 Date: Thu, 16 Jun 2016 15:30:11 +0200
-Subject: [PATCH] vga: add sr_vbe register set
+Subject: [PATCH 2/2] vga: add sr_vbe register set
 
 RH-Author: Gerd Hoffmann <kraxel@redhat.com>
 Message-id: <1466091011-8095-2-git-send-email-kraxel@redhat.com>
 Patchwork-id: 70639
 O-Subject: [RHEL-7.3 qemu-kvm PATCH 1/1] vga: add sr_vbe register set
-Bugzilla: 1347527
+Bugzilla: 1346982
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
