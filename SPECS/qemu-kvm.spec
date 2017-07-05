@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a FAST! processor emulator
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 126%{?dist}.9
+Release: 126%{?dist}.10
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -3486,6 +3486,10 @@ Patch1713: kvm-serial-remove-watch-on-reset.patch
 Patch1714: kvm-char-change-qemu_chr_fe_add_watch-to-return-unsigned.patch
 # For bz#1452332 - RHEL 7.2 based VM (Virtual Machine) hung for several hours apparently waiting for lock held by main_loop
 Patch1715: kvm-spice-fix-spice_chr_add_watch-pre-condition.patch
+# For bz#1460179 - CVE-2017-9524 qemu-kvm: Qemu: nbd: segmentation fault due to client non-negotiation [rhel-7.3.z]
+Patch1716: kvm-nbd-Fully-initialize-client-in-case-of-failed-negoti.patch
+# For bz#1460179 - CVE-2017-9524 qemu-kvm: Qemu: nbd: segmentation fault due to client non-negotiation [rhel-7.3.z]
+Patch1717: kvm-nbd-Fix-regression-on-resiliency-to-port-scan.patch
 
 
 BuildRequires: zlib-devel
@@ -5381,6 +5385,8 @@ cp %{SOURCE18} pc-bios # keep "make check" happy
 %patch1713 -p1
 %patch1714 -p1
 %patch1715 -p1
+%patch1716 -p1
+%patch1717 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -5826,6 +5832,12 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Fri Jun 16 2017 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-126.el7_3.10
+- kvm-nbd-Fully-initialize-client-in-case-of-failed-negoti.patch [bz#1460179]
+- kvm-nbd-Fix-regression-on-resiliency-to-port-scan.patch [bz#1460179]
+- Resolves: bz#1460179
+  (CVE-2017-9524 qemu-kvm: Qemu: nbd: segmentation fault due to client non-negotiation [rhel-7.3.z])
+
 * Tue Jun 06 2017 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-126.el7_3.9
 - kvm-spice-fix-spice_chr_add_watch-pre-condition.patch [bz#1452332]
 - Resolves: bz#1452332
