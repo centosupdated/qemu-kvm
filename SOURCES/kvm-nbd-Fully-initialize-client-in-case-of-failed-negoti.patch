@@ -1,16 +1,16 @@
-From e34b480cd9a1fb23e361a514c98439672140bd37 Mon Sep 17 00:00:00 2001
+From 0e97bcfd7ab3c7b3d489de3cf4c7c4977b73cd23 Mon Sep 17 00:00:00 2001
 From: Eric Blake <eblake@redhat.com>
-Date: Fri, 9 Jun 2017 22:07:14 +0200
-Subject: [PATCH 1/2] nbd: Fully initialize client in case of failed
+Date: Fri, 9 Jun 2017 22:04:12 +0200
+Subject: [PATCH 5/6] nbd: Fully initialize client in case of failed
  negotiation
 
 RH-Author: Eric Blake <eblake@redhat.com>
-Message-id: <20170609220715.29645-2-eblake@redhat.com>
-Patchwork-id: 75580
-O-Subject: [RHEL-7.3.z qemu-kvm PATCH 1/2] nbd: Fully initialize client in case of failed negotiation
-Bugzilla: 1460179
+Message-id: <20170609220413.28793-2-eblake@redhat.com>
+Patchwork-id: 75576
+O-Subject: [RHEL-7.4 qemu-kvm PATCH 1/2] nbd: Fully initialize client in case of failed negotiation
+Bugzilla: 1451614
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
-RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Thomas Huth <thuth@redhat.com>
 
 If a non-NBD client connects to qemu-nbd, we would end up with
@@ -44,7 +44,7 @@ Signed-off-by: Eric Blake <eblake@redhat.com>
 Message-Id: <20170527030421.28366-1-eblake@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 (cherry picked from commit ???)
-https://bugzilla.redhat.com/show_bug.cgi?id=1460179
+https://bugzilla.redhat.com/show_bug.cgi?id=1451614
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 
 Conflicts:

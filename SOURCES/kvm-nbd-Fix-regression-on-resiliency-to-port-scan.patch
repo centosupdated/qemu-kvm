@@ -1,15 +1,15 @@
-From 8ead1a8129b42b14a6ccddbf4c24535b3cb80209 Mon Sep 17 00:00:00 2001
+From 5bd3c61792fe793b1d42e675b53e47396f4219a3 Mon Sep 17 00:00:00 2001
 From: Eric Blake <eblake@redhat.com>
-Date: Fri, 9 Jun 2017 22:07:15 +0200
-Subject: [PATCH 2/2] nbd: Fix regression on resiliency to port scan
+Date: Fri, 9 Jun 2017 22:04:13 +0200
+Subject: [PATCH 6/6] nbd: Fix regression on resiliency to port scan
 
 RH-Author: Eric Blake <eblake@redhat.com>
-Message-id: <20170609220715.29645-3-eblake@redhat.com>
-Patchwork-id: 75578
-O-Subject: [RHEL-7.3.z qemu-kvm PATCH 2/2] nbd: Fix regression on resiliency to port scan
-Bugzilla: 1460179
+Message-id: <20170609220413.28793-3-eblake@redhat.com>
+Patchwork-id: 75575
+O-Subject: [RHEL-7.4 qemu-kvm PATCH 2/2] nbd: Fix regression on resiliency to port scan
+Bugzilla: 1451614
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
-RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Thomas Huth <thuth@redhat.com>
 
 Back in qemu 2.5, qemu-nbd was immune to port probes (a transient
@@ -52,7 +52,7 @@ Fixes: https://bugzilla.redhat.com/show_bug.cgi?id=1451614
 Signed-off-by: Eric Blake <eblake@redhat.com>
 Message-Id: <20170608222617.20376-1-eblake@redhat.com>
 (cherry picked from commit ???)
-https://bugzilla.redhat.com/show_bug.cgi?id=1460179
+https://bugzilla.redhat.com/show_bug.cgi?id=1451614
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 
 Conflicts:

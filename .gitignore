@@ -5,3 +5,4 @@ SOURCES/rhel6-ne2k_pci.rom
 SOURCES/rhel6-pcnet.rom
 SOURCES/rhel6-rtl8139.rom
 SOURCES/rhel6-virtio.rom
+SOURCES/sample_images.tar
