@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 141%{?dist}
+Release: 141%{?dist}.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -3594,6 +3594,8 @@ Patch1768: kvm-serial-reinstate-watch-after-migration.patch
 Patch1769: kvm-nbd-Fully-initialize-client-in-case-of-failed-negoti.patch
 # For bz#1451614 - CVE-2017-9524 qemu-kvm: segment fault when private user nmap qemu-nbd server [rhel-7.4]
 Patch1770: kvm-nbd-Fix-regression-on-resiliency-to-port-scan.patch
+# For bz#1468107 - CVE-2017-10664 qemu-kvm: Qemu: qemu-nbd: server breaks with SIGPIPE upon client abort [rhel-7.4.z]
+Patch1771: kvm-qemu-nbd-Ignore-SIGPIPE.patch
 
 
 BuildRequires: zlib-devel
@@ -5542,6 +5544,7 @@ tar -xf %{SOURCE21}
 %patch1768 -p1
 %patch1769 -p1
 %patch1770 -p1
+%patch1771 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -5987,6 +5990,11 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Tue Jul 11 2017 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-141.el7_4.1
+- kvm-qemu-nbd-Ignore-SIGPIPE.patch [bz#1468107]
+- Resolves: bz#1468107
+  (CVE-2017-10664 qemu-kvm: Qemu: qemu-nbd: server breaks with SIGPIPE upon client abort [rhel-7.4.z])
+
 * Tue Jun 13 2017 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-141.el7
 - kvm-Fix-memory-slot-page-alignment-logic-bug-1455745.patch [bz#1455745]
 - kvm-Do-not-hang-on-full-PTY.patch [bz#1452067]
