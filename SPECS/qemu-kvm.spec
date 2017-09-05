@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 141%{?dist}.1
+Release: 141%{?dist}.2
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -3596,6 +3596,10 @@ Patch1769: kvm-nbd-Fully-initialize-client-in-case-of-failed-negoti.patch
 Patch1770: kvm-nbd-Fix-regression-on-resiliency-to-port-scan.patch
 # For bz#1468107 - CVE-2017-10664 qemu-kvm: Qemu: qemu-nbd: server breaks with SIGPIPE upon client abort [rhel-7.4.z]
 Patch1771: kvm-qemu-nbd-Ignore-SIGPIPE.patch
+# For bz#1482468 - KVM: windows guest migration from EL6 to EL7 fails. [rhel-7.4.z]
+Patch1772: kvm-virtio-net-dynamic-network-offloads-configuration.patch
+# For bz#1482468 - KVM: windows guest migration from EL6 to EL7 fails. [rhel-7.4.z]
+Patch1773: kvm-Workaround-rhel6-ctrl_guest_offloads-machine-type-mi.patch
 
 
 BuildRequires: zlib-devel
@@ -5545,6 +5549,8 @@ tar -xf %{SOURCE21}
 %patch1769 -p1
 %patch1770 -p1
 %patch1771 -p1
+%patch1772 -p1
+%patch1773 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -5990,6 +5996,12 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Mon Aug 21 2017 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-141.el7_4.2
+- kvm-virtio-net-dynamic-network-offloads-configuration.patch [bz#1482468]
+- kvm-Workaround-rhel6-ctrl_guest_offloads-machine-type-mi.patch [bz#1482468]
+- Resolves: bz#1482468
+  (KVM: windows guest migration from EL6 to EL7 fails. [rhel-7.4.z])
+
 * Tue Jul 11 2017 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-141.el7_4.1
 - kvm-qemu-nbd-Ignore-SIGPIPE.patch [bz#1468107]
 - Resolves: bz#1468107
