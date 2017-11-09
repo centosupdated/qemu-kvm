@@ -1,0 +1,56 @@
+From 3e2c0369fc46cd052a4f97cda57d879796bce790 Mon Sep 17 00:00:00 2001
+From: Paolo Bonzini <pbonzini@redhat.com>
+Date: Fri, 16 Jun 2017 10:28:42 +0200
+Subject: [PATCH 5/8] nbd: fix NBD over TLS (bz1461827)
+
+RH-Author: Paolo Bonzini <pbonzini@redhat.com>
+Message-id: <20170616102842.16984-1-pbonzini@redhat.com>
+Patchwork-id: 75621
+O-Subject: [RHEL7.4 qemu-kvm-rhev PATCH] nbd: fix NBD over TLS (bz1461827)
+Bugzilla: 1461827
+RH-Acked-by: Daniel P. Berrange <berrange@redhat.com>
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
+RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+
+Upstream status: queued in my NBD tree, reviewed and tested (see below)
+
+When attaching the NBD QIOChannel to an AioContext, the TLS channel should
+be used, not the underlying socket channel.  This is because, trivially,
+the TLS channel will be the one that we read/write to and thus the one
+that will get the qio_channel_yield() call.
+
+Fixes: ff82911cd3f69f028f2537825c9720ff78bc3f19
+Cc: qemu-stable@nongnu.org
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+Reviewed-by: Daniel P. Berrange <berrange@redhat.com>
+Tested-by: Daniel P. Berrange <berrange@redhat.com>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ block/nbd-client.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/block/nbd-client.c b/block/nbd-client.c
+index 43e0292..282679b 100644
+--- a/block/nbd-client.c
++++ b/block/nbd-client.c
+@@ -340,14 +340,14 @@ int nbd_client_co_pdiscard(BlockDriverState *bs, int64_t offset, int count)
+ void nbd_client_detach_aio_context(BlockDriverState *bs)
+ {
+     NBDClientSession *client = nbd_get_client_session(bs);
+-    qio_channel_detach_aio_context(QIO_CHANNEL(client->sioc));
++    qio_channel_detach_aio_context(QIO_CHANNEL(client->ioc));
+ }
+ 
+ void nbd_client_attach_aio_context(BlockDriverState *bs,
+                                    AioContext *new_context)
+ {
+     NBDClientSession *client = nbd_get_client_session(bs);
+-    qio_channel_attach_aio_context(QIO_CHANNEL(client->sioc), new_context);
++    qio_channel_attach_aio_context(QIO_CHANNEL(client->ioc), new_context);
+     aio_co_schedule(new_context, client->read_reply_co);
+ }
+ 
+-- 
+1.8.3.1
+

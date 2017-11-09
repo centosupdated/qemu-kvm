@@ -1,0 +1,80 @@
+From 4fbb9c18f0a43c8dea773ef3a115f43492e3a971 Mon Sep 17 00:00:00 2001
+From: David Gibson <dgibson@redhat.com>
+Date: Wed, 17 May 2017 02:23:23 +0200
+Subject: [PATCH 07/27] target/ppc: Allow workarounds for POWER9 DD1
+
+RH-Author: David Gibson <dgibson@redhat.com>
+Message-id: <20170517022323.16930-3-dgibson@redhat.com>
+Patchwork-id: 75202
+O-Subject: [Pegas-1.0 qemu-kvm-rhev PATCH 2/2] target/ppc: Allow workarounds for POWER9 DD1
+Bugzilla: 1443289
+RH-Acked-by: Thomas Huth <thuth@redhat.com>
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
+
+From: David Gibson <david@gibson.dropbear.id.au>
+
+POWER9 DD1 silicon has some bugs which mean it a) isn't really compliant
+with the ISA v3.00 and b) require a number of special workarounds in the
+kernel.
+
+At the moment, qemu isn't aware of DD1.  For TCG we don't really want it to
+be (why bother emulating buggy silicon).  But with KVM, the guest does need
+to be aware of DD1 so it can apply the necessary workarounds.
+
+Meanwhile, the feature negotiation between qemu and the guest strongly
+favours architected compatibility modes to "raw" CPU modes.  In combination
+with the above, this means the guest sees architected POWER9 mode, and
+doesn't apply the DD1 workarounds.  Well, unless it has yet another
+workaround to partially ignore what qemu tells it.
+
+This patch addresses this by disabling support for compatibility modes when
+using KVM on a POWER9 DD1 host.
+
+Signed-off-by: David Gibson <david@gibson.dropbear.id.au>
+(cherry picked from commit 5f3066d8b1063b364cd42d64bc011a56fae9c086)
+
+Signed-off-by: David Gibson <dgibson@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ target/ppc/cpu-models.h |  1 +
+ target/ppc/kvm.c        | 11 +++++++++++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/target/ppc/cpu-models.h b/target/ppc/cpu-models.h
+index d587e69..b563c45 100644
+--- a/target/ppc/cpu-models.h
++++ b/target/ppc/cpu-models.h
+@@ -561,6 +561,7 @@ enum {
+     CPU_POWERPC_POWER8NVL_BASE     = 0x004C0000,
+     CPU_POWERPC_POWER8NVL_v10      = 0x004C0100,
+     CPU_POWERPC_POWER9_BASE        = 0x004E0000,
++    CPU_POWERPC_POWER9_DD1         = 0x004E0100,
+     CPU_POWERPC_970_v22            = 0x00390202,
+     CPU_POWERPC_970FX_v10          = 0x00391100,
+     CPU_POWERPC_970FX_v20          = 0x003C0200,
+diff --git a/target/ppc/kvm.c b/target/ppc/kvm.c
+index 43afa4e..1765204 100644
+--- a/target/ppc/kvm.c
++++ b/target/ppc/kvm.c
+@@ -2371,6 +2371,17 @@ static void kvmppc_host_cpu_class_init(ObjectClass *oc, void *data)
+ 
+ #if defined(TARGET_PPC64)
+     pcc->radix_page_info = kvm_get_radix_page_info();
++
++    if ((pcc->pvr & 0xffffff00) == CPU_POWERPC_POWER9_DD1) {
++        /*
++         * POWER9 DD1 has some bugs which make it not really ISA 3.00
++         * compliant.  More importantly, advertising ISA 3.00
++         * architected mode may prevent guests from activating
++         * necessary DD1 workarounds.
++         */
++        pcc->pcr_supported &= ~(PCR_COMPAT_3_00 | PCR_COMPAT_2_07
++                                | PCR_COMPAT_2_06 | PCR_COMPAT_2_05);
++    }
+ #endif /* defined(TARGET_PPC64) */
+ }
+ 
+-- 
+1.8.3.1
+

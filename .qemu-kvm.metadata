@@ -1,0 +1,9 @@
+5678cee702e664634abf28dce0688d01683611dd SOURCES/bios-256k.bin
+8d79fca1e904b82272ebf96bbb65f858e1c491a9 SOURCES/kvm-unit-tests.git-4ea7633.tar.bz2
+e304721d2b96cdf9dfa89e07947f19ef3e26107e SOURCES/pxe-e1000e.rom
+5cc63c6cababaaa7d0685e8b32bacf5022873ebc SOURCES/qemu-2.9.0.tar.xz
+957fd6b653b4550c6be727385331d58f1381e082 SOURCES/rhel6-e1000.rom
+3f183b9c65e959ab346a013828f1d7530bc4a14e SOURCES/rhel6-ne2k_pci.rom
+5bf1eb9f40dc52fa2c9bfecd9330af03a49b35f9 SOURCES/rhel6-pcnet.rom
+adffc84ebaf9faf982ecb707423395c1630186a4 SOURCES/rhel6-rtl8139.rom
+29e633bcdb4ea9604b7bdaaaeaa0a1223774cb1d SOURCES/rhel6-virtio.rom

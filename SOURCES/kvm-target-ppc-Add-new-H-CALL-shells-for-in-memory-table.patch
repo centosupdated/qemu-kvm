@@ -1,0 +1,103 @@
+From 0efa66da9c8638270ac03a02d184473b7a049fe8 Mon Sep 17 00:00:00 2001
+From: David Gibson <dgibson@redhat.com>
+Date: Thu, 27 Apr 2017 02:15:54 +0200
+Subject: [PATCH 19/23] target/ppc: Add new H-CALL shells for in memory table
+ translation
+
+RH-Author: David Gibson <dgibson@redhat.com>
+Message-id: <20170427021558.4884-4-dgibson@redhat.com>
+Patchwork-id: 74914
+O-Subject: [Pegas-1.0 qemu-kvm-rhev PATCH 3/7] target/ppc: Add new H-CALL shells for in memory table translation
+Bugzilla: 1368786
+RH-Acked-by: Thomas Huth <thuth@redhat.com>
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
+
+From: Suraj Jitindar Singh <sjitindarsingh@gmail.com>
+
+The use of the new in memory tables introduced in ISAv3.00 for translation,
+also referred to as process tables, requires the introduction of 3 new
+H-CALLs; H_REGISTER_PROCESS_TABLE, H_CLEAN_SLB, and H_INVALIDATE_PID.
+
+Add shells for each of these and register them as the hypercall handlers.
+Currently they all log an unimplemented hypercall and return H_FUNCTION.
+
+Signed-off-by: Suraj Jitindar Singh <sjitindarsingh@gmail.com>
+[dwg: Fix style nits]
+Signed-off-by: David Gibson <david@gibson.dropbear.id.au>
+
+(cherry picked from commit d77a98b01575bbbeff87a83f6e7f5ca0ce3aefdb)
+
+Siged-off-by: David Gibson <dgibson@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ hw/ppc/spapr_hcall.c   | 31 +++++++++++++++++++++++++++++++
+ include/hw/ppc/spapr.h |  3 +++
+ 2 files changed, 34 insertions(+)
+
+diff --git a/hw/ppc/spapr_hcall.c b/hw/ppc/spapr_hcall.c
+index f05a90e..7952129 100644
+--- a/hw/ppc/spapr_hcall.c
++++ b/hw/ppc/spapr_hcall.c
+@@ -878,6 +878,32 @@ static target_ulong h_set_mode(PowerPCCPU *cpu, sPAPRMachineState *spapr,
+     return ret;
+ }
+ 
++static target_ulong h_clean_slb(PowerPCCPU *cpu, sPAPRMachineState *spapr,
++                                target_ulong opcode, target_ulong *args)
++{
++    qemu_log_mask(LOG_UNIMP, "Unimplemented SPAPR hcall 0x"TARGET_FMT_lx"%s\n",
++                  opcode, " (H_CLEAN_SLB)");
++    return H_FUNCTION;
++}
++
++static target_ulong h_invalidate_pid(PowerPCCPU *cpu, sPAPRMachineState *spapr,
++                                     target_ulong opcode, target_ulong *args)
++{
++    qemu_log_mask(LOG_UNIMP, "Unimplemented SPAPR hcall 0x"TARGET_FMT_lx"%s\n",
++                  opcode, " (H_INVALIDATE_PID)");
++    return H_FUNCTION;
++}
++
++static target_ulong h_register_process_table(PowerPCCPU *cpu,
++                                             sPAPRMachineState *spapr,
++                                             target_ulong opcode,
++                                             target_ulong *args)
++{
++    qemu_log_mask(LOG_UNIMP, "Unimplemented SPAPR hcall 0x"TARGET_FMT_lx"%s\n",
++                  opcode, " (H_REGISTER_PROC_TBL)");
++    return H_FUNCTION;
++}
++
+ #define H_SIGNAL_SYS_RESET_ALL         -1
+ #define H_SIGNAL_SYS_RESET_ALLBUTSELF  -2
+ 
+@@ -1084,6 +1110,11 @@ static void hypercall_register_types(void)
+     spapr_register_hypercall(H_PAGE_INIT, h_page_init);
+     spapr_register_hypercall(H_SET_MODE, h_set_mode);
+ 
++    /* In Memory Table MMU h-calls */
++    spapr_register_hypercall(H_CLEAN_SLB, h_clean_slb);
++    spapr_register_hypercall(H_INVALIDATE_PID, h_invalidate_pid);
++    spapr_register_hypercall(H_REGISTER_PROC_TBL, h_register_process_table);
++
+     /* "debugger" hcalls (also used by SLOF). Note: We do -not- differenciate
+      * here between the "CI" and the "CACHE" variants, they will use whatever
+      * mapping attributes qemu is using. When using KVM, the kernel will
+diff --git a/include/hw/ppc/spapr.h b/include/hw/ppc/spapr.h
+index 808aac8..9db6bbe 100644
+--- a/include/hw/ppc/spapr.h
++++ b/include/hw/ppc/spapr.h
+@@ -349,6 +349,9 @@ struct sPAPRMachineState {
+ #define H_XIRR_X                0x2FC
+ #define H_RANDOM                0x300
+ #define H_SET_MODE              0x31C
++#define H_CLEAN_SLB             0x374
++#define H_INVALIDATE_PID        0x378
++#define H_REGISTER_PROC_TBL     0x37C
+ #define H_SIGNAL_SYS_RESET      0x380
+ #define MAX_HCALL_OPCODE        H_SIGNAL_SYS_RESET
+ 
+-- 
+1.8.3.1
+

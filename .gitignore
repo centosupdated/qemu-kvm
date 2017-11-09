@@ -1,0 +1,9 @@
+SOURCES/bios-256k.bin
+SOURCES/kvm-unit-tests.git-4ea7633.tar.bz2
+SOURCES/pxe-e1000e.rom
+SOURCES/qemu-2.9.0.tar.xz
+SOURCES/rhel6-e1000.rom
+SOURCES/rhel6-ne2k_pci.rom
+SOURCES/rhel6-pcnet.rom
+SOURCES/rhel6-rtl8139.rom
+SOURCES/rhel6-virtio.rom

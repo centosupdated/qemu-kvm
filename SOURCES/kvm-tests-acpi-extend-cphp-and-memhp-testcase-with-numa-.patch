@@ -1,0 +1,84 @@
+From b7a86e71325abec33b8e3b46aa20bc5924fb269c Mon Sep 17 00:00:00 2001
+From: Igor Mammedov <imammedo@redhat.com>
+Date: Mon, 29 May 2017 07:52:55 +0200
+Subject: [PATCH 12/13] tests: acpi: extend cphp and memhp testcase with numa
+ distance check
+
+RH-Author: Igor Mammedov <imammedo@redhat.com>
+Message-id: <1496044376-228722-3-git-send-email-imammedo@redhat.com>
+Patchwork-id: 75429
+O-Subject: [RHEL7.4 qemu-kvm-rhev 2/3] tests: acpi: extend cphp and memhp testcase with numa distance check
+Bugzilla: 1395339
+RH-Acked-by: Andrew Jones <drjones@redhat.com>
+RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
+RH-Acked-by: Marcel Apfelbaum <marcel@redhat.com>
+
+From: He Chen <he.chen@linux.intel.com>
+
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=1395339
+Brew: https://brewweb.engineering.redhat.com/brew/taskinfo?taskID=13293161
+
+Signed-off-by: He Chen <he.chen@linux.intel.com>
+Message-Id: <1493803036-4048-1-git-send-email-he.chen@linux.intel.com>
+Reviewed-by: Igor Mammedov <imammedo@redhat.com>
+[ehabkost: regenerated tests/acpi-tst-data, included SLIT table]
+Signed-off-by: Eduardo Habkost <ehabkost@redhat.com>
+
+(cherry picked from commit fda4096fca83dcdc72e0fc0e4a1ae6e7724fb5e0)
+Signed-off-by: Igor Mammedov <imammedo@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ tests/bios-tables-test.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/tests/bios-tables-test.c b/tests/bios-tables-test.c
+index d361b6f..d3d6d00 100644
+--- a/tests/bios-tables-test.c
++++ b/tests/bios-tables-test.c
+@@ -710,7 +710,8 @@ static void test_acpi_piix4_tcg_cphp(void)
+     data.machine = MACHINE_PC;
+     data.variant = ".cphp";
+     test_acpi_one("-smp 2,cores=3,sockets=2,maxcpus=6"
+-                  " -numa node -numa node",
++                  " -numa node -numa node"
++                  " -numa dist,src=0,dst=1,val=21",
+                   &data);
+     free_test_data(&data);
+ }
+@@ -723,7 +724,8 @@ static void test_acpi_q35_tcg_cphp(void)
+     data.machine = MACHINE_Q35;
+     data.variant = ".cphp";
+     test_acpi_one(" -smp 2,cores=3,sockets=2,maxcpus=6"
+-                  " -numa node -numa node",
++                  " -numa node -numa node"
++                  " -numa dist,src=0,dst=1,val=21",
+                   &data);
+     free_test_data(&data);
+ }
+@@ -774,7 +776,10 @@ static void test_acpi_q35_tcg_memhp(void)
+     memset(&data, 0, sizeof(data));
+     data.machine = MACHINE_Q35;
+     data.variant = ".memhp";
+-    test_acpi_one(" -m 128,slots=3,maxmem=1G -numa node", &data);
++    test_acpi_one(" -m 128,slots=3,maxmem=1G"
++                  " -numa node -numa node"
++                  " -numa dist,src=0,dst=1,val=21",
++                  &data);
+     free_test_data(&data);
+ }
+ 
+@@ -785,7 +790,10 @@ static void test_acpi_piix4_tcg_memhp(void)
+     memset(&data, 0, sizeof(data));
+     data.machine = MACHINE_PC;
+     data.variant = ".memhp";
+-    test_acpi_one(" -m 128,slots=3,maxmem=1G -numa node", &data);
++    test_acpi_one(" -m 128,slots=3,maxmem=1G"
++                  " -numa node -numa node"
++                  " -numa dist,src=0,dst=1,val=21",
++                  &data);
+     free_test_data(&data);
+ }
+ 
+-- 
+1.8.3.1
+

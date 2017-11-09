@@ -1,0 +1,71 @@
+From 8d39c106cf84b8d9ba4a2241b07bf9541502d9df Mon Sep 17 00:00:00 2001
+From: Stefan Hajnoczi <stefanha@redhat.com>
+Date: Fri, 16 Jun 2017 13:09:47 +0200
+Subject: [PATCH 7/8] monitor: resurrect handle_qmp_command trace event
+
+RH-Author: Stefan Hajnoczi <stefanha@redhat.com>
+Message-id: <20170616130947.6577-3-stefanha@redhat.com>
+Patchwork-id: 75625
+O-Subject: [RHV-7.4 qemu-kvm-rhev PATCH 2/2] monitor: resurrect handle_qmp_command trace event
+Bugzilla: 1457740
+RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
+RH-Acked-by: Markus Armbruster <armbru@redhat.com>
+
+Commit 104fc3027960dd2aa9d310936a6cb201c60e1088 ("qmp: Drop duplicated
+QMP command object checks") removed the call to
+trace_handle_qmp_command() while eliminating code duplication.
+
+This patch brings the trace event back so QEMU-internal trace events can
+be correlated with the QMP commands that caused them.
+
+Signed-off-by: Stefan Hajnoczi <stefanha@redhat.com>
+Reviewed-by: Eric Blake <eblake@redhat.com>
+Message-id: 20170605104216.22429-3-stefanha@redhat.com
+Signed-off-by: Stefan Hajnoczi <stefanha@redhat.com>
+(cherry picked from commit b097efc0027e36fd15a4fc2e415e780611024757)
+Signed-off-by: Stefan Hajnoczi <stefanha@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ monitor.c    | 5 +++++
+ trace-events | 1 +
+ 2 files changed, 6 insertions(+)
+
+diff --git a/monitor.c b/monitor.c
+index 65b663e..715995f 100644
+--- a/monitor.c
++++ b/monitor.c
+@@ -3825,6 +3825,7 @@ static void handle_qmp_command(JSONMessageParser *parser, GQueue *tokens)
+     QDict *qdict = NULL;
+     Monitor *mon = cur_mon;
+     Error *err = NULL;
++    QString *req_json;
+ 
+     req = json_parser_parse_err(tokens, NULL, &err);
+     if (!req && !err) {
+@@ -3842,6 +3843,10 @@ static void handle_qmp_command(JSONMessageParser *parser, GQueue *tokens)
+         qdict_del(qdict, "id");
+     } /* else will fail qmp_dispatch() */
+ 
++    req_json = qobject_to_json(req);
++    trace_handle_qmp_command(mon, qstring_get_str(req_json));
++    qobject_decref(QOBJECT(req_json));
++
+     rsp = qmp_dispatch(cur_mon->qmp.commands, req);
+ 
+     if (mon->qmp.commands == &qmp_cap_negotiation_commands) {
+diff --git a/trace-events b/trace-events
+index 54e5301..24a5b91 100644
+--- a/trace-events
++++ b/trace-events
+@@ -69,6 +69,7 @@ monitor_protocol_event_handler(uint32_t event, void *qdict) "event=%d data=%p"
+ monitor_protocol_event_emit(uint32_t event, void *data) "event=%d data=%p"
+ monitor_protocol_event_queue(uint32_t event, void *qdict, uint64_t rate) "event=%d data=%p rate=%" PRId64
+ handle_hmp_command(void *mon, const char *cmdline) "mon %p cmdline: %s"
++handle_qmp_command(void *mon, const char *req) "mon %p req: %s"
+ 
+ # dma-helpers.c
+ dma_blk_io(void *dbs, void *bs, int64_t offset, bool to_dev) "dbs=%p bs=%p offset=%" PRId64 " to_dev=%d"
+-- 
+1.8.3.1
+

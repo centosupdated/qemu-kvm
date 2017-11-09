@@ -1,0 +1,74 @@
+From 01a019025bbd959bc685c7f74c0d4a5a29073c5c Mon Sep 17 00:00:00 2001
+From: Peter Xu <peterx@redhat.com>
+Date: Tue, 6 Jun 2017 06:57:29 +0200
+Subject: [PATCH 06/17] kvm: irqchip: trace changes on msi add/remove
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+RH-Author: Peter Xu <peterx@redhat.com>
+Message-id: <1496732251-27935-2-git-send-email-peterx@redhat.com>
+Patchwork-id: 75491
+O-Subject: [RHEL7.4 qemu-kvm-rhev PATCH 1/3] kvm: irqchip: trace changes on msi add/remove
+Bugzilla: 1448813
+RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
+RH-Acked-by: Xiao Wang <jasowang@redhat.com>
+RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
+
+It'll be nice to know which virq belongs to which device/vector when
+adding msi routes, so adding two more parameters for the add trace.
+
+Meanwhile, releasing virq has no tracing before. Add one for it.
+
+Signed-off-by: Peter Xu <peterx@redhat.com>
+Message-Id: <1494309644-18743-2-git-send-email-peterx@redhat.com>
+Reviewed-by: Philippe Mathieu-Daudé <f4bug@amsat.org>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+(cherry picked from commit 9fa1e6b19866d0ff8a6ec5e7b54fead055256970)
+Signed-off-by: Peter Xu <peterx@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ kvm-all.c    | 4 +++-
+ trace-events | 3 ++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/kvm-all.c b/kvm-all.c
+index 4322aa3..128f5c8 100644
+--- a/kvm-all.c
++++ b/kvm-all.c
+@@ -1144,6 +1144,7 @@ void kvm_irqchip_release_virq(KVMState *s, int virq)
+     }
+     clear_gsi(s, virq);
+     kvm_arch_release_virq_post(virq);
++    trace_kvm_irqchip_release_virq(virq);
+ }
+ 
+ static unsigned int kvm_hash_msi(uint32_t data)
+@@ -1287,7 +1288,8 @@ int kvm_irqchip_add_msi_route(KVMState *s, int vector, PCIDevice *dev)
+         return -EINVAL;
+     }
+ 
+-    trace_kvm_irqchip_add_msi_route(virq);
++    trace_kvm_irqchip_add_msi_route(dev ? dev->name : (char *)"N/A",
++                                    vector, virq);
+ 
+     kvm_add_routing_entry(s, &kroute);
+     kvm_arch_add_msi_route_post(&kroute, vector, dev);
+diff --git a/trace-events b/trace-events
+index 4db44d0..bd54701 100644
+--- a/trace-events
++++ b/trace-events
+@@ -85,8 +85,9 @@ kvm_device_ioctl(int fd, int type, void *arg) "dev fd %d, type 0x%x, arg %p"
+ kvm_failed_reg_get(uint64_t id, const char *msg) "Warning: Unable to retrieve ONEREG %" PRIu64 " from KVM: %s"
+ kvm_failed_reg_set(uint64_t id, const char *msg) "Warning: Unable to set ONEREG %" PRIu64 " to KVM: %s"
+ kvm_irqchip_commit_routes(void) ""
+-kvm_irqchip_add_msi_route(int virq) "Adding MSI route virq=%d"
++kvm_irqchip_add_msi_route(char *name, int vector, int virq) "dev %s vector %d virq %d"
+ kvm_irqchip_update_msi_route(int virq) "Updating MSI route virq=%d"
++kvm_irqchip_release_virq(int virq) "virq %d"
+ 
+ # TCG related tracing (mostly disabled by default)
+ # cpu-exec.c
+-- 
+1.8.3.1
+

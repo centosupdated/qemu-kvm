@@ -1,0 +1,92 @@
+From 7e36f6ce772d6aedad81c6e8d4cd3c5100a57369 Mon Sep 17 00:00:00 2001
+From: Fam Zheng <famz@redhat.com>
+Date: Thu, 18 May 2017 10:02:17 +0200
+Subject: [PATCH 18/27] block: Reuse bs as backing hd for drive-backup
+ sync=none
+
+RH-Author: Fam Zheng <famz@redhat.com>
+Message-id: <20170518100217.15981-2-famz@redhat.com>
+Patchwork-id: 75310
+O-Subject: [RHV-7.4 qemu-kvm-rhev PATCH 1/1] block: Reuse bs as backing hd for drive-backup sync=none
+Bugzilla: 1452066
+RH-Acked-by: Kevin Wolf <kwolf@redhat.com>
+RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+RH-Acked-by: Jeffrey Cody <jcody@redhat.com>
+
+Opening the backing image for the second time is bad, especially here
+when it is also in use as the active image as the source. The
+drive-backup job itself doesn't read from target->backing for COW,
+instead it gets data from the write notifier, so it's not a big problem.
+However, exporting the target to NBD etc. won't work, because of the
+likely stale metadata cache.
+
+Use BDRV_O_NO_BACKING in this case and manually set up the backing
+BdrvChild.
+
+Cc: qemu-stable@nongnu.org
+Signed-off-by: Fam Zheng <famz@redhat.com>
+Signed-off-by: Kevin Wolf <kwolf@redhat.com>
+(cherry picked from commit fc0932fdcfc3e5cafa3641e361b681c07f639812)
+Signed-off-by: Fam Zheng <famz@redhat.com>
+
+Context conflict because downstream doesn't have the new
+qdict_put_str(), which conversion happened in 46f5ac205a9d (qobject: Use
+simpler QDict/QList scalar insertion macros). Note that specific hunk is
+a superfluous change in the upstream commit, but let's follow suit to
+reduce future conflict.
+
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ blockdev.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/blockdev.c b/blockdev.c
+index b0894fa..4432143 100644
+--- a/blockdev.c
++++ b/blockdev.c
+@@ -3199,6 +3199,7 @@ static BlockJob *do_drive_backup(DriveBackup *backup, BlockJobTxn *txn,
+     Error *local_err = NULL;
+     int flags;
+     int64_t size;
++    bool set_backing_hd = false;
+ 
+     if (!backup->has_speed) {
+         backup->speed = 0;
+@@ -3249,6 +3250,8 @@ static BlockJob *do_drive_backup(DriveBackup *backup, BlockJobTxn *txn,
+     }
+     if (backup->sync == MIRROR_SYNC_MODE_NONE) {
+         source = bs;
++        flags |= BDRV_O_NO_BACKING;
++        set_backing_hd = true;
+     }
+ 
+     size = bdrv_getlength(bs);
+@@ -3275,7 +3278,9 @@ static BlockJob *do_drive_backup(DriveBackup *backup, BlockJobTxn *txn,
+     }
+ 
+     if (backup->format) {
+-        options = qdict_new();
++        if (!options) {
++            options = qdict_new();
++        }
+         qdict_put(options, "driver", qstring_from_str(backup->format));
+     }
+ 
+@@ -3286,6 +3291,14 @@ static BlockJob *do_drive_backup(DriveBackup *backup, BlockJobTxn *txn,
+ 
+     bdrv_set_aio_context(target_bs, aio_context);
+ 
++    if (set_backing_hd) {
++        bdrv_set_backing_hd(target_bs, source, &local_err);
++        if (local_err) {
++            bdrv_unref(target_bs);
++            goto out;
++        }
++    }
++
+     if (backup->has_bitmap) {
+         bmap = bdrv_find_dirty_bitmap(bs, backup->bitmap);
+         if (!bmap) {
+-- 
+1.8.3.1
+

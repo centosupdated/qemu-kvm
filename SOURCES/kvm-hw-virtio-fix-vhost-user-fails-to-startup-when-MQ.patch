@@ -1,0 +1,116 @@
+From 15a523d06dc0977624c6574825152a6c5d25ae2a Mon Sep 17 00:00:00 2001
+From: Jens Freimann <jfreiman@redhat.com>
+Date: Thu, 18 May 2017 14:06:46 +0200
+Subject: [PATCH 21/27] hw/virtio: fix vhost user fails to startup when MQ
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+RH-Author: Jens Freimann <jfreiman@redhat.com>
+Message-id: <20170518140646.19126-2-jfreiman@redhat.com>
+Patchwork-id: 75329
+O-Subject: [RHV-7.4 qemu-kvm-rhev PATCH 1/1] hw/virtio: fix vhost user fails to startup when MQ
+Bugzilla: 1447592
+RH-Acked-by: wexu@redhat.com
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: Maxime Coquelin <maxime.coquelin@redhat.com>
+
+From: Zhiyong Yang <zhiyong.yang@intel.com>
+
+ Qemu2.7~2.9 and vhost user for dpdk 17.02 release work together
+to cause failures of new connection when negotiating to set MQ.
+(one queue pair works well).
+   Because there exist some bugs in qemu code when introducing
+VHOST_USER_PROTOCOL_F_REPLY_ACK to qemu. When vhost_user_set_mem_table
+is invoked to deal with the vhost message VHOST_USER_SET_MEM_TABLE
+for the second time, qemu indeed doesn't send the messge (The message
+needs to be sent only once)but still will be waiting for dpdk's reply
+ack, then, qemu is always freezing, while DPDK is always waiting for
+next vhost message from qemu.
+  The patch aims to fix the bug, MQ can work well.
+  The same bug is found in function vhost_user_net_set_mtu, it is fixed
+at the same time.
+  DPDK related patch is as following:
+  http://www.dpdk.org/dev/patchwork/patch/23955/
+
+Signed-off-by: Zhiyong Yang <zhiyong.yang@intel.com>
+Cc: qemu-stable@nongnu.org
+Fixes: ca525ce5618b ("vhost-user: Introduce a new protocol feature REPLY_ACK.")
+Reviewed-by: Maxime Coquelin <maxime.coquelin@redhat.com>
+Reviewed-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Tested-by: Jens Freimann <jfreiman@redhat.com>
+Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+(cherry picked from commit 60cd11024f41cc73175e651a2dfe09a3cade56bb)
+Signed-off-by: Jens Freimann <jfreiman@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ hw/virtio/vhost-user.c | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/hw/virtio/vhost-user.c b/hw/virtio/vhost-user.c
+index 9334a8a..32a95a8 100644
+--- a/hw/virtio/vhost-user.c
++++ b/hw/virtio/vhost-user.c
+@@ -163,22 +163,26 @@ fail:
+ }
+ 
+ static int process_message_reply(struct vhost_dev *dev,
+-                                 VhostUserRequest request)
++                                 VhostUserMsg msg)
+ {
+-    VhostUserMsg msg;
++    VhostUserMsg msg_reply;
+ 
+-    if (vhost_user_read(dev, &msg) < 0) {
++    if ((msg.flags & VHOST_USER_NEED_REPLY_MASK) == 0) {
++        return 0;
++    }
++
++    if (vhost_user_read(dev, &msg_reply) < 0) {
+         return -1;
+     }
+ 
+-    if (msg.request != request) {
++    if (msg_reply.request != msg.request) {
+         error_report("Received unexpected msg type."
+                      "Expected %d received %d",
+-                     request, msg.request);
++                     msg.request, msg_reply.request);
+         return -1;
+     }
+ 
+-    return msg.payload.u64 ? -1 : 0;
++    return msg_reply.payload.u64 ? -1 : 0;
+ }
+ 
+ static bool vhost_user_one_time_request(VhostUserRequest request)
+@@ -208,6 +212,7 @@ static int vhost_user_write(struct vhost_dev *dev, VhostUserMsg *msg,
+      * request, we just ignore it.
+      */
+     if (vhost_user_one_time_request(msg->request) && dev->vq_index != 0) {
++        msg->flags &= ~VHOST_USER_NEED_REPLY_MASK;
+         return 0;
+     }
+ 
+@@ -320,7 +325,7 @@ static int vhost_user_set_mem_table(struct vhost_dev *dev,
+     }
+ 
+     if (reply_supported) {
+-        return process_message_reply(dev, msg.request);
++        return process_message_reply(dev, msg);
+     }
+ 
+     return 0;
+@@ -712,7 +717,7 @@ static int vhost_user_net_set_mtu(struct vhost_dev *dev, uint16_t mtu)
+ 
+     /* If reply_ack supported, slave has to ack specified MTU is valid */
+     if (reply_supported) {
+-        return process_message_reply(dev, msg.request);
++        return process_message_reply(dev, msg);
+     }
+ 
+     return 0;
+-- 
+1.8.3.1
+

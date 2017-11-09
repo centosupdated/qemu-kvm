@@ -1,0 +1,126 @@
+From 42b5017297d569a4b1e015b5398488bec24f09da Mon Sep 17 00:00:00 2001
+From: Eric Blake <eblake@redhat.com>
+Date: Thu, 1 Jun 2017 16:58:19 +0200
+Subject: [PATCH 03/17] shutdown: Preserve shutdown cause through replay
+
+RH-Author: Eric Blake <eblake@redhat.com>
+Message-id: <20170601165821.26810-4-eblake@redhat.com>
+Patchwork-id: 75468
+O-Subject: [RHEL-7.4 qemu-kvm-rhev PATCH v2 3/5] shutdown: Preserve shutdown cause through replay
+Bugzilla: 1418927
+RH-Acked-by: John Snow <jsnow@redhat.com>
+RH-Acked-by: Markus Armbruster <armbru@redhat.com>
+RH-Acked-by: Thomas Huth <thuth@redhat.com>
+
+With the recent addition of ShutdownCause, we want to be able to pass
+a cause through any shutdown request, and then faithfully replay that
+cause when later replaying the same sequence.  The easiest way is to
+expand the reply event mechanism to track a series of values for
+EVENT_SHUTDOWN, one corresponding to each value of ShutdownCause.
+
+We are free to change the replay stream as needed, since there are
+already no guarantees about being able to use a replay stream by
+any other version of qemu than the one that generated it.
+
+The cause is not actually fed back until the next patch changes the
+signature for requesting a shutdown; a TODO marks that upcoming change.
+
+Yes, this uses the gcc/clang extension of a ranged case label,
+but this is not the first time we've used non-C99 constructs.
+
+Signed-off-by: Eric Blake <eblake@redhat.com>
+Reviewed-by: Pavel Dovgalyuk <pavel.dovgaluk@ispras.ru>
+Message-Id: <20170515214114.15442-4-eblake@redhat.com>
+Reviewed-by: Markus Armbruster <armbru@redhat.com>
+Signed-off-by: Markus Armbruster <armbru@redhat.com>
+(cherry picked from commit 802f045a5f61b781df55e4492d896b4d20503ba7)
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ include/sysemu/replay.h  | 3 ++-
+ replay/replay-internal.h | 3 ++-
+ replay/replay.c          | 7 ++++---
+ vl.c                     | 2 +-
+ 4 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/include/sysemu/replay.h b/include/sysemu/replay.h
+index f1c0712..fa14d0e 100644
+--- a/include/sysemu/replay.h
++++ b/include/sysemu/replay.h
+@@ -13,6 +13,7 @@
+  */
+ 
+ #include "qapi-types.h"
++#include "sysemu.h"
+ 
+ /* replay clock kinds */
+ enum ReplayClockKind {
+@@ -98,7 +99,7 @@ int64_t replay_read_clock(ReplayClockKind kind);
+ /* Events */
+ 
+ /*! Called when qemu shutdown is requested. */
+-void replay_shutdown_request(void);
++void replay_shutdown_request(ShutdownCause cause);
+ /*! Should be called at check points in the execution.
+     These check points are skipped, if they were not met.
+     Saves checkpoint in the SAVE mode and validates in the PLAY mode.
+diff --git a/replay/replay-internal.h b/replay/replay-internal.h
+index ed66ed8..3ebb199 100644
+--- a/replay/replay-internal.h
++++ b/replay/replay-internal.h
+@@ -22,8 +22,9 @@ enum ReplayEvents {
+     EVENT_EXCEPTION,
+     /* for async events */
+     EVENT_ASYNC,
+-    /* for shutdown request */
++    /* for shutdown requests, range allows recovery of ShutdownCause */
+     EVENT_SHUTDOWN,
++    EVENT_SHUTDOWN_LAST = EVENT_SHUTDOWN + SHUTDOWN_CAUSE__MAX,
+     /* for character device write event */
+     EVENT_CHAR_WRITE,
+     /* for character device read all event */
+diff --git a/replay/replay.c b/replay/replay.c
+index f810628..bf94e81 100644
+--- a/replay/replay.c
++++ b/replay/replay.c
+@@ -49,8 +49,9 @@ bool replay_next_event_is(int event)
+             res = true;
+         }
+         switch (replay_state.data_kind) {
+-        case EVENT_SHUTDOWN:
++        case EVENT_SHUTDOWN ... EVENT_SHUTDOWN_LAST:
+             replay_finish_event();
++            /* TODO - pass replay_state.data_kind - EVENT_SHUTDOWN as cause */
+             qemu_system_shutdown_request();
+             break;
+         default:
+@@ -170,11 +171,11 @@ bool replay_has_interrupt(void)
+     return res;
+ }
+ 
+-void replay_shutdown_request(void)
++void replay_shutdown_request(ShutdownCause cause)
+ {
+     if (replay_mode == REPLAY_MODE_RECORD) {
+         replay_mutex_lock();
+-        replay_put_event(EVENT_SHUTDOWN);
++        replay_put_event(EVENT_SHUTDOWN + cause);
+         replay_mutex_unlock();
+     }
+ }
+diff --git a/vl.c b/vl.c
+index ea181c6..18fdef2 100644
+--- a/vl.c
++++ b/vl.c
+@@ -1820,8 +1820,8 @@ void qemu_system_killed(int signal, pid_t pid)
+ void qemu_system_shutdown_request(void)
+ {
+     trace_qemu_system_shutdown_request();
+-    replay_shutdown_request();
+     /* TODO - add a parameter to allow callers to specify reason */
++    replay_shutdown_request(SHUTDOWN_CAUSE_HOST_ERROR);
+     shutdown_requested = SHUTDOWN_CAUSE_HOST_ERROR;
+     qemu_notify_event();
+ }
+-- 
+1.8.3.1
+

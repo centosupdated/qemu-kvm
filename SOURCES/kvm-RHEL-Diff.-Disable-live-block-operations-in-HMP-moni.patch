@@ -1,0 +1,164 @@
+From c590551b1615b5c263437bb1c34fefc543d3546d Mon Sep 17 00:00:00 2001
+From: Jeffrey Cody <jcody@redhat.com>
+Date: Mon, 31 Jul 2017 16:25:58 +0200
+Subject: [PATCH 16/17] RHEL Diff.: Disable live block operations in HMP
+ monitor
+
+RH-Author: Jeffrey Cody <jcody@redhat.com>
+Message-id: <1b8c30b6d2cfbe225b34da89668b2f3f5a3de612.1501517983.git.jcody@redhat.com>
+Patchwork-id: 75875
+O-Subject: [Pegas-1.0 qemu-kvm PATCH v4 3/4] RHEL Diff.: Disable live block operations in HMP monitor
+Bugzilla: 1418532
+RH-Acked-by: Eric Blake <eblake@redhat.com>
+RH-Acked-by: Markus Armbruster <armbru@redhat.com>
+RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
+
+Signed-off-by: Jeff Cody <jcody@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ hmp-commands-info.hx |  4 ++++
+ hmp-commands.hx      | 12 ++++++++++++
+ hmp.c                | 12 ++++++++++++
+ 3 files changed, 28 insertions(+)
+
+diff --git a/hmp-commands-info.hx b/hmp-commands-info.hx
+index a53f105..194c930 100644
+--- a/hmp-commands-info.hx
++++ b/hmp-commands-info.hx
+@@ -84,6 +84,8 @@ STEXI
+ Show block device statistics.
+ ETEXI
+ 
++#ifdef CONFIG_LIVE_BLOCK_OPS
++
+     {
+         .name       = "block-jobs",
+         .args_type  = "",
+@@ -98,6 +100,8 @@ STEXI
+ Show progress of ongoing block device operations.
+ ETEXI
+ 
++#endif /* CONFIG_LIVE_BLOCK_OPS */
++
+     {
+         .name       = "registers",
+         .args_type  = "",
+diff --git a/hmp-commands.hx b/hmp-commands.hx
+index f8b2b1c..f76b4d9 100644
+--- a/hmp-commands.hx
++++ b/hmp-commands.hx
+@@ -73,6 +73,8 @@ but should be used with extreme caution.  Note that this command only
+ resizes image files, it can not resize block devices like LVM volumes.
+ ETEXI
+ 
++#ifdef CONFIG_LIVE_BLOCK_OPS
++
+     {
+         .name       = "block_stream",
+         .args_type  = "device:B,speed:o?,base:s?",
+@@ -159,6 +161,8 @@ STEXI
+ Resume a paused block streaming operation.
+ ETEXI
+ 
++#endif /* CONFIG_LIVE_BLOCK_OPS */
++
+     {
+         .name       = "eject",
+         .args_type  = "force:-f,device:B",
+@@ -1167,6 +1171,8 @@ STEXI
+ Save guest storage keys to a file.
+ ETEXI
+ 
++#ifdef CONFIG_LIVE_BLOCK_OPS
++
+     {
+         .name       = "snapshot_blkdev",
+         .args_type  = "reuse:-n,device:B,snapshot-file:s?,format:s?",
+@@ -1188,6 +1194,8 @@ STEXI
+ Snapshot device, using snapshot file as target if provided
+ ETEXI
+ 
++#endif /* CONFIG_LIVE_BLOCK_OPS */
++
+     {
+         .name       = "snapshot_blkdev_internal",
+         .args_type  = "device:B,name:s",
+@@ -1222,6 +1230,8 @@ STEXI
+ Delete an internal snapshot on device if it support
+ ETEXI
+ 
++#ifdef CONFIG_LIVE_BLOCK_OPS
++
+     {
+         .name       = "drive_mirror",
+         .args_type  = "reuse:-n,full:-f,device:B,target:s,format:s?",
+@@ -1265,6 +1275,8 @@ STEXI
+ Start a point-in-time copy of a block device to a specificed target.
+ ETEXI
+ 
++#endif /* CONFIG_LIVE_BLOCK_OPS */
++
+     {
+         .name       = "drive_add",
+         .args_type  = "node:-n,pci_addr:s,opts:s",
+diff --git a/hmp.c b/hmp.c
+index 33ee308..3e621f0 100644
+--- a/hmp.c
++++ b/hmp.c
+@@ -893,6 +893,8 @@ void hmp_info_pci(Monitor *mon, const QDict *qdict)
+     qapi_free_PciInfoList(info_list);
+ }
+ 
++#ifdef CONFIG_LIVE_BLOCK_OPS
++
+ void hmp_info_block_jobs(Monitor *mon, const QDict *qdict)
+ {
+     BlockJobInfoList *list;
+@@ -931,6 +933,8 @@ void hmp_info_block_jobs(Monitor *mon, const QDict *qdict)
+     qapi_free_BlockJobInfoList(list);
+ }
+ 
++#endif /* CONFIG_LIVE_BLOCK_OPS */
++
+ void hmp_info_tpm(Monitor *mon, const QDict *qdict)
+ {
+     TPMInfoList *info_list, *info;
+@@ -1164,6 +1168,8 @@ void hmp_block_resize(Monitor *mon, const QDict *qdict)
+     hmp_handle_error(mon, &err);
+ }
+ 
++#ifdef CONFIG_LIVE_BLOCK_OPS
++
+ void hmp_drive_mirror(Monitor *mon, const QDict *qdict)
+ {
+     const char *filename = qdict_get_str(qdict, "target");
+@@ -1247,6 +1253,8 @@ void hmp_snapshot_blkdev(Monitor *mon, const QDict *qdict)
+     hmp_handle_error(mon, &err);
+ }
+ 
++#endif /* CONFIG_LIVE_BLOCK_OPS */
++
+ void hmp_snapshot_blkdev_internal(Monitor *mon, const QDict *qdict)
+ {
+     const char *device = qdict_get_str(qdict, "device");
+@@ -1571,6 +1579,8 @@ void hmp_block_set_io_throttle(Monitor *mon, const QDict *qdict)
+     hmp_handle_error(mon, &err);
+ }
+ 
++#ifdef CONFIG_LIVE_BLOCK_OPS
++
+ void hmp_block_stream(Monitor *mon, const QDict *qdict)
+ {
+     Error *error = NULL;
+@@ -1637,6 +1647,8 @@ void hmp_block_job_complete(Monitor *mon, const QDict *qdict)
+     hmp_handle_error(mon, &error);
+ }
+ 
++#endif /* CONFIG_LIVE_BLOCK_OPS */
++
+ typedef struct HMPMigrationStatus
+ {
+     QEMUTimer *timer;
+-- 
+1.8.3.1
+
