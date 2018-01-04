@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 141%{?dist}.4
+Release: 141%{?dist}.6
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -3624,6 +3624,14 @@ Patch1783: kvm-vga-handle-cirrus-vbe-mode-wraparounds.patch
 Patch1784: kvm-cirrus-fix-oob-access-in-mode4and5-write-functions.patch
 # For bz#1501120 - CVE-2017-14167 qemu-kvm: Qemu: i386: multiboot OOB access while loading kernel image [rhel-7.4.z]
 Patch1785: kvm-multiboot-validate-multiboot-header-address-values.patch
+# For bz#1515110 - Regression in QEMU handling for sub-page MMIO BARs for vfio-pci devices [rhel-7.4.z]
+Patch1786: kvm-vfio-pci-Only-mmap-TARGET_PAGE_SIZE-regions.patch
+# For CVE-2017-5715
+Patch1787: kvm-target-i386-cpu-add-new-CPUID-bits-for-indirect-bran.patch
+# For CVE-2017-5715 
+Patch1788: kvm-target-i386-add-support-for-SPEC_CTRL-MSR.patch
+# For CVE-2017-5715
+Patch1789: kvm-target-i386-cpu-add-new-CPU-models-for-indirect-bran.patch
 
 
 BuildRequires: zlib-devel
@@ -5587,6 +5595,10 @@ tar -xf %{SOURCE21}
 %patch1783 -p1
 %patch1784 -p1
 %patch1785 -p1
+%patch1786 -p1
+%patch1787 -p1
+%patch1788 -p1
+%patch1789 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -6032,6 +6044,14 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Thu Dec 14 2017 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-141.el7_4.6
+- Fix CVE-2017-5715
+
+* Wed Nov 29 2017 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-141.el7_4.5
+- kvm-vfio-pci-Only-mmap-TARGET_PAGE_SIZE-regions.patch [bz#1515110]
+- Resolves: bz#1515110
+  (Regression in QEMU handling for sub-page MMIO BARs for vfio-pci devices [rhel-7.4.z])
+
 * Fri Nov 10 2017 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-141.el7_4.4
 - kvm-multiboot-validate-multiboot-header-address-values.patch [bz#1501120]
 - Resolves: bz#1501120
