@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 156%{?dist}
+Release: 156%{?dist}.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -3865,6 +3865,10 @@ Patch1903: kvm-ui-avoid-sign-extension-using-client-width-height.patch
 Patch1904: kvm-ui-correctly-advance-output-buffer-when-writing-SASL.patch
 # For bz#1518711 - CVE-2017-15268 qemu-kvm: Qemu: I/O: potential memory exhaustion via websock connection to VNC [rhel-7.5]
 Patch1905: kvm-io-skip-updates-to-client-if-websocket-output-buffer.patch
+# For bz#1567913 - CVE-2018-7858 qemu-kvm: Qemu: cirrus: OOB access when updating vga display [rhel-7] [rhel-7.5.z]
+Patch1906: kvm-vga-add-ram_addr_t-cast.patch
+# For bz#1567913 - CVE-2018-7858 qemu-kvm: Qemu: cirrus: OOB access when updating vga display [rhel-7] [rhel-7.5.z]
+Patch1907: kvm-vga-fix-region-calculation.patch
 
 
 BuildRequires: zlib-devel
@@ -5948,6 +5952,8 @@ tar -xf %{SOURCE21}
 %patch1903 -p1
 %patch1904 -p1
 %patch1905 -p1
+%patch1906 -p1
+%patch1907 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -6393,6 +6399,12 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Mon Apr 16 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-156.el7_5.1
+- kvm-vga-add-ram_addr_t-cast.patch [bz#1567913]
+- kvm-vga-fix-region-calculation.patch [bz#1567913]
+- Resolves: bz#1567913
+  (CVE-2018-7858 qemu-kvm: Qemu: cirrus: OOB access when updating vga display [rhel-7] [rhel-7.5.z])
+
 * Tue Feb 20 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-156.el7
 - kvm-vnc-Fix-qemu-crashed-when-vnc-client-disconnect-sudd.patch [bz#1527405]
 - kvm-fix-full-frame-updates-for-VNC-clients.patch [bz#1527405]
