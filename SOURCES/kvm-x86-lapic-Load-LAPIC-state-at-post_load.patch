@@ -1,23 +1,13 @@
-From 0076f45c587331bb0b49a6b643377d8522789456 Mon Sep 17 00:00:00 2001
+From f0254b84d490273e922d04b01a7b48f0ac370185 Mon Sep 17 00:00:00 2001
 From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
-Date: Thu, 28 Jun 2018 17:57:08 +0200
-Subject: [PATCH 3/5] x86/lapic: Load LAPIC state at post_load
-
-RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
-Message-id: <20180628175710.56848-4-dgilbert@redhat.com>
-Patchwork-id: 81143
-O-Subject: [RHEL-7.5.z/RHEL-7.4.z/RHEL-7.3.z qemu-kvm PATCH 3/5] x86/lapic: Load LAPIC state at post_load
-Bugzilla: 1596302
-RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
-RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
-RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-
-From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
+Date: Tue, 15 May 2018 11:56:32 +0200
+Subject: [PATCH 06/10] x86/lapic: Load LAPIC state at post_load
 
 RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Message-id: <20180515115634.24469-4-dgilbert@redhat.com>
 Patchwork-id: 80273
 O-Subject: [RHEL-7.6 qemu-kvm PATCH v2 3/5] x86/lapic: Load LAPIC state at post_load
+Bugzilla: 1577680
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
 RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
@@ -38,8 +28,6 @@ Signed-off-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Suggested-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 (cherry picked from commit 78d6a05d2f69cbfa6e95f0a4a24a2c934969913b)
-Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
-(cherry picked from commit f0254b84d490273e922d04b01a7b48f0ac370185)
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  hw/i386/kvm/apic.c   | 27 ++++++++++++++++++++++++---
@@ -120,10 +108,10 @@ index 0c6833f..49cfc42 100644
  
  struct kvm_guest_debug;
 diff --git a/target-i386/kvm.c b/target-i386/kvm.c
-index 8544e52..1658621 100644
+index 6f3424e..71f1573 100644
 --- a/target-i386/kvm.c
 +++ b/target-i386/kvm.c
-@@ -1876,20 +1876,6 @@ static int kvm_get_apic(X86CPU *cpu)
+@@ -1863,20 +1863,6 @@ static int kvm_get_apic(X86CPU *cpu)
      return 0;
  }
  
@@ -144,7 +132,7 @@ index 8544e52..1658621 100644
  static int kvm_put_vcpu_events(X86CPU *cpu, int level)
  {
      CPUX86State *env = &cpu->env;
-@@ -2071,10 +2057,6 @@ int kvm_arch_put_registers(CPUState *cpu, int level)
+@@ -2058,10 +2044,6 @@ int kvm_arch_put_registers(CPUState *cpu, int level)
          if (ret < 0) {
              return ret;
          }

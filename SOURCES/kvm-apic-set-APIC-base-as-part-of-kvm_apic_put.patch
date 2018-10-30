@@ -1,23 +1,13 @@
-From 62a4c6bf428aaf562fb4b4ebfac22486be7b8ab8 Mon Sep 17 00:00:00 2001
+From 4142f7546da561898f15169f6e8085167601e878 Mon Sep 17 00:00:00 2001
 From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
-Date: Thu, 28 Jun 2018 17:57:10 +0200
-Subject: [PATCH 5/5] kvm: apic: set APIC base as part of kvm_apic_put
-
-RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
-Message-id: <20180628175710.56848-6-dgilbert@redhat.com>
-Patchwork-id: 81148
-O-Subject: [RHEL-7.5.z/RHEL-7.4.z/RHEL-7.3.z qemu-kvm PATCH 5/5] kvm: apic: set APIC base as part of kvm_apic_put
-Bugzilla: 1596302
-RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
-RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
-RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-
-From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
+Date: Tue, 15 May 2018 11:56:34 +0200
+Subject: [PATCH 08/10] kvm: apic: set APIC base as part of kvm_apic_put
 
 RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Message-id: <20180515115634.24469-6-dgilbert@redhat.com>
 Patchwork-id: 80271
 O-Subject: [RHEL-7.6 qemu-kvm PATCH v2 5/5] kvm: apic: set APIC base as part of kvm_apic_put
+Bugzilla: 1577680
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
 RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
@@ -42,8 +32,6 @@ LAPIC registers.
 Signed-off-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 (cherry picked from commit f8d9ccf8d5f9f4b7d364100871c4c7303b546de5)
-Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
-(cherry picked from commit 4142f7546da561898f15169f6e8085167601e878)
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  hw/i386/kvm/apic.c     | 2 ++
@@ -72,10 +60,10 @@ index d47d8da..77d2999 100644
  
      ret = kvm_vcpu_ioctl(CPU(s->cpu), KVM_SET_LAPIC, &kapic);
 diff --git a/target-i386/kvm.c b/target-i386/kvm.c
-index 1658621..35a9cf4 100644
+index 71f1573..a1a49d8 100644
 --- a/target-i386/kvm.c
 +++ b/target-i386/kvm.c
-@@ -1157,6 +1157,14 @@ static int kvm_put_one_msr(X86CPU *cpu, int index, uint64_t value)
+@@ -1152,6 +1152,14 @@ static int kvm_put_one_msr(X86CPU *cpu, int index, uint64_t value)
      return kvm_vcpu_ioctl(CPU(cpu), KVM_SET_MSRS, &msr_data);
  }
  

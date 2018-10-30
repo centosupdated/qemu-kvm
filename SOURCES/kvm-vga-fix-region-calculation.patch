@@ -1,13 +1,13 @@
-From 3ed3904f7411bd5896aebdfcc6fe202dbfc2eef6 Mon Sep 17 00:00:00 2001
+From e47337aa12a371cded61aefee052a808d32e0d64 Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
 Date: Mon, 9 Apr 2018 13:27:36 +0200
-Subject: [PATCH 2/2] vga: fix region calculation
+Subject: [PATCH 02/10] vga: fix region calculation
 
 RH-Author: Gerd Hoffmann <kraxel@redhat.com>
 Message-id: <20180409132736.24598-3-kraxel@redhat.com>
 Patchwork-id: 79512
 O-Subject: [RHEL-7.5 qemu-kvm PATCH 2/2] vga: fix region calculation
-Bugzilla: 1567913
+Bugzilla: 1553670
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: John Snow <jsnow@redhat.com>

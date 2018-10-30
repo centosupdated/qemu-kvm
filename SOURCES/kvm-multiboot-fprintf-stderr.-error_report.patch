@@ -1,4 +1,4 @@
-From 5c4df6bfd7a729f99c61fc6e1068c8df22f18e7d Mon Sep 17 00:00:00 2001
+From a6a1a4a3a9890749501a2a22f6883397a8579b60 Mon Sep 17 00:00:00 2001
 From: Kevin Wolf <kwolf@redhat.com>
 Date: Thu, 26 Jul 2018 16:24:46 +0200
 Subject: [PATCH 4/8] multiboot: fprintf(stderr...) -> error_report()
@@ -7,7 +7,7 @@ RH-Author: Kevin Wolf <kwolf@redhat.com>
 Message-id: <20180726162448.22072-5-kwolf@redhat.com>
 Patchwork-id: 81519
 O-Subject: [RHEL-7.6/7.5.z qemu-kvm PATCH 4/6] multiboot: fprintf(stderr...) -> error_report()
-Bugzilla: 1549824
+Bugzilla: 1549822
 RH-Acked-by: John Snow <jsnow@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>

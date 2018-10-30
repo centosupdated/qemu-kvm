@@ -1,23 +1,13 @@
-From 608f71fea5a9cc79483d0b66aa59cd652ee5bf9c Mon Sep 17 00:00:00 2001
+From 596e3e7f77a1570aff586199e7bb34de0b4e0ba6 Mon Sep 17 00:00:00 2001
 From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
-Date: Thu, 28 Jun 2018 17:57:06 +0200
-Subject: [PATCH 1/5] target-i386: introduce kvm_put_one_msr
-
-RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
-Message-id: <20180628175710.56848-2-dgilbert@redhat.com>
-Patchwork-id: 81144
-O-Subject: [RHEL-7.5.z/RHEL-7.4.z/RHEL-7.3.z qemu-kvm PATCH 1/5] target-i386: introduce kvm_put_one_msr
-Bugzilla: 1596302
-RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
-RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
-RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-
-From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
+Date: Tue, 15 May 2018 11:56:30 +0200
+Subject: [PATCH 04/10] target-i386: introduce kvm_put_one_msr
 
 RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Message-id: <20180515115634.24469-2-dgilbert@redhat.com>
 Patchwork-id: 80272
 O-Subject: [RHEL-7.6 qemu-kvm PATCH v2 1/5] target-i386: introduce kvm_put_one_msr
+Bugzilla: 1577680
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
 RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
@@ -37,17 +27,15 @@ Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
 Signed-off-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
-(cherry picked from commit 596e3e7f77a1570aff586199e7bb34de0b4e0ba6)
-Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  target-i386/kvm.c | 28 +++++++++++++++++++++-------
  1 file changed, 21 insertions(+), 7 deletions(-)
 
 diff --git a/target-i386/kvm.c b/target-i386/kvm.c
-index 656e24b..8544e52 100644
+index 24d17ad..6f3424e 100644
 --- a/target-i386/kvm.c
 +++ b/target-i386/kvm.c
-@@ -1141,24 +1141,38 @@ static void kvm_msr_entry_set(struct kvm_msr_entry *entry,
+@@ -1136,24 +1136,38 @@ static void kvm_msr_entry_set(struct kvm_msr_entry *entry,
      entry->data = value;
  }
  

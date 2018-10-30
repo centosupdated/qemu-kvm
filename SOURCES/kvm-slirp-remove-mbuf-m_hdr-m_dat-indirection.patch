@@ -1,4 +1,4 @@
-From 07fe03ab45fdc201fdfdd8e45809c86dbd0ab116 Mon Sep 17 00:00:00 2001
+From aac430f476746c628665b96d2ef520a4fc88ca67 Mon Sep 17 00:00:00 2001
 From: Xiao Wang <jasowang@redhat.com>
 Date: Mon, 30 Jul 2018 06:31:56 +0200
 Subject: [PATCH 7/8] slirp: remove mbuf(m_hdr, m_dat) indirection
@@ -7,7 +7,7 @@ RH-Author: Xiao Wang <jasowang@redhat.com>
 Message-id: <1532932317-6100-2-git-send-email-jasowang@redhat.com>
 Patchwork-id: 81542
 O-Subject: [RHEL7.6/7.5.z qemu-kvm PATCH 1/2] slirp: remove mbuf(m_hdr, m_dat) indirection
-Bugzilla: 1586248
+Bugzilla: 1586253
 RH-Acked-by: wexu@redhat.com
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>

@@ -1,18 +1,17 @@
-From 404335e8ed73046c079435fe73b921ec993614e4 Mon Sep 17 00:00:00 2001
+From eba382cf6a9a9b0003f10ac3da3e638d6f70d492 Mon Sep 17 00:00:00 2001
 From: Eduardo Habkost <ehabkost@redhat.com>
-Date: Wed, 23 May 2018 20:54:57 +0200
-Subject: [PATCH 1/2] i386: Define the Virt SSBD MSR and handling of it
+Date: Wed, 13 Jun 2018 18:50:55 +0200
+Subject: [PATCH 03/17] i386: Define the Virt SSBD MSR and handling of it
  (CVE-2018-3639)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Eduardo Habkost <ehabkost@redhat.com>
-Message-id: <20180523205458.32764-2-ehabkost@redhat.com>
-Patchwork-id: 80461
-O-Subject: [RHEL-7.5.z qemu-kvm PATCH 1/2] i386: Define the Virt SSBD MSR and handling of it (CVE-2018-3639)
-Bugzilla: 1584363
-RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
+Message-id: <20180613185056.18066-2-ehabkost@redhat.com>
+Patchwork-id: 80679
+O-Subject: [RHEL-7.5 qemu-kvm PATCH 1/2] i386: Define the Virt SSBD MSR and handling of it (CVE-2018-3639)
+Bugzilla: 1584583
 RH-Acked-by: Igor Mammedov <imammedo@redhat.com>
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 
@@ -50,7 +49,7 @@ Signed-off-by: Eduardo Habkost <ehabkost@redhat.com>
  3 files changed, 38 insertions(+), 2 deletions(-)
 
 diff --git a/target-i386/cpu.h b/target-i386/cpu.h
-index da84443..68d0c0e 100644
+index c72b545..debb0e5 100644
 --- a/target-i386/cpu.h
 +++ b/target-i386/cpu.h
 @@ -305,6 +305,7 @@
@@ -61,7 +60,7 @@ index da84443..68d0c0e 100644
  #define MSR_IA32_TSCDEADLINE            0x6e0
  
  #define MSR_P6_PERFCTR0                 0xc1
-@@ -1044,6 +1045,7 @@ typedef struct CPUX86State {
+@@ -1052,6 +1053,7 @@ typedef struct CPUX86State {
      uint32_t pkru;
  
      uint64_t spec_ctrl;
@@ -70,7 +69,7 @@ index da84443..68d0c0e 100644
      TPRAccess tpr_access_type;
  } CPUX86State;
 diff --git a/target-i386/kvm.c b/target-i386/kvm.c
-index 24d17ad..656e24b 100644
+index a1a49d8..35a9cf4 100644
 --- a/target-i386/kvm.c
 +++ b/target-i386/kvm.c
 @@ -78,6 +78,7 @@ static bool has_msr_hv_tsc;
@@ -92,7 +91,7 @@ index 24d17ad..656e24b 100644
              }
          }
  
-@@ -1195,6 +1200,10 @@ static int kvm_put_msrs(X86CPU *cpu, int level)
+@@ -1217,6 +1222,10 @@ static int kvm_put_msrs(X86CPU *cpu, int level)
      if (has_msr_spec_ctrl) {
          kvm_msr_entry_set(&msrs[n++], MSR_IA32_SPEC_CTRL, env->spec_ctrl);
      }
@@ -103,7 +102,7 @@ index 24d17ad..656e24b 100644
  #ifdef TARGET_X86_64
      if (lm_capable_kernel) {
          kvm_msr_entry_set(&msrs[n++], MSR_CSTAR, env->cstar);
-@@ -1555,8 +1564,9 @@ static int kvm_get_msrs(X86CPU *cpu)
+@@ -1577,8 +1586,9 @@ static int kvm_get_msrs(X86CPU *cpu)
      if (has_msr_spec_ctrl) {
          msrs[n++].index = MSR_IA32_SPEC_CTRL;
      }
@@ -115,7 +114,7 @@ index 24d17ad..656e24b 100644
      if (!env->tsc_valid) {
          msrs[n++].index = MSR_IA32_TSC;
          env->tsc_valid = !runstate_is_running();
-@@ -1800,6 +1810,9 @@ static int kvm_get_msrs(X86CPU *cpu)
+@@ -1822,6 +1832,9 @@ static int kvm_get_msrs(X86CPU *cpu)
          case MSR_IA32_SPEC_CTRL:
              env->spec_ctrl = msrs[i].data;
              break;

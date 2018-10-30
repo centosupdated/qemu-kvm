@@ -1,4 +1,4 @@
-From 241aa1a7f62c5eba0fc95cbe310aaad3ee489a3d Mon Sep 17 00:00:00 2001
+From 7ca60898ccb2e1dc5e47dca5d53eb42922a0a0bc Mon Sep 17 00:00:00 2001
 From: Kevin Wolf <kwolf@redhat.com>
 Date: Thu, 26 Jul 2018 16:24:47 +0200
 Subject: [PATCH 5/8] multiboot: Reject kernels exceeding the address space
@@ -7,7 +7,7 @@ RH-Author: Kevin Wolf <kwolf@redhat.com>
 Message-id: <20180726162448.22072-6-kwolf@redhat.com>
 Patchwork-id: 81514
 O-Subject: [RHEL-7.6/7.5.z qemu-kvm PATCH 5/6] multiboot: Reject kernels exceeding the address space
-Bugzilla: 1549824
+Bugzilla: 1549822
 RH-Acked-by: John Snow <jsnow@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>

@@ -1,4 +1,4 @@
-From 10868fe0444b0c74589e42695af665ee8d13e0b9 Mon Sep 17 00:00:00 2001
+From 9ea892729b9c77eaf7b923da8a3e370dbb022e6e Mon Sep 17 00:00:00 2001
 From: Kevin Wolf <kwolf@redhat.com>
 Date: Thu, 26 Jul 2018 16:24:48 +0200
 Subject: [PATCH 6/8] multiboot: Check validity of mh_header_addr
@@ -7,7 +7,7 @@ RH-Author: Kevin Wolf <kwolf@redhat.com>
 Message-id: <20180726162448.22072-7-kwolf@redhat.com>
 Patchwork-id: 81515
 O-Subject: [RHEL-7.6/7.5.z qemu-kvm PATCH 6/6] multiboot: Check validity of mh_header_addr
-Bugzilla: 1549824
+Bugzilla: 1549822
 RH-Acked-by: John Snow <jsnow@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>

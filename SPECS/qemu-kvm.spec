@@ -76,10 +76,10 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 156%{?dist}.5
+Release: 160%{?dist}
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
-License: GPLv2+ and LGPLv2+ and BSD
+License: GPLv2 and GPLv2+ and CC-BY
 Group: Development/Tools
 URL: http://www.qemu.org/
 ExclusiveArch: x86_64
@@ -3865,42 +3865,80 @@ Patch1903: kvm-ui-avoid-sign-extension-using-client-width-height.patch
 Patch1904: kvm-ui-correctly-advance-output-buffer-when-writing-SASL.patch
 # For bz#1518711 - CVE-2017-15268 qemu-kvm: Qemu: I/O: potential memory exhaustion via websock connection to VNC [rhel-7.5]
 Patch1905: kvm-io-skip-updates-to-client-if-websocket-output-buffer.patch
-# For bz#1567913 - CVE-2018-7858 qemu-kvm: Qemu: cirrus: OOB access when updating vga display [rhel-7] [rhel-7.5.z]
+# For bz#1553670 - CVE-2018-7858 qemu-kvm: Qemu: cirrus: OOB access when updating vga display [rhel-7]
 Patch1906: kvm-vga-add-ram_addr_t-cast.patch
-# For bz#1567913 - CVE-2018-7858 qemu-kvm: Qemu: cirrus: OOB access when updating vga display [rhel-7] [rhel-7.5.z]
+# For bz#1553670 - CVE-2018-7858 qemu-kvm: Qemu: cirrus: OOB access when updating vga display [rhel-7]
 Patch1907: kvm-vga-fix-region-calculation.patch
-# For bz#1574075 - EMBARGOED CVE-2018-3639 qemu-kvm: Kernel: omega-4 [rhel-7.5.z]
+# For bz#1574082 - CVE-2018-3639 qemu-kvm: hw: cpu: speculative store bypass [rhel-7.6]
 Patch1908: kvm-i386-define-the-ssbd-CPUID-feature-bit-CVE-2018-3639.patch
-# For bz#1584363 - CVE-2018-3639 qemu-kvm: hw: cpu: AMD: speculative store bypass [rhel-7.5.z]
-Patch1909: kvm-i386-Define-the-Virt-SSBD-MSR-and-handling-of-it-CVE.patch
-# For bz#1584363 - CVE-2018-3639 qemu-kvm: hw: cpu: AMD: speculative store bypass [rhel-7.5.z]
-Patch1910: kvm-i386-define-the-AMD-virt-ssbd-CPUID-feature-bit-CVE-.patch
-# For bz#1596302 - Windows 2012 Guest hangs after live migration with RTC clock stopped. [rhel-7.5.z]
-Patch1911: kvm-target-i386-introduce-kvm_put_one_msr.patch
-# For bz#1596302 - Windows 2012 Guest hangs after live migration with RTC clock stopped. [rhel-7.5.z]
-Patch1912: kvm-apic-fix-2.2-2.1-migration.patch
-# For bz#1596302 - Windows 2012 Guest hangs after live migration with RTC clock stopped. [rhel-7.5.z]
-Patch1913: kvm-x86-lapic-Load-LAPIC-state-at-post_load.patch
-# For bz#1596302 - Windows 2012 Guest hangs after live migration with RTC clock stopped. [rhel-7.5.z]
-Patch1914: kvm-apic-drop-debugging.patch
-# For bz#1596302 - Windows 2012 Guest hangs after live migration with RTC clock stopped. [rhel-7.5.z]
-Patch1915: kvm-apic-set-APIC-base-as-part-of-kvm_apic_put.patch
-# For bz#1549824 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.5.z]
-Patch1916: kvm-multiboot-bss_end_addr-can-be-zero.patch
-# For bz#1549824 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.5.z]
-Patch1917: kvm-multiboot-Remove-unused-variables-from-multiboot.c.patch
-# For bz#1549824 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.5.z]
-Patch1918: kvm-multiboot-Use-header-names-when-displaying-fields.patch
-# For bz#1549824 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.5.z]
-Patch1919: kvm-multiboot-fprintf-stderr.-error_report.patch
-# For bz#1549824 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.5.z]
-Patch1920: kvm-multiboot-Reject-kernels-exceeding-the-address-space.patch
-# For bz#1549824 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.5.z]
-Patch1921: kvm-multiboot-Check-validity-of-mh_header_addr.patch
-# For bz#1586248 - CVE-2018-11806 qemu-kvm: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.5.z]
-Patch1922: kvm-slirp-remove-mbuf-m_hdr-m_dat-indirection.patch
-# For bz#1586248 - CVE-2018-11806 qemu-kvm: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.5.z]
-Patch1923: kvm-slirp-correct-size-computation-while-concatenating-m.patch
+# For bz#1577680 - Windows 2012 Guest hangs after live migration with RTC clock stopped.
+Patch1909: kvm-target-i386-introduce-kvm_put_one_msr.patch
+# For bz#1577680 - Windows 2012 Guest hangs after live migration with RTC clock stopped.
+Patch1910: kvm-apic-fix-2.2-2.1-migration.patch
+# For bz#1577680 - Windows 2012 Guest hangs after live migration with RTC clock stopped.
+Patch1911: kvm-x86-lapic-Load-LAPIC-state-at-post_load.patch
+# For bz#1577680 - Windows 2012 Guest hangs after live migration with RTC clock stopped.
+Patch1912: kvm-apic-drop-debugging.patch
+# For bz#1577680 - Windows 2012 Guest hangs after live migration with RTC clock stopped.
+Patch1913: kvm-apic-set-APIC-base-as-part-of-kvm_apic_put.patch
+# For bz#1513686 - [Intel 7.6 Feat] qemu-kvm Enabling Icelake new NIs
+Patch1914: kvm-x86-cpu-Enable-new-SSE-AVX-AVX512-cpu-features.patch
+# For bz#1526638 - [Intel 7.6 FEAT] KVM User Mode Instruction Prevention (UMIP) - qemu-kvm
+Patch1915: kvm-target-i386-Add-support-for-UMIP-and-RDPID-CPUID-bit.patch
+# For bz#1584583 - CVE-2018-3639 qemu-kvm: hw: cpu: speculative store bypass [rhel-7.6]
+Patch1916: kvm-i386-Define-the-Virt-SSBD-MSR-and-handling-of-it-CVE.patch
+# For bz#1584583 - CVE-2018-3639 qemu-kvm: hw: cpu: speculative store bypass [rhel-7.6]
+Patch1917: kvm-i386-define-the-AMD-virt-ssbd-CPUID-feature-bit-CVE-.patch
+# For bz#1527122 - The copied flag should be updated during  '-r leaks'
+Patch1918: kvm-qcow2-Repair-OFLAG_COPIED-when-fixing-leaks.patch
+# For bz#1527122 - The copied flag should be updated during  '-r leaks'
+Patch1919: kvm-iotests-Repairing-error-during-snapshot-deletion.patch
+# For bz#1555246 - [RFE] Support console VNC on Nvidia vGPU - qemu
+Patch1920: kvm-headers-add-drm_fourcc.h.patch
+# For bz#1555246 - [RFE] Support console VNC on Nvidia vGPU - qemu
+Patch1921: kvm-spice-fix-simple-display-on-bigendian-hosts.patch
+# For bz#1555246 - [RFE] Support console VNC on Nvidia vGPU - qemu
+Patch1922: kvm-ui-pixman-add-qemu_drm_format_to_pixman.patch
+# For bz#1555246 - [RFE] Support console VNC on Nvidia vGPU - qemu
+Patch1923: kvm-console-nicer-initial-screen.patch
+# For bz#1555246 - [RFE] Support console VNC on Nvidia vGPU - qemu
+Patch1924: kvm-console-minimal-hotplug-suport.patch
+# For bz#1555246 - [RFE] Support console VNC on Nvidia vGPU - qemu
+Patch1925: kvm-vfio-common-cleanup-in-vfio_region_finalize.patch
+# For bz#1555246 - [RFE] Support console VNC on Nvidia vGPU - qemu
+Patch1926: kvm-linux-headers-Update-to-include-region-based-display.patch
+# For bz#1555246 - [RFE] Support console VNC on Nvidia vGPU - qemu
+Patch1927: kvm-qdev-New-DEFINE_PROP_ON_OFF_AUTO.patch
+# For bz#1555246 - [RFE] Support console VNC on Nvidia vGPU - qemu
+Patch1928: kvm-vfio-display-core-wireup.patch
+# For bz#1555246 - [RFE] Support console VNC on Nvidia vGPU - qemu
+Patch1929: kvm-vfio-display-adding-region-support.patch
+# For bz#1555246 - [RFE] Support console VNC on Nvidia vGPU - qemu
+Patch1930: kvm-vfio-pci-Default-display-option-to-off.patch
+# For bz#1549822 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.6]
+Patch1931: kvm-multiboot-bss_end_addr-can-be-zero.patch
+# For bz#1549822 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.6]
+Patch1932: kvm-multiboot-Remove-unused-variables-from-multiboot.c.patch
+# For bz#1549822 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.6]
+Patch1933: kvm-multiboot-Use-header-names-when-displaying-fields.patch
+# For bz#1549822 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.6]
+Patch1934: kvm-multiboot-fprintf-stderr.-error_report.patch
+# For bz#1549822 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.6]
+Patch1935: kvm-multiboot-Reject-kernels-exceeding-the-address-space.patch
+# For bz#1549822 - CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.6]
+Patch1936: kvm-multiboot-Check-validity-of-mh_header_addr.patch
+# For bz#1586253 - CVE-2018-11806 qemu-kvm: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.6]
+Patch1937: kvm-slirp-remove-mbuf-m_hdr-m_dat-indirection.patch
+# For bz#1586253 - CVE-2018-11806 qemu-kvm: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.6]
+Patch1938: kvm-slirp-correct-size-computation-while-concatenating-m.patch
+# For bz#1583807 - [DELL EMC 7.6 FEAT] option to mark virtual block device as rotational/non-rotational
+Patch1939: kvm-scsi-disk-support-reporting-of-rotation-rate.patch
+# For bz#1583807 - [DELL EMC 7.6 FEAT] option to mark virtual block device as rotational/non-rotational
+Patch1940: kvm-ide-support-reporting-of-rotation-rate.patch
+# For bz#1583807 - [DELL EMC 7.6 FEAT] option to mark virtual block device as rotational/non-rotational
+Patch1941: kvm-ide-avoid-referencing-NULL-dev-in-rotational-rate-se.patch
+# For bz#1586253 - CVE-2018-11806 qemu-kvm: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.6]
+Patch1942: kvm-slirp-Correct-size-check-in-m_inc.patch
 
 
 BuildRequires: zlib-devel
@@ -6002,6 +6040,25 @@ tar -xf %{SOURCE21}
 %patch1921 -p1
 %patch1922 -p1
 %patch1923 -p1
+%patch1924 -p1
+%patch1925 -p1
+%patch1926 -p1
+%patch1927 -p1
+%patch1928 -p1
+%patch1929 -p1
+%patch1930 -p1
+%patch1931 -p1
+%patch1932 -p1
+%patch1933 -p1
+%patch1934 -p1
+%patch1935 -p1
+%patch1936 -p1
+%patch1937 -p1
+%patch1938 -p1
+%patch1939 -p1
+%patch1940 -p1
+%patch1941 -p1
+%patch1942 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -6011,11 +6068,11 @@ extraldflags="-Wl,--build-id";
 buildldflags="VL_LDFLAGS=-Wl,--build-id"
 
 # QEMU already knows how to set _FORTIFY_SOURCE
-%global optflags %(echo %{optflags} | sed 's/-Wp,-D_FORTIFY_SOURCE=2//')
+%global qemuoptflags %(echo %{optflags} | sed 's/-Wp,-D_FORTIFY_SOURCE=2//')
 
 %ifarch s390
     # drop -g flag to prevent memory exhaustion by linker
-    %global optflags %(echo %{optflags} | sed 's/-g//')
+    %global qemuoptflags %(echo %{qemuoptflags} | sed 's/-g//')
     sed -i.debug 's/"-g $CFLAGS"/"$CFLAGS"/g' configure
 %endif
 
@@ -6034,7 +6091,7 @@ dobuild() {
         --disable-strip \
         --disable-qom-cast-debug \
         --extra-ldflags="$extraldflags -pie -Wl,-z,relro -Wl,-z,now" \
-        --extra-cflags="%{optflags} -fPIE -DPIE" \
+        --extra-cflags="%{qemuoptflags} -fPIE -DPIE" \
         --enable-trace-backend=dtrace \
         --enable-werror \
         --disable-xen \
@@ -6130,7 +6187,7 @@ dobuild --target-list="$buildarch"
         cp -a %{kvm_target}-softmmu/qemu-system-%{kvm_target} qemu-kvm
 
 
-    gcc %{SOURCE6} -O2 -g -o ksmctl
+    gcc %{SOURCE6} $RPM_OPT_FLAGS $RPM_LD_FLAGS -o ksmctl
 %endif
 
 %install
@@ -6447,45 +6504,80 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
-* Wed Aug 01 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-156.el7_5.5
-- kvm-multiboot-bss_end_addr-can-be-zero.patch [bz#1549824]
-- kvm-multiboot-Remove-unused-variables-from-multiboot.c.patch [bz#1549824]
-- kvm-multiboot-Use-header-names-when-displaying-fields.patch [bz#1549824]
-- kvm-multiboot-fprintf-stderr.-error_report.patch [bz#1549824]
-- kvm-multiboot-Reject-kernels-exceeding-the-address-space.patch [bz#1549824]
-- kvm-multiboot-Check-validity-of-mh_header_addr.patch [bz#1549824]
-- kvm-slirp-remove-mbuf-m_hdr-m_dat-indirection.patch [bz#1586248]
-- kvm-slirp-correct-size-computation-while-concatenating-m.patch [bz#1586248]
-- Resolves: bz#1549824
-  (CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.5.z])
-- Resolves: bz#1586248
-  (CVE-2018-11806 qemu-kvm: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.5.z])
+* Mon Aug 20 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-160.el7
+- kvm-scsi-disk-support-reporting-of-rotation-rate.patch [bz#1583807]
+- kvm-ide-support-reporting-of-rotation-rate.patch [bz#1583807]
+- kvm-ide-avoid-referencing-NULL-dev-in-rotational-rate-se.patch [bz#1583807]
+- kvm-slirp-Correct-size-check-in-m_inc.patch [bz#1586253]
+- Resolves: bz#1583807
+  ([DELL EMC 7.6 FEAT] option to mark virtual block device as rotational/non-rotational)
+- Resolves: bz#1586253
+  (CVE-2018-11806 qemu-kvm: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.6])
 
-* Mon Jul 23 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-156.el7_5.4
-- kvm-target-i386-introduce-kvm_put_one_msr.patch [bz#1596302]
-- kvm-apic-fix-2.2-2.1-migration.patch [bz#1596302]
-- kvm-x86-lapic-Load-LAPIC-state-at-post_load.patch [bz#1596302]
-- kvm-apic-drop-debugging.patch [bz#1596302]
-- kvm-apic-set-APIC-base-as-part-of-kvm_apic_put.patch [bz#1596302]
-- Resolves: bz#1596302
-  (Windows 2012 Guest hangs after live migration with RTC clock stopped. [rhel-7.5.z])
+* Wed Aug 01 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-159.el7
+- kvm-multiboot-bss_end_addr-can-be-zero.patch [bz#1549822]
+- kvm-multiboot-Remove-unused-variables-from-multiboot.c.patch [bz#1549822]
+- kvm-multiboot-Use-header-names-when-displaying-fields.patch [bz#1549822]
+- kvm-multiboot-fprintf-stderr.-error_report.patch [bz#1549822]
+- kvm-multiboot-Reject-kernels-exceeding-the-address-space.patch [bz#1549822]
+- kvm-multiboot-Check-validity-of-mh_header_addr.patch [bz#1549822]
+- kvm-slirp-remove-mbuf-m_hdr-m_dat-indirection.patch [bz#1586253]
+- kvm-slirp-correct-size-computation-while-concatenating-m.patch [bz#1586253]
+- Resolves: bz#1549822
+  (CVE-2018-7550 qemu-kvm: Qemu: i386:  multiboot OOB access while loading kernel image [rhel-7.6])
+- Resolves: bz#1586253
+  (CVE-2018-11806 qemu-kvm: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.6])
 
-* Fri Jun 08 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-156.el7_5.3
-- kvm-i386-Define-the-Virt-SSBD-MSR-and-handling-of-it-CVE.patch [bz#1584363]
-- kvm-i386-define-the-AMD-virt-ssbd-CPUID-feature-bit-CVE-.patch [bz#1584363]
-- Resolves: bz#1584363
-  (CVE-2018-3639 qemu-kvm: hw: cpu: AMD: speculative store bypass [rhel-7.5.z])
+* Wed Jun 27 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-158.el7
+- kvm-x86-cpu-Enable-new-SSE-AVX-AVX512-cpu-features.patch [bz#1513686]
+- kvm-target-i386-Add-support-for-UMIP-and-RDPID-CPUID-bit.patch [bz#1526638]
+- kvm-i386-Define-the-Virt-SSBD-MSR-and-handling-of-it-CVE.patch [bz#1584583]
+- kvm-i386-define-the-AMD-virt-ssbd-CPUID-feature-bit-CVE-.patch [bz#1584583]
+- kvm-qcow2-Repair-OFLAG_COPIED-when-fixing-leaks.patch [bz#1527122]
+- kvm-iotests-Repairing-error-during-snapshot-deletion.patch [bz#1527122]
+- kvm-headers-add-drm_fourcc.h.patch [bz#1555246]
+- kvm-spice-fix-simple-display-on-bigendian-hosts.patch [bz#1555246]
+- kvm-ui-pixman-add-qemu_drm_format_to_pixman.patch [bz#1555246]
+- kvm-console-nicer-initial-screen.patch [bz#1555246]
+- kvm-console-minimal-hotplug-suport.patch [bz#1555246]
+- kvm-vfio-common-cleanup-in-vfio_region_finalize.patch [bz#1555246]
+- kvm-linux-headers-Update-to-include-region-based-display.patch [bz#1555246]
+- kvm-qdev-New-DEFINE_PROP_ON_OFF_AUTO.patch [bz#1555246]
+- kvm-vfio-display-core-wireup.patch [bz#1555246]
+- kvm-vfio-display-adding-region-support.patch [bz#1555246]
+- kvm-vfio-pci-Default-display-option-to-off.patch [bz#1555246]
+- Resolves: bz#1513686
+  ([Intel 7.6 Feat] qemu-kvm Enabling Icelake new NIs)
+- Resolves: bz#1526638
+  ([Intel 7.6 FEAT] KVM User Mode Instruction Prevention (UMIP) - qemu-kvm)
+- Resolves: bz#1527122
+  (The copied flag should be updated during  '-r leaks')
+- Resolves: bz#1555246
+  ([RFE] Support console VNC on Nvidia vGPU - qemu)
+- Resolves: bz#1584583
+  (CVE-2018-3639 qemu-kvm: hw: cpu: speculative store bypass [rhel-7.6])
 
-* Fri May 11 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-156.el7_5.2
-- kvm-i386-define-the-ssbd-CPUID-feature-bit-CVE-2018-3639.patch [bz#1574075]
-- Resolves: bz#1574075
-  (EMBARGOED CVE-2018-3639 qemu-kvm: Kernel: omega-4 [rhel-7.5.z])
-
-* Mon Apr 16 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-156.el7_5.1
-- kvm-vga-add-ram_addr_t-cast.patch [bz#1567913]
-- kvm-vga-fix-region-calculation.patch [bz#1567913]
-- Resolves: bz#1567913
-  (CVE-2018-7858 qemu-kvm: Qemu: cirrus: OOB access when updating vga display [rhel-7] [rhel-7.5.z])
+* Thu Jun 07 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-157.el7
+- kvm-vga-add-ram_addr_t-cast.patch [bz#1553670]
+- kvm-vga-fix-region-calculation.patch [bz#1553670]
+- kvm-i386-define-the-ssbd-CPUID-feature-bit-CVE-2018-3639.patch [bz#1574082]
+- kvm-target-i386-introduce-kvm_put_one_msr.patch [bz#1577680]
+- kvm-apic-fix-2.2-2.1-migration.patch [bz#1577680]
+- kvm-x86-lapic-Load-LAPIC-state-at-post_load.patch [bz#1577680]
+- kvm-apic-drop-debugging.patch [bz#1577680]
+- kvm-apic-set-APIC-base-as-part-of-kvm_apic_put.patch [bz#1577680]
+- kvm-spec-Change-License-line.patch [bz#1549108]
+- kvm-spec-Use-hardening-flags-for-ksmctl-build.patch [bz#1558895]
+- Resolves: bz#1549108
+  (Incorrect License information in RPM specfile)
+- Resolves: bz#1553670
+  (CVE-2018-7858 qemu-kvm: Qemu: cirrus: OOB access when updating vga display [rhel-7])
+- Resolves: bz#1558895
+  (ksmctl is built without any hardening flags set [rhel-7.6])
+- Resolves: bz#1574082
+  (CVE-2018-3639 qemu-kvm: hw: cpu: speculative store bypass [rhel-7.6])
+- Resolves: bz#1577680
+  (Windows 2012 Guest hangs after live migration with RTC clock stopped.)
 
 * Tue Feb 20 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-156.el7
 - kvm-vnc-Fix-qemu-crashed-when-vnc-client-disconnect-sudd.patch [bz#1527405]

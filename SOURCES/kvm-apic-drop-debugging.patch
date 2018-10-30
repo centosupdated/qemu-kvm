@@ -1,23 +1,13 @@
-From 4f34f153b4249624740401f2f65301932ff6898f Mon Sep 17 00:00:00 2001
+From 483ad2c6110b2810cb409d871cb9b4214f01bfdb Mon Sep 17 00:00:00 2001
 From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
-Date: Thu, 28 Jun 2018 17:57:09 +0200
-Subject: [PATCH 4/5] kvm/apic: drop debugging
-
-RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
-Message-id: <20180628175710.56848-5-dgilbert@redhat.com>
-Patchwork-id: 81145
-O-Subject: [RHEL-7.5.z/RHEL-7.4.z/RHEL-7.3.z qemu-kvm PATCH 4/5] kvm/apic: drop debugging
-Bugzilla: 1596302
-RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
-RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
-RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-
-From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
+Date: Tue, 15 May 2018 11:56:33 +0200
+Subject: [PATCH 07/10] kvm/apic: drop debugging
 
 RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Message-id: <20180515115634.24469-5-dgilbert@redhat.com>
 Patchwork-id: 80270
 O-Subject: [RHEL-7.6 qemu-kvm PATCH v2 4/5] kvm/apic: drop debugging
+Bugzilla: 1577680
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
 RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
@@ -34,9 +24,6 @@ Cc: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: Eduardo Habkost <ehabkost@redhat.com>
 (cherry picked from commit 1560fcfa96594f62cb2062f88e6785dda663529c)
-Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
-(cherry picked from commit 483ad2c6110b2810cb409d871cb9b4214f01bfdb)
-Signed-off-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  hw/i386/kvm/apic.c | 1 -

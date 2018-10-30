@@ -1,23 +1,13 @@
-From 8af398963fd14ea74210c0796b47b870b58ad497 Mon Sep 17 00:00:00 2001
+From 9001bf38b596c0eb50daa52181ec6b4cf56cfb94 Mon Sep 17 00:00:00 2001
 From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
-Date: Thu, 28 Jun 2018 17:57:07 +0200
-Subject: [PATCH 2/5] kvm/apic: fix 2.2->2.1 migration
-
-RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
-Message-id: <20180628175710.56848-3-dgilbert@redhat.com>
-Patchwork-id: 81146
-O-Subject: [RHEL-7.5.z/RHEL-7.4.z/RHEL-7.3.z qemu-kvm PATCH 2/5] kvm/apic: fix 2.2->2.1 migration
-Bugzilla: 1596302
-RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
-RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
-RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-
-From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
+Date: Tue, 15 May 2018 11:56:31 +0200
+Subject: [PATCH 05/10] kvm/apic: fix 2.2->2.1 migration
 
 RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Message-id: <20180515115634.24469-3-dgilbert@redhat.com>
 Patchwork-id: 80269
 O-Subject: [RHEL-7.6 qemu-kvm PATCH v2 2/5] kvm/apic: fix 2.2->2.1 migration
+Bugzilla: 1577680
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
 RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
@@ -36,9 +26,6 @@ Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
    We're adding this just to get the reset member; 1.5.3 doesn't
    currently have the wait_for_sipi change in the kvm code.
 
-Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
-(cherry picked from commit 9001bf38b596c0eb50daa52181ec6b4cf56cfb94)
-Signed-off-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  hw/i386/kvm/apic.c              | 6 ++++++

@@ -1,4 +1,4 @@
-From 8afeffd25dd6af6861439904f66a15f1606e06d5 Mon Sep 17 00:00:00 2001
+From 863255a5677066edbfb2833372804284a64831d3 Mon Sep 17 00:00:00 2001
 From: Kevin Wolf <kwolf@redhat.com>
 Date: Thu, 26 Jul 2018 16:24:44 +0200
 Subject: [PATCH 2/8] multiboot: Remove unused variables from multiboot.c
@@ -7,7 +7,7 @@ RH-Author: Kevin Wolf <kwolf@redhat.com>
 Message-id: <20180726162448.22072-3-kwolf@redhat.com>
 Patchwork-id: 81516
 O-Subject: [RHEL-7.6/7.5.z qemu-kvm PATCH 2/6] multiboot: Remove unused variables from multiboot.c
-Bugzilla: 1549824
+Bugzilla: 1549822
 RH-Acked-by: John Snow <jsnow@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
