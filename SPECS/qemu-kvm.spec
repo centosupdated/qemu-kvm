@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 160%{?dist}
+Release: 160%{?dist}.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -3939,6 +3939,8 @@ Patch1940: kvm-ide-support-reporting-of-rotation-rate.patch
 Patch1941: kvm-ide-avoid-referencing-NULL-dev-in-rotational-rate-se.patch
 # For bz#1586253 - CVE-2018-11806 qemu-kvm: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.6]
 Patch1942: kvm-slirp-Correct-size-check-in-m_inc.patch
+# For bz#1664792 - mode="host-model" VMs include broken "arch-facilities" flag name [qemu-kvm] [rhel-7.6.z]
+Patch1943: kvm-i386-Deprecate-arch-facilities-and-make-it-block-liv.patch
 
 
 BuildRequires: zlib-devel
@@ -6059,6 +6061,7 @@ tar -xf %{SOURCE21}
 %patch1940 -p1
 %patch1941 -p1
 %patch1942 -p1
+%patch1943 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -6504,6 +6507,11 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Mon Jan 14 2019 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-160.el7_6.1
+- kvm-i386-Deprecate-arch-facilities-and-make-it-block-liv.patch [bz#1664792]
+- Resolves: bz#1664792
+  (mode="host-model" VMs include broken "arch-facilities" flag name [qemu-kvm] [rhel-7.6.z])
+
 * Mon Aug 20 2018 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-160.el7
 - kvm-scsi-disk-support-reporting-of-rotation-rate.patch [bz#1583807]
 - kvm-ide-support-reporting-of-rotation-rate.patch [bz#1583807]
