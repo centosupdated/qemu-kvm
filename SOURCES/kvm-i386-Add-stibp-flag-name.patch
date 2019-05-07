@@ -1,0 +1,51 @@
+From 0d13ff22c572978cbef5e0b9ad81143178315bf6 Mon Sep 17 00:00:00 2001
+From: Eduardo Habkost <ehabkost@redhat.com>
+Date: Mon, 10 Dec 2018 19:25:34 +0000
+Subject: [PATCH 06/13] i386: Add "stibp" flag name
+
+RH-Author: Eduardo Habkost <ehabkost@redhat.com>
+Message-id: <20181210192534.21567-2-ehabkost@redhat.com>
+Patchwork-id: 83359
+O-Subject: [RHEL8/rhel qemu-kvm PATCH 1/1] i386: Add "stibp" flag name
+Bugzilla: 1639446
+RH-Acked-by: Daniel P. Berrange <berrange@redhat.com>
+RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
+RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
+
+The STIBP flag may be supported by the host KVM module, so QEMU
+can allow it to be configured manually, and it can be exposed to
+guests when using "-cpu host".
+
+No additional migration code is required because the whole
+contents of spec_ctrl is already migrated in the "cpu/spec_ctrl"
+section.
+
+Corresponding KVM patch was submitted at:
+https://lore.kernel.org/lkml/20181205191956.31480-1-ehabkost@redhat.com/
+
+Signed-off-by: Eduardo Habkost <ehabkost@redhat.com>
+Message-Id: <20181210180250.31299-1-ehabkost@redhat.com>
+Signed-off-by: Eduardo Habkost <ehabkost@redhat.com>
+(cherry picked from commit 218f1ef8f700b9a25cad3299cb0728d71b7634dd)
+Signed-off-by: Eduardo Habkost <ehabkost@redhat.com>
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+---
+ target/i386/cpu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/target/i386/cpu.c b/target/i386/cpu.c
+index 228935f..a44912c 100644
+--- a/target/i386/cpu.c
++++ b/target/i386/cpu.c
+@@ -1007,7 +1007,7 @@ static FeatureWordInfo feature_word_info[FEATURE_WORDS] = {
+             NULL, NULL, NULL, NULL,
+             NULL, NULL, NULL, NULL,
+             NULL, NULL, NULL, NULL,
+-            NULL, NULL, "spec-ctrl", NULL,
++            NULL, NULL, "spec-ctrl", "stibp",
+             NULL, NULL, NULL, "ssbd",
+         },
+         .cpuid_eax = 7,
+-- 
+1.8.3.1
+

@@ -1,0 +1,259 @@
+From 72289af7eb92b390e00872e8c981e9dd8ebe70fe Mon Sep 17 00:00:00 2001
+From: Kevin Wolf <kwolf@redhat.com>
+Date: Thu, 10 Jan 2019 12:44:41 +0000
+Subject: [PATCH 11/14] qemu-iotests: Test auto-read-only with -drive and
+ -blockdev
+
+RH-Author: Kevin Wolf <kwolf@redhat.com>
+Message-id: <20190110124442.30132-12-kwolf@redhat.com>
+Patchwork-id: 83961
+O-Subject: [RHEL-8.0 qemu-kvm PATCH 11/12] qemu-iotests: Test auto-read-only with -drive and -blockdev
+Bugzilla: 1644996
+RH-Acked-by: Max Reitz <mreitz@redhat.com>
+RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+RH-Acked-by: Eric Blake <eblake@redhat.com>
+
+Signed-off-by: Kevin Wolf <kwolf@redhat.com>
+Reviewed-by: Eric Blake <eblake@redhat.com>
+(cherry picked from commit 36f808fa15f85a894c2f6cce9df46d27e8f0f129)
+Signed-off-by: Kevin Wolf <kwolf@redhat.com>
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+---
+ tests/qemu-iotests/232     | 147 +++++++++++++++++++++++++++++++++++++++++++++
+ tests/qemu-iotests/232.out |  59 ++++++++++++++++++
+ tests/qemu-iotests/group   |   1 +
+ 3 files changed, 207 insertions(+)
+ create mode 100755 tests/qemu-iotests/232
+ create mode 100644 tests/qemu-iotests/232.out
+
+diff --git a/tests/qemu-iotests/232 b/tests/qemu-iotests/232
+new file mode 100755
+index 0000000..bc2972d
+--- /dev/null
++++ b/tests/qemu-iotests/232
+@@ -0,0 +1,147 @@
++#!/bin/bash
++#
++# Test for auto-read-only
++#
++# Copyright (C) 2018 Red Hat, Inc.
++#
++# This program is free software; you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation; either version 2 of the License, or
++# (at your option) any later version.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program.  If not, see <http://www.gnu.org/licenses/>.
++#
++
++# creator
++owner=kwolf@redhat.com
++
++seq=`basename $0`
++echo "QA output created by $seq"
++
++here=`pwd`
++status=1	# failure is the default!
++
++_cleanup()
++{
++    _cleanup_test_img
++    rm -f $TEST_IMG.snap
++}
++trap "_cleanup; exit \$status" 0 1 2 3 15
++
++# get standard environment, filters and checks
++. ./common.rc
++. ./common.filter
++
++_supported_fmt generic
++_supported_proto file
++_supported_os Linux
++
++function do_run_qemu()
++{
++    echo Testing: "$@"
++    (
++        if ! test -t 0; then
++            while read cmd; do
++                echo $cmd
++            done
++        fi
++        echo quit
++    ) | $QEMU -nographic -monitor stdio -nodefaults "$@"
++    echo
++}
++
++function run_qemu()
++{
++    do_run_qemu "$@" 2>&1 | _filter_testdir | _filter_qemu | _filter_hmp |
++        _filter_generated_node_ids | _filter_imgfmt
++}
++
++function run_qemu_info_block()
++{
++    echo "info block -n" | run_qemu "$@" | grep -e "(file" -e "QEMU_PROG"
++}
++
++size=128M
++
++_make_test_img $size
++
++echo
++echo "=== -drive with read-write image: read-only/auto-read-only combinations ==="
++echo
++
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=on,auto-read-only=off
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=on,auto-read-only=on
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=on
++echo
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=off,auto-read-only=off
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=off,auto-read-only=on
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=off
++echo
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,auto-read-only=off
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,auto-read-only=on
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none
++
++echo
++echo "=== -drive with read-only image: read-only/auto-read-only combinations ==="
++echo
++
++chmod a-w $TEST_IMG
++
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=on,auto-read-only=off
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=on,auto-read-only=on
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=on
++echo
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=off,auto-read-only=off
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=off,auto-read-only=on
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,read-only=off
++echo
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,auto-read-only=off
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none,auto-read-only=on
++run_qemu_info_block -drive driver=file,file="$TEST_IMG",if=none
++
++echo
++echo "=== -blockdev with read-write image: read-only/auto-read-only combinations ==="
++echo
++
++chmod a+w $TEST_IMG
++
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=on,auto-read-only=off
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=on,auto-read-only=on
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=on
++echo
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=off,auto-read-only=off
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=off,auto-read-only=on
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=off
++echo
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,auto-read-only=off
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,auto-read-only=on
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0
++
++echo
++echo "=== -blockdev with read-only image: read-only/auto-read-only combinations ==="
++echo
++
++chmod a-w $TEST_IMG
++
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=on,auto-read-only=off
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=on,auto-read-only=on
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=on
++echo
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=off,auto-read-only=off
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=off,auto-read-only=on
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,read-only=off
++echo
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,auto-read-only=off
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0,auto-read-only=on
++run_qemu_info_block -blockdev driver=file,filename="$TEST_IMG",node-name=node0
++
++# success, all done
++echo "*** done"
++rm -f $seq.full
++status=0
+diff --git a/tests/qemu-iotests/232.out b/tests/qemu-iotests/232.out
+new file mode 100644
+index 0000000..dcb683a
+--- /dev/null
++++ b/tests/qemu-iotests/232.out
+@@ -0,0 +1,59 @@
++QA output created by 232
++Formatting 'TEST_DIR/t.IMGFMT', fmt=IMGFMT size=134217728
++
++=== -drive with read-write image: read-only/auto-read-only combinations ===
++
++NODE_NAME: TEST_DIR/t.IMGFMT (file, read-only)
++NODE_NAME: TEST_DIR/t.IMGFMT (file, read-only)
++NODE_NAME: TEST_DIR/t.IMGFMT (file, read-only)
++
++NODE_NAME: TEST_DIR/t.IMGFMT (file)
++NODE_NAME: TEST_DIR/t.IMGFMT (file)
++NODE_NAME: TEST_DIR/t.IMGFMT (file)
++
++NODE_NAME: TEST_DIR/t.IMGFMT (file)
++NODE_NAME: TEST_DIR/t.IMGFMT (file)
++NODE_NAME: TEST_DIR/t.IMGFMT (file)
++
++=== -drive with read-only image: read-only/auto-read-only combinations ===
++
++NODE_NAME: TEST_DIR/t.IMGFMT (file, read-only)
++NODE_NAME: TEST_DIR/t.IMGFMT (file, read-only)
++NODE_NAME: TEST_DIR/t.IMGFMT (file, read-only)
++
++QEMU_PROG: -drive driver=file,file=TEST_DIR/t.IMGFMT,if=none,read-only=off,auto-read-only=off: Could not open 'TEST_DIR/t.IMGFMT': Permission denied
++NODE_NAME: TEST_DIR/t.IMGFMT (file, read-only)
++NODE_NAME: TEST_DIR/t.IMGFMT (file, read-only)
++
++QEMU_PROG: -drive driver=file,file=TEST_DIR/t.IMGFMT,if=none,auto-read-only=off: Could not open 'TEST_DIR/t.IMGFMT': Permission denied
++NODE_NAME: TEST_DIR/t.IMGFMT (file, read-only)
++NODE_NAME: TEST_DIR/t.IMGFMT (file, read-only)
++
++=== -blockdev with read-write image: read-only/auto-read-only combinations ===
++
++node0: TEST_DIR/t.IMGFMT (file, read-only)
++node0: TEST_DIR/t.IMGFMT (file, read-only)
++node0: TEST_DIR/t.IMGFMT (file, read-only)
++
++node0: TEST_DIR/t.IMGFMT (file)
++node0: TEST_DIR/t.IMGFMT (file)
++node0: TEST_DIR/t.IMGFMT (file)
++
++node0: TEST_DIR/t.IMGFMT (file)
++node0: TEST_DIR/t.IMGFMT (file)
++node0: TEST_DIR/t.IMGFMT (file)
++
++=== -blockdev with read-only image: read-only/auto-read-only combinations ===
++
++node0: TEST_DIR/t.IMGFMT (file, read-only)
++node0: TEST_DIR/t.IMGFMT (file, read-only)
++node0: TEST_DIR/t.IMGFMT (file, read-only)
++
++QEMU_PROG: -blockdev driver=file,filename=TEST_DIR/t.IMGFMT,node-name=node0,read-only=off,auto-read-only=off: Could not open 'TEST_DIR/t.IMGFMT': Permission denied
++node0: TEST_DIR/t.IMGFMT (file, read-only)
++QEMU_PROG: -blockdev driver=file,filename=TEST_DIR/t.IMGFMT,node-name=node0,read-only=off: Could not open 'TEST_DIR/t.IMGFMT': Permission denied
++
++QEMU_PROG: -blockdev driver=file,filename=TEST_DIR/t.IMGFMT,node-name=node0,auto-read-only=off: Could not open 'TEST_DIR/t.IMGFMT': Permission denied
++node0: TEST_DIR/t.IMGFMT (file, read-only)
++QEMU_PROG: -blockdev driver=file,filename=TEST_DIR/t.IMGFMT,node-name=node0: Could not open 'TEST_DIR/t.IMGFMT': Permission denied
++*** done
+diff --git a/tests/qemu-iotests/group b/tests/qemu-iotests/group
+index b30689e..61c0f9c 100644
+--- a/tests/qemu-iotests/group
++++ b/tests/qemu-iotests/group
+@@ -224,4 +224,5 @@
+ 226 auto quick
+ 229 auto quick
+ 231 auto quick
++232 auto quick
+ 234 auto quick migration
+-- 
+1.8.3.1
+

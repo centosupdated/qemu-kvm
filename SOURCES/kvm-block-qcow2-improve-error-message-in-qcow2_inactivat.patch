@@ -1,0 +1,48 @@
+From 821666d219f5caefa9b94c5fedeb850983616f24 Mon Sep 17 00:00:00 2001
+From: John Snow <jsnow@redhat.com>
+Date: Tue, 20 Nov 2018 18:18:24 +0000
+Subject: [PATCH 30/35] block/qcow2: improve error message in qcow2_inactivate
+
+RH-Author: John Snow <jsnow@redhat.com>
+Message-id: <20181120181828.15132-21-jsnow@redhat.com>
+Patchwork-id: 83070
+O-Subject: [RHEL8/rhel qemu-kvm PATCH 20/24] block/qcow2: improve error message in qcow2_inactivate
+Bugzilla: 1518989
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: Max Reitz <mreitz@redhat.com>
+RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+
+From: Vladimir Sementsov-Ogievskiy <vsementsov@virtuozzo.com>
+
+Signed-off-by: Vladimir Sementsov-Ogievskiy <vsementsov@virtuozzo.com>
+[Maintainer edit -- touched up error message. --js]
+Reviewed-by: John Snow <jsnow@redhat.com>
+Signed-off-by: John Snow <jsnow@redhat.com>
+(cherry picked from commit 132adb682098e9af40a2132ec4feec6850fce8cd)
+Signed-off-by: John Snow <jsnow@redhat.com>
+
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+---
+ block/qcow2.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/block/qcow2.c b/block/qcow2.c
+index 1ea7203..5c5530d 100644
+--- a/block/qcow2.c
++++ b/block/qcow2.c
+@@ -2116,9 +2116,9 @@ static int qcow2_inactivate(BlockDriverState *bs)
+     qcow2_store_persistent_dirty_bitmaps(bs, &local_err);
+     if (local_err != NULL) {
+         result = -EINVAL;
+-        error_report_err(local_err);
+-        error_report("Persistent bitmaps are lost for node '%s'",
+-                     bdrv_get_device_or_node_name(bs));
++        error_reportf_err(local_err, "Lost persistent bitmaps during "
++                          "inactivation of node '%s': ",
++                          bdrv_get_device_or_node_name(bs));
+     }
+ 
+     ret = qcow2_cache_flush(bs, s->l2_table_cache);
+-- 
+1.8.3.1
+
