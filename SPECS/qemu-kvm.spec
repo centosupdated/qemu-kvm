@@ -68,7 +68,7 @@ Obsoletes: %1-rhev
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 2.12.0
-Release: 63%{?dist}
+Release: 64%{?dist}.2
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1318,6 +1318,10 @@ Patch638: kvm-qga-fix-driver-leak-in-guest-get-fsinfo.patch
 Patch639: kvm-slirp-check-data-length-while-emulating-ident-functi.patch
 # For bz#1668162 - CVE-2019-6501 qemu-kvm: QEMU: scsi-generic: possible OOB access while handling inquiry request [rhel-8]
 Patch640: kvm-scsi-generic-avoid-possible-out-of-bounds-access-to-.patch
+# For bz#1693116 - CVE-2018-20815 qemu-kvm: QEMU: device_tree: heap buffer overflow while loading device tree blob [rhel-8.0]
+Patch641: kvm-device_tree-Fix-integer-overflowing-in-load_device_t.patch
+# For bz#1704545 - CVE-2018-12126 virt:rhel/qemu-kvm: hardware: Microarchitectural Store Buffer Data Sampling [rhel-8.0.0.z]
+Patch642: kvm-target-i386-define-md-clear-bit-rhev.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -2208,6 +2212,21 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Fri May 10 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-64.el8.0.0.2
+- Bump release version to fix the versioning problem (zstream release lower than ystream).
+- Resolves: bz#1704545
+  (CVE-2018-12126 virt:rhel/qemu-kvm: hardware: Microarchitectural Store Buffer Data Sampling [rhel-8.0.0.z])
+
+* Fri May 03 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-63.el8.0.0.2
+- kvm-target-i386-define-md-clear-bit-rhev.patch [bz#1704545]
+- Resolves: bz#1704545
+  (CVE-2018-12126 virt:rhel/qemu-kvm: hardware: Microarchitectural Store Buffer Data Sampling [rhel-8.0.0.z])
+
+* Mon Apr 22 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-63.el8_0.1
+- kvm-device_tree-Fix-integer-overflowing-in-load_device_t.patch [bz#1693116]
+- Resolves: bz#1693116
+  (CVE-2018-20815 qemu-kvm: QEMU: device_tree: heap buffer overflow while loading device tree blob [rhel-8.0])
+
 * Tue Feb 26 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-63.el8
 - kvm-scsi-generic-avoid-possible-out-of-bounds-access-to-.patch [bz#1668162]
 - Resolves: bz#1668162
