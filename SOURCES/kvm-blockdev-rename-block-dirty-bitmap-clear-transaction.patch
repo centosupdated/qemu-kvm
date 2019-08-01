@@ -1,0 +1,65 @@
+From d0276297465c2de2c0a47e6f10f2749f17a26343 Mon Sep 17 00:00:00 2001
+From: John Snow <jsnow@redhat.com>
+Date: Tue, 20 Nov 2018 18:18:14 +0000
+Subject: [PATCH 20/35] blockdev: rename block-dirty-bitmap-clear transaction
+ handlers
+
+RH-Author: John Snow <jsnow@redhat.com>
+Message-id: <20181120181828.15132-11-jsnow@redhat.com>
+Patchwork-id: 83065
+O-Subject: [RHEL8/rhel qemu-kvm PATCH 10/24] blockdev: rename block-dirty-bitmap-clear transaction handlers
+Bugzilla: 1518989
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: Max Reitz <mreitz@redhat.com>
+RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+
+From: Vladimir Sementsov-Ogievskiy <vsementsov@virtuozzo.com>
+
+Rename block-dirty-bitmap-clear transaction handlers to reuse them for
+x-block-dirty-bitmap-merge transaction in the following patch.
+
+Signed-off-by: Vladimir Sementsov-Ogievskiy <vsementsov@virtuozzo.com>
+Reviewed-by: John Snow <jsnow@redhat.com>
+(cherry picked from commit 5c4cf8b294ee65c049d6c40f5f6ff7c1befdb3d9)
+Signed-off-by: John Snow <jsnow@redhat.com>
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+---
+ blockdev.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/blockdev.c b/blockdev.c
+index a10fbbd..c4b9ddd 100644
+--- a/blockdev.c
++++ b/blockdev.c
+@@ -2136,7 +2136,7 @@ static void block_dirty_bitmap_clear_prepare(BlkActionState *common,
+     bdrv_clear_dirty_bitmap(state->bitmap, &state->backup);
+ }
+ 
+-static void block_dirty_bitmap_clear_abort(BlkActionState *common)
++static void block_dirty_bitmap_restore(BlkActionState *common)
+ {
+     BlockDirtyBitmapState *state = DO_UPCAST(BlockDirtyBitmapState,
+                                              common, common);
+@@ -2146,7 +2146,7 @@ static void block_dirty_bitmap_clear_abort(BlkActionState *common)
+     }
+ }
+ 
+-static void block_dirty_bitmap_clear_commit(BlkActionState *common)
++static void block_dirty_bitmap_free_backup(BlkActionState *common)
+ {
+     BlockDirtyBitmapState *state = DO_UPCAST(BlockDirtyBitmapState,
+                                              common, common);
+@@ -2280,8 +2280,8 @@ static const BlkActionOps actions[] = {
+     [TRANSACTION_ACTION_KIND_BLOCK_DIRTY_BITMAP_CLEAR] = {
+         .instance_size = sizeof(BlockDirtyBitmapState),
+         .prepare = block_dirty_bitmap_clear_prepare,
+-        .commit = block_dirty_bitmap_clear_commit,
+-        .abort = block_dirty_bitmap_clear_abort,
++        .commit = block_dirty_bitmap_free_backup,
++        .abort = block_dirty_bitmap_restore,
+     },
+     [TRANSACTION_ACTION_KIND_X_BLOCK_DIRTY_BITMAP_ENABLE] = {
+         .instance_size = sizeof(BlockDirtyBitmapState),
+-- 
+1.8.3.1
+

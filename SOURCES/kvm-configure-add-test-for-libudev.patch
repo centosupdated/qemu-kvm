@@ -1,0 +1,98 @@
+From 1adffaf59f8b1a62353a009ac62aef8172514e2c Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>
+Date: Sun, 4 Nov 2018 15:45:26 +0000
+Subject: [PATCH 01/35] configure: add test for libudev
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+RH-Author: Marc-André Lureau <marcandre.lureau@redhat.com>
+Message-id: <20181104154528.19241-2-marcandre.lureau@redhat.com>
+Patchwork-id: 82925
+O-Subject: [RHEL8/rhel qemu-kvm PATCH 1/3] configure: add test for libudev
+Bugzilla: 1636185
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+RH-Acked-by: Markus Armbruster <armbru@redhat.com>
+
+From: Tomáš Golembiovský <tgolembi@redhat.com>
+
+Signed-off-by: Tomáš Golembiovský <tgolembi@redhat.com>
+Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+*make libudev optional to avoid breaking existing build/test environments
+*disable libudev for --static builds
+Signed-off-by: Michael Roth <mdroth@linux.vnet.ibm.com>
+
+BZ: https://bugzilla.redhat.com/show_bug.cgi?id=1636185
+
+(cherry picked from commit 3efac6ebb88e4d099f07fef65178ebaa595ae770)
+
+[ fix conflicts due to extra configure checks for pmem & cross upstream ]
+Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+---
+ configure | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/configure b/configure
+index efd9eb6..0cb2b79 100755
+--- a/configure
++++ b/configure
+@@ -451,6 +451,7 @@ jemalloc="no"
+ replication="yes"
+ vxhs=""
+ libxml2=""
++libudev="no"
+ 
+ supported_cpu="no"
+ supported_os="no"
+@@ -819,6 +820,7 @@ Linux)
+   vhost_vsock="yes"
+   QEMU_INCLUDES="-I\$(SRC_PATH)/linux-headers -I$(pwd)/linux-headers $QEMU_INCLUDES"
+   supported_os="yes"
++  libudev="yes"
+ ;;
+ esac
+ 
+@@ -5440,6 +5442,17 @@ if test "$libnfs" != "no" ; then
+   fi
+ fi
+ 
++##########################################
++# Do we have libudev
++if test "$libudev" != "no" ; then
++  if $pkg_config libudev && test "$static" != "yes"; then
++    libudev="yes"
++    libudev_libs=$($pkg_config --libs libudev)
++  else
++    libudev="no"
++  fi
++fi
++
+ # Now we've finished running tests it's OK to add -Werror to the compiler flags
+ if test "$werror" = "yes"; then
+     QEMU_CFLAGS="-Werror $QEMU_CFLAGS"
+@@ -5858,6 +5871,7 @@ echo "avx2 optimization $avx2_opt"
+ echo "replication support $replication"
+ echo "VxHS block device $vxhs"
+ echo "capstone          $capstone"
++echo "libudev           $libudev"
+ 
+ if test "$sdl_too_old" = "yes"; then
+ echo "-> Your SDL version is too old - please upgrade to have SDL support"
+@@ -6684,6 +6698,11 @@ if test "$gcov" = "yes" ; then
+   echo "GCOV=$gcov_tool" >> $config_host_mak
+ fi
+ 
++if test "$libudev" != "no"; then
++    echo "CONFIG_LIBUDEV=y" >> $config_host_mak
++    echo "LIBUDEV_LIBS=$libudev_libs" >> $config_host_mak
++fi
++
+ # use included Linux headers
+ if test "$linux" = "yes" ; then
+   mkdir -p linux-headers
+-- 
+1.8.3.1
+
