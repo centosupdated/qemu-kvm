@@ -68,7 +68,7 @@ Obsoletes: %1-rhev
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 2.12.0
-Release: 64%{?dist}.2
+Release: 65%{?dist}.5
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1322,6 +1322,48 @@ Patch640: kvm-scsi-generic-avoid-possible-out-of-bounds-access-to-.patch
 Patch641: kvm-device_tree-Fix-integer-overflowing-in-load_device_t.patch
 # For bz#1704545 - CVE-2018-12126 virt:rhel/qemu-kvm: hardware: Microarchitectural Store Buffer Data Sampling [rhel-8.0.0.z]
 Patch642: kvm-target-i386-define-md-clear-bit-rhev.patch
+# For bz#1732324 - CVE-2019-6778 qemu-kvm: QEMU: slirp: heap buffer overflow in tcp_emu()  [rhel-8.0.0.z]
+Patch643: kvm-slirp-check-sscanf-result-when-emulating-ident.patch
+# For bz#1732324 - CVE-2019-6778 qemu-kvm: QEMU: slirp: heap buffer overflow in tcp_emu()  [rhel-8.0.0.z]
+Patch644: kvm-slirp-fix-big-little-endian-conversion-in-ident-prot.patch
+# For bz#1732324 - CVE-2019-6778 qemu-kvm: QEMU: slirp: heap buffer overflow in tcp_emu()  [rhel-8.0.0.z]
+Patch645: kvm-slirp-ensure-there-is-enough-space-in-mbuf-to-null-t.patch
+# For bz#1732324 - CVE-2019-6778 qemu-kvm: QEMU: slirp: heap buffer overflow in tcp_emu()  [rhel-8.0.0.z]
+Patch646: kvm-slirp-don-t-manipulate-so_rcv-in-tcp_emu.patch
+# For bz#1718992 - qemu-kvm core dumped after hotplug the deleted disk with iothread parameter [rhel-8.0.0.z]
+Patch647: kvm-virtio-scsi-Move-BlockBackend-back-to-the-main-AioCo.patch
+# For bz#1718992 - qemu-kvm core dumped after hotplug the deleted disk with iothread parameter [rhel-8.0.0.z]
+Patch648: kvm-scsi-disk-Acquire-the-AioContext-in-scsi_-_realize.patch
+# For bz#1718992 - qemu-kvm core dumped after hotplug the deleted disk with iothread parameter [rhel-8.0.0.z]
+Patch649: kvm-virtio-scsi-Forbid-devices-with-different-iothreads-.patch
+# For bz#1719228 - Detached device when trying to upgrade USB device firmware when in doing USB Passthrough via QEMU [rhel-8.0.0.z]
+Patch650: kvm-Introduce-new-no_guest_reset-parameter-for-usb-host-.patch
+# For bz#1719228 - Detached device when trying to upgrade USB device firmware when in doing USB Passthrough via QEMU [rhel-8.0.0.z]
+Patch651: kvm-usb-call-reset-handler-before-updating-state.patch
+# For bz#1719228 - Detached device when trying to upgrade USB device firmware when in doing USB Passthrough via QEMU [rhel-8.0.0.z]
+Patch652: kvm-usb-host-skip-reset-for-untouched-devices.patch
+# For bz#1719228 - Detached device when trying to upgrade USB device firmware when in doing USB Passthrough via QEMU [rhel-8.0.0.z]
+Patch653: kvm-usb-host-avoid-libusb_set_configuration-calls.patch
+# For bz#1734750 - CVE-2019-14378 qemu-kvm: QEMU: slirp: heap buffer overflow during packet reassembly [rhel-8.0.0.z]
+Patch654: kvm-Fix-heap-overflow-in-ip_reass-on-big-packet-input.patch
+# For bz#1718235 - [Intel 8.1 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM - qemu-kvm [rhel-8.0.0.z]
+Patch655: kvm-i386-Add-new-MSR-indices-for-IA32_PRED_CMD-and-IA32_.patch
+# For bz#1718235 - [Intel 8.1 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM - qemu-kvm [rhel-8.0.0.z]
+Patch656: kvm-i386-Add-CPUID-bit-and-feature-words-for-IA32_ARCH_C.patch
+# For bz#1718235 - [Intel 8.1 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM - qemu-kvm [rhel-8.0.0.z]
+Patch657: kvm-x86-Data-structure-changes-to-support-MSR-based-feat.patch
+# For bz#1718235 - [Intel 8.1 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM - qemu-kvm [rhel-8.0.0.z]
+Patch658: kvm-x86-define-a-new-MSR-based-feature-word-FEATURE_WORD.patch
+# For bz#1718235 - [Intel 8.1 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM - qemu-kvm [rhel-8.0.0.z]
+Patch659: kvm-Add-support-to-KVM_GET_MSR_FEATURE_INDEX_LIST-an.patch
+# For bz#1718235 - [Intel 8.1 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM - qemu-kvm [rhel-8.0.0.z]
+Patch660: kvm-Use-KVM_GET_MSR_INDEX_LIST-for-MSR_IA32_ARCH_CAP.patch
+# For bz#1718235 - [Intel 8.1 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM - qemu-kvm [rhel-8.0.0.z]
+Patch661: kvm-i386-kvm-Disable-arch_capabilities-if-MSR-can-t-be-s.patch
+# For bz#1718235 - [Intel 8.1 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM - qemu-kvm [rhel-8.0.0.z]
+Patch662: kvm-i386-Make-arch_capabilities-migratable.patch
+# For bz#1718235 - [Intel 8.1 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM - qemu-kvm [rhel-8.0.0.z]
+Patch663: kvm-target-i386-add-MDS-NO-feature.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -2212,6 +2254,48 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Wed Aug 28 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-65.el8_0_0.5
+- kvm-i386-Add-new-MSR-indices-for-IA32_PRED_CMD-and-IA32_.patch [bz#1718235]
+- kvm-i386-Add-CPUID-bit-and-feature-words-for-IA32_ARCH_C.patch [bz#1718235]
+- kvm-x86-Data-structure-changes-to-support-MSR-based-feat.patch [bz#1718235]
+- kvm-x86-define-a-new-MSR-based-feature-word-FEATURE_WORD.patch [bz#1718235]
+- kvm-Add-support-to-KVM_GET_MSR_FEATURE_INDEX_LIST-an.patch [bz#1718235]
+- kvm-Use-KVM_GET_MSR_INDEX_LIST-for-MSR_IA32_ARCH_CAP.patch [bz#1718235]
+- kvm-i386-kvm-Disable-arch_capabilities-if-MSR-can-t-be-s.patch [bz#1718235]
+- kvm-i386-Make-arch_capabilities-migratable.patch [bz#1718235]
+- kvm-target-i386-add-MDS-NO-feature.patch [bz#1718235]
+- Resolves: bz#1718235
+  ([Intel 8.1 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM - qemu-kvm [rhel-8.0.0.z])
+
+* Mon Aug 26 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-65.el8_0_0.4
+- kvm-Introduce-new-no_guest_reset-parameter-for-usb-host-.patch [bz#1719228]
+- kvm-usb-call-reset-handler-before-updating-state.patch [bz#1719228]
+- kvm-usb-host-skip-reset-for-untouched-devices.patch [bz#1719228]
+- kvm-usb-host-avoid-libusb_set_configuration-calls.patch [bz#1719228]
+- kvm-Fix-heap-overflow-in-ip_reass-on-big-packet-input.patch [bz#1734750]
+- Resolves: bz#1719228
+  (Detached device when trying to upgrade USB device firmware when in doing USB Passthrough via QEMU [rhel-8.0.0.z])
+- Resolves: bz#1734750
+  (CVE-2019-14378 qemu-kvm: QEMU: slirp: heap buffer overflow during packet reassembly [rhel-8.0.0.z])
+
+* Wed Jul 24 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-65.el8_0_0.3
+- kvm-slirp-check-sscanf-result-when-emulating-ident.patch [bz#1732324]
+- kvm-slirp-fix-big-little-endian-conversion-in-ident-prot.patch [bz#1732324]
+- kvm-slirp-ensure-there-is-enough-space-in-mbuf-to-null-t.patch [bz#1732324]
+- kvm-slirp-don-t-manipulate-so_rcv-in-tcp_emu.patch [bz#1732324]
+- kvm-virtio-scsi-Move-BlockBackend-back-to-the-main-AioCo.patch [bz#1718992]
+- kvm-scsi-disk-Acquire-the-AioContext-in-scsi_-_realize.patch [bz#1718992]
+- kvm-virtio-scsi-Forbid-devices-with-different-iothreads-.patch [bz#1718992]
+- Resolves: bz#1718992
+  (qemu-kvm core dumped after hotplug the deleted disk with iothread parameter [rhel-8.0.0.z])
+- Resolves: bz#1732324
+  (CVE-2019-6778 qemu-kvm: QEMU: slirp: heap buffer overflow in tcp_emu()  [rhel-8.0.0.z])
+
+* Sun Jun 30 2019 Danilo de Paula <ddepaula@redhat.com> - 15:2.12.0-65.2
+- Rebuild all virt packages to fix RHEL's upgrade path
+- Resolves: rhbz#1696354
+  (Ensure modular RPM upgrade path [ZStream Clone] [rhel-8.0.0.z])
+
 * Fri May 10 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-64.el8.0.0.2
 - Bump release version to fix the versioning problem (zstream release lower than ystream).
 - Resolves: bz#1704545
