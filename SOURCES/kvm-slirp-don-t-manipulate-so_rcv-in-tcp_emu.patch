@@ -1,19 +1,19 @@
-From a89949eb46b41533234c4dea0e5a011bc2e583ea Mon Sep 17 00:00:00 2001
+From e63645b8e4335e71721defc01db16db7cebe09b8 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@redhat.com>
-Date: Mon, 8 Jul 2019 15:50:31 +0100
-Subject: [PATCH 4/7] slirp: don't manipulate so_rcv in tcp_emu()
+Date: Wed, 24 Jul 2019 15:53:37 +0100
+Subject: [PATCH 12/14] slirp: don't manipulate so_rcv in tcp_emu()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Philippe Mathieu-Daudé <philmd@redhat.com>
-Message-id: <20190708155031.7778-5-philmd@redhat.com>
-Patchwork-id: 89428
-O-Subject: [RHEL-8.0.0 qemu-kvm PATCH 4/4] slirp: don't manipulate so_rcv in tcp_emu()
-Bugzilla: 1732324
+Message-id: <20190724155337.25303-5-philmd@redhat.com>
+Patchwork-id: 89676
+O-Subject: [RHEL-8.1.0 qemu-kvm PATCH v2 4/4] slirp: don't manipulate so_rcv in tcp_emu()
+Bugzilla: 1727642
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
+RH-Acked-by: Thomas Huth <thuth@redhat.com>
 
 From: Marc-André Lureau <marcandre.lureau@redhat.com>
 

@@ -1,17 +1,17 @@
-From e5f76077a47460bcba0bdfc1d70c7b79f84d18b7 Mon Sep 17 00:00:00 2001
+From 5765ff204771d519ec6c109a8f6b15871251dff0 Mon Sep 17 00:00:00 2001
 From: "plai@redhat.com" <plai@redhat.com>
-Date: Tue, 20 Aug 2019 00:24:33 +0100
-Subject: [PATCH 2/9] i386: Add CPUID bit and feature words for
+Date: Wed, 3 Apr 2019 15:54:26 +0100
+Subject: [PATCH 02/10] i386: Add CPUID bit and feature words for
  IA32_ARCH_CAPABILITIES MSR
 
 RH-Author: plai@redhat.com
-Message-id: <1566260680-20995-3-git-send-email-plai@redhat.com>
-Patchwork-id: 90066
-O-Subject: [RHEL8.0 qemu-kvm PATCH v3 2/9] i386: Add CPUID bit and feature words for IA32_ARCH_CAPABILITIES MSR
-Bugzilla: 1718235
+Message-id: <1554306874-28796-3-git-send-email-plai@redhat.com>
+Patchwork-id: 85386
+O-Subject: [RHEL8.1 qemu-kvm PATCH resend 02/10] i386: Add CPUID bit and feature words for IA32_ARCH_CAPABILITIES MSR
+Bugzilla: 1561761
 RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
-RH-Acked-by: John Snow <jsnow@redhat.com>
 RH-Acked-by: Igor Mammedov <imammedo@redhat.com>
+RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
 
 From: Robert Hoo <robert.hu@linux.intel.com>
 

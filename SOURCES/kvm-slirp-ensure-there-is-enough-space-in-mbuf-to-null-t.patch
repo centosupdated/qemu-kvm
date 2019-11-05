@@ -1,20 +1,20 @@
-From 3bcddec301bcc3c251b4aab0446427de5fe35c57 Mon Sep 17 00:00:00 2001
+From ad30988fde29143951447e7f973918eaa09c448c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@redhat.com>
-Date: Mon, 8 Jul 2019 15:50:30 +0100
-Subject: [PATCH 3/7] slirp: ensure there is enough space in mbuf to
+Date: Wed, 24 Jul 2019 15:53:36 +0100
+Subject: [PATCH 11/14] slirp: ensure there is enough space in mbuf to
  null-terminate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Philippe Mathieu-Daudé <philmd@redhat.com>
-Message-id: <20190708155031.7778-4-philmd@redhat.com>
-Patchwork-id: 89430
-O-Subject: [RHEL-8.0.0 qemu-kvm PATCH 3/4] slirp: ensure there is enough space in mbuf to null-terminate
-Bugzilla: 1732324
+Message-id: <20190724155337.25303-4-philmd@redhat.com>
+Patchwork-id: 89678
+O-Subject: [RHEL-8.1.0 qemu-kvm PATCH v2 3/4] slirp: ensure there is enough space in mbuf to null-terminate
+Bugzilla: 1727642
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
+RH-Acked-by: Thomas Huth <thuth@redhat.com>
 
 From: Marc-André Lureau <marcandre.lureau@redhat.com>
 
@@ -26,8 +26,11 @@ Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 
 (cherry picked from libslirp commit
 306fef58b54d793ba4b259728c21322765bda917)
+
 [ MA - backported with style conflicts fixes ]
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+(cherry picked from commit e80c12dfdbde349dcd225771a4801b47be0b3b5f)
 Signed-off-by: Philippe Mathieu-Daudé <philmd@redhat.com>
 
 Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>

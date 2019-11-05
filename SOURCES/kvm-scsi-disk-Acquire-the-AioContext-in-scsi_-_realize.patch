@@ -1,13 +1,13 @@
-From e0999eaacc6e74f5e56f51fcf3b3d7aeca7d3b04 Mon Sep 17 00:00:00 2001
+From f211540f531d850eb336154469d936b87398d877 Mon Sep 17 00:00:00 2001
 From: Markus Armbruster <armbru@redhat.com>
 Date: Thu, 6 Jun 2019 19:15:23 +0100
-Subject: [PATCH 6/7] scsi-disk: Acquire the AioContext in scsi_*_realize()
+Subject: [PATCH 6/8] scsi-disk: Acquire the AioContext in scsi_*_realize()
 
 RH-Author: Markus Armbruster <armbru@redhat.com>
 Message-id: <20190606191524.30797-3-armbru@redhat.com>
 Patchwork-id: 88605
 O-Subject: [RHEL-8.1.0 qemu-kvm PATCH 2/3] scsi-disk: Acquire the AioContext in scsi_*_realize()
-Bugzilla: 1718992
+Bugzilla: 1673396 1673401
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>

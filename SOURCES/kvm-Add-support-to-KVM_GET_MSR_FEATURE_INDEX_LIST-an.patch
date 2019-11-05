@@ -1,17 +1,17 @@
-From 792618b0b553323919ae9b8067bc13c9e0222526 Mon Sep 17 00:00:00 2001
+From 90b8d9d17a9c252427df71fbe5bd76f897529e71 Mon Sep 17 00:00:00 2001
 From: "plai@redhat.com" <plai@redhat.com>
-Date: Tue, 20 Aug 2019 00:24:36 +0100
-Subject: [PATCH 5/9] kvm: Add support to KVM_GET_MSR_FEATURE_INDEX_LIST and
+Date: Wed, 3 Apr 2019 15:54:30 +0100
+Subject: [PATCH 06/10] kvm: Add support to KVM_GET_MSR_FEATURE_INDEX_LIST and
  KVM_GET_MSRS system ioctl
 
 RH-Author: plai@redhat.com
-Message-id: <1566260680-20995-6-git-send-email-plai@redhat.com>
-Patchwork-id: 90070
-O-Subject: [RHEL8.0 qemu-kvm PATCH v3 5/9] kvm: Add support to KVM_GET_MSR_FEATURE_INDEX_LIST and KVM_GET_MSRS system ioctl
-Bugzilla: 1718235
+Message-id: <1554306874-28796-7-git-send-email-plai@redhat.com>
+Patchwork-id: 85384
+O-Subject: [RHEL8.1 qemu-kvm PATCH resend 06/10] kvm: Add support to KVM_GET_MSR_FEATURE_INDEX_LIST and KVM_GET_MSRS system ioctl
+Bugzilla: 1561761
 RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
-RH-Acked-by: John Snow <jsnow@redhat.com>
 RH-Acked-by: Igor Mammedov <imammedo@redhat.com>
+RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
 
 From: Robert Hoo <robert.hu@linux.intel.com>
 
@@ -44,7 +44,7 @@ index 23669c4..3d8f294 100644
  void kvm_set_sigmask_len(KVMState *s, unsigned int sigmask_len);
  
 diff --git a/target/i386/kvm.c b/target/i386/kvm.c
-index 187ee19..d2cb91e 100644
+index 702e3bf..096ed24 100644
 --- a/target/i386/kvm.c
 +++ b/target/i386/kvm.c
 @@ -106,6 +106,7 @@ static int has_pit_state2;

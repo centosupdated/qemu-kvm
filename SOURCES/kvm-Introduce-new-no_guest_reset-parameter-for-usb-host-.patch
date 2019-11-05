@@ -1,14 +1,14 @@
-From b52bdeda7653879d007bbd2ee776ec5201d0c786 Mon Sep 17 00:00:00 2001
+From 7efd1d899d2478ad9fffcf0584907f38cd6d20ff Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
 Date: Tue, 4 Jun 2019 05:12:43 +0100
-Subject: [PATCH 1/5] Introduce new "no_guest_reset" parameter for usb-host
+Subject: [PATCH 1/8] Introduce new "no_guest_reset" parameter for usb-host
  device
 
 RH-Author: Gerd Hoffmann <kraxel@redhat.com>
 Message-id: <20190604051246.11374-2-kraxel@redhat.com>
 Patchwork-id: 88470
 O-Subject: [RHEL-8.1.0 qemu-kvm PATCH 1/4] Introduce new "no_guest_reset" parameter for usb-host device
-Bugzilla: 1719228
+Bugzilla: 1713677
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 RH-Acked-by: Max Reitz <mreitz@redhat.com>
 RH-Acked-by: Danilo de Paula <ddepaula@redhat.com>

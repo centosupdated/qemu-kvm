@@ -1,7 +1,7 @@
-From e356fafe02c3ce32bad9b8d96ae9cfd6fcbb40a9 Mon Sep 17 00:00:00 2001
+From 486e74dd9b8515f478698fee494086b339015d51 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@redhat.com>
 Date: Wed, 31 Jul 2019 18:45:29 +0100
-Subject: [PATCH 5/5] Fix heap overflow in ip_reass on big packet input
+Subject: [PATCH 14/14] Fix heap overflow in ip_reass on big packet input
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -10,7 +10,7 @@ RH-Author: Philippe Mathieu-Daudé <philmd@redhat.com>
 Message-id: <20190731184529.21905-2-philmd@redhat.com>
 Patchwork-id: 89820
 O-Subject: [RHEL-8.1.0 qemu-kvm PATCH 1/1] Fix heap overflow in ip_reass on big packet input
-Bugzilla: 1734750
+Bugzilla: 1734751
 RH-Acked-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Thomas Huth <thuth@redhat.com>

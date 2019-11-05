@@ -1,4 +1,4 @@
-From 1767f904c44076c1b049eb540c6b565aac787bc3 Mon Sep 17 00:00:00 2001
+From c324a911deb04d1796a7e7734650579d381ab4ef Mon Sep 17 00:00:00 2001
 From: Sergio Lopez Pascual <slp@redhat.com>
 Date: Mon, 15 Apr 2019 11:38:00 +0100
 Subject: [PATCH] device_tree: Fix integer overflowing in load_device_tree()

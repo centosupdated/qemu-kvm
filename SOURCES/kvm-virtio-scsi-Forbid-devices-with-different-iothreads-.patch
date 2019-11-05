@@ -1,14 +1,14 @@
-From 98d938374f47c7473366706aa5f5754d9b752eea Mon Sep 17 00:00:00 2001
+From aff6f71a4e88ccec03f8451d9d9605589dddc6a2 Mon Sep 17 00:00:00 2001
 From: Markus Armbruster <armbru@redhat.com>
 Date: Thu, 6 Jun 2019 19:15:24 +0100
-Subject: [PATCH 7/7] virtio-scsi: Forbid devices with different iothreads
+Subject: [PATCH 7/8] virtio-scsi: Forbid devices with different iothreads
  sharing a blockdev
 
 RH-Author: Markus Armbruster <armbru@redhat.com>
 Message-id: <20190606191524.30797-4-armbru@redhat.com>
 Patchwork-id: 88608
 O-Subject: [RHEL-8.1.0 qemu-kvm PATCH 3/3] virtio-scsi: Forbid devices with different iothreads sharing a blockdev
-Bugzilla: 1718992
+Bugzilla: 1673396 1673401
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Kevin Wolf <kwolf@redhat.com>

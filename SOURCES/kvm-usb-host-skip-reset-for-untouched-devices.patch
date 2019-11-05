@@ -1,7 +1,7 @@
-From e1ceffd58a4fc842c2a31c977c24e3ac0ced42a5 Mon Sep 17 00:00:00 2001
+From 874e4b3556ad42ff5b93b44305186be68fefce99 Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
 Date: Tue, 4 Jun 2019 05:12:45 +0100
-Subject: [PATCH 3/5] usb-host: skip reset for untouched devices
+Subject: [PATCH 3/8] usb-host: skip reset for untouched devices
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -10,7 +10,7 @@ RH-Author: Gerd Hoffmann <kraxel@redhat.com>
 Message-id: <20190604051246.11374-4-kraxel@redhat.com>
 Patchwork-id: 88474
 O-Subject: [RHEL-8.1.0 qemu-kvm PATCH 3/4] usb-host: skip reset for untouched devices
-Bugzilla: 1719228
+Bugzilla: 1713677
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 RH-Acked-by: Philippe Mathieu-Daudé <philmd@redhat.com>
 RH-Acked-by: Max Reitz <mreitz@redhat.com>
