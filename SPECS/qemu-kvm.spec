@@ -13,7 +13,7 @@
     %global have_usbredir 0
 %endif
 
-%ifnarch s390x %{arm}
+%ifnarch s390x
     %global have_librdma 1
 %else
     %global have_librdma 0
@@ -47,10 +47,6 @@
     %global kvm_target    aarch64
     %global have_fdt     1
 %endif
-%ifarch %{arm}
-    %global kvm_target    arm
-    %global have_fdt     1
-%endif
 
 #Versions of various parts:
 
@@ -71,13 +67,13 @@ Obsoletes: %1-rhev
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 2.12.0
-Release: 88%{?dist}
+Release: 88%{?dist}.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
 Group: Development/Tools
 URL: http://www.qemu.org/
-ExclusiveArch: x86_64 %{power64} aarch64 s390x %{arm}
+ExclusiveArch: x86_64 %{power64} aarch64 s390x
 
 
 Source0: http://wiki.qemu.org/download/qemu-2.12.0.tar.xz
@@ -108,7 +104,6 @@ Source35: udev-kvm-check.c
 Source36: README.tests
 
 
-Source9999: kvm-arm-fixes.patch
 
 Patch0001: 0001-Initial-redhat-build.patch
 Patch0002: 0002-Enable-disable-devices-for-RHEL-7.patch
@@ -1686,6 +1681,8 @@ Patch820: kvm-iotests-Filter-175-s-allocation-information.patch
 Patch821: kvm-block-posix-Always-allocate-the-first-block.patch
 # For bz#1738839 - I/O error when virtio-blk disk is backed by a raw image on 4k disk
 Patch822: kvm-iotests-Test-allocate_first_block-with-O_DIRECT.patch
+# For bz#1764829 - RHEL8.1 Snapshot3 - Passthrough PCI card goes into error state if used in domain (kvm) [rhel-8.1.0.z]
+Patch823: kvm-s390-PCI-fix-IOMMU-region-init.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -1759,7 +1756,7 @@ BuildRequires: cpp
 # For compressed guest memory dumps
 BuildRequires: lzo-devel snappy-devel
 # For NUMA memory binding
-%ifnarch s390x %{arm}
+%ifnarch s390x
 BuildRequires: numactl-devel
 %endif
 BuildRequires: libgcrypt-devel
@@ -1818,7 +1815,7 @@ Requires: edk2-ovmf
 Requires: edk2-aarch64
 %endif
 
-%ifnarch aarch64 s390x %{arm}
+%ifnarch aarch64 s390x
 Requires: seavgabios-bin >= 1.10.2-1
 Requires: ipxe-roms-qemu >= 20170123-1
 %endif
@@ -1967,10 +1964,6 @@ the Secure Shell (SSH) protocol.
 %setup -q -n qemu-%{version}
 %autopatch -p1
 
-%ifarch %{arm}
-patch -p1 < %{SOURCE9999}
-%endif
-
 %build
 %global buildarch %{kvm_target}-softmmu
 
@@ -2007,7 +2000,7 @@ buildldflags="VL_LDFLAGS=-Wl,--build-id"
   --disable-glusterfs \
 %endif
   --enable-guest-agent \
-%ifnarch s390x %{arm}
+%ifnarch s390x
   --enable-numa \
 %else
   --disable-numa \
@@ -2340,7 +2333,7 @@ pxe_link() {
     ln -s ../ipxe.efi/$2.rom %{buildroot}%{_datadir}/%{name}/efi-$1.rom
 }
 
-%ifnarch aarch64 s390x %{arm}
+%ifnarch aarch64 s390x
 pxe_link e1000 8086100e
 pxe_link ne2k_pci 10ec8029
 pxe_link pcnet 10222000
@@ -2353,7 +2346,7 @@ rom_link() {
     ln -s $1 %{buildroot}%{_datadir}/%{name}/$2
 }
 
-%ifnarch aarch64 s390x %{arm}
+%ifnarch aarch64 s390x
   rom_link ../seavgabios/vgabios-isavga.bin vgabios.bin
   rom_link ../seavgabios/vgabios-cirrus.bin vgabios-cirrus.bin
   rom_link ../seavgabios/vgabios-qxl.bin vgabios-qxl.bin
@@ -2391,9 +2384,7 @@ find $RPM_BUILD_ROOT -name '*.la' -or -name '*.a' | xargs rm -f
 chmod +x $RPM_BUILD_ROOT%{_libdir}/qemu-kvm/block-*.so
 
 %check
-%ifnarch %{arm}
 export DIFF=diff; make check V=1
-%endif
 
 %post -n qemu-kvm-core
 # load kvm modules now, so we can make sure no reboot is needed.
@@ -2505,7 +2496,7 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
     %{_datadir}/%{name}/s390-ccw.img
     %{_datadir}/%{name}/s390-netboot.img
 %endif
-%ifnarch aarch64 s390x %{arm}
+%ifnarch aarch64 s390x
     %{_datadir}/%{name}/vgabios.bin
     %{_datadir}/%{name}/vgabios-cirrus.bin
     %{_datadir}/%{name}/vgabios-qxl.bin
@@ -2578,6 +2569,11 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Mon Dec 02 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-88.el8_1_0.1
+- kvm-s390-PCI-fix-IOMMU-region-init.patch [bz#1764829]
+- Resolves: bz#1764829
+  (RHEL8.1 Snapshot3 - Passthrough PCI card goes into error state if used in domain (kvm) [rhel-8.1.0.z])
+
 * Fri Sep 13 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-88.el8
 - Revert fix for bz#1749724 - this got delayed to 8.2
   (CVE-2019-15890 qemu-kvm: QEMU: Slirp: use-after-free during packet reassembly [rhel-8])
