@@ -1,0 +1,75 @@
+From 8f7ed484aec956d81684bc2795d3da6969b20727 Mon Sep 17 00:00:00 2001
+From: Paolo Bonzini <pbonzini@redhat.com>
+Date: Mon, 22 Jul 2019 18:22:14 +0100
+Subject: [PATCH 33/39] vmstate: Add support for kernel integer types
+
+RH-Author: Paolo Bonzini <pbonzini@redhat.com>
+Message-id: <20190722182220.19374-13-pbonzini@redhat.com>
+Patchwork-id: 89630
+O-Subject: [RHEL-8.1.0 PATCH qemu-kvm v3 12/18] vmstate: Add support for kernel integer types
+Bugzilla: 1689269
+RH-Acked-by: Peter Xu <zhexu@redhat.com>
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
+
+From: Liran Alon <liran.alon@oracle.com>
+
+Reviewed-by: Nikita Leshenko <nikita.leshchenko@oracle.com>
+Reviewed-by: Maran Wilson <maran.wilson@oracle.com>
+Signed-off-by: Liran Alon <liran.alon@oracle.com>
+Reviewed-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
+Message-Id: <20190619162140.133674-8-liran.alon@oracle.com>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+(cherry picked from commit 6cfd7639329062797c04ec79adb1023a8ba2fcb4)
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+---
+ include/migration/vmstate.h | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/include/migration/vmstate.h b/include/migration/vmstate.h
+index df463fd..380a0fd 100644
+--- a/include/migration/vmstate.h
++++ b/include/migration/vmstate.h
+@@ -755,6 +755,19 @@ extern const VMStateInfo vmstate_info_qtailq;
+ #define VMSTATE_UINT64_V(_f, _s, _v)                                  \
+     VMSTATE_SINGLE(_f, _s, _v, vmstate_info_uint64, uint64_t)
+ 
++#ifdef CONFIG_LINUX
++
++#define VMSTATE_U8_V(_f, _s, _v)                                   \
++    VMSTATE_SINGLE(_f, _s, _v, vmstate_info_uint8, __u8)
++#define VMSTATE_U16_V(_f, _s, _v)                                  \
++    VMSTATE_SINGLE(_f, _s, _v, vmstate_info_uint16, __u16)
++#define VMSTATE_U32_V(_f, _s, _v)                                  \
++    VMSTATE_SINGLE(_f, _s, _v, vmstate_info_uint32, __u32)
++#define VMSTATE_U64_V(_f, _s, _v)                                  \
++    VMSTATE_SINGLE(_f, _s, _v, vmstate_info_uint64, __u64)
++
++#endif
++
+ #define VMSTATE_BOOL(_f, _s)                                          \
+     VMSTATE_BOOL_V(_f, _s, 0)
+ 
+@@ -776,6 +789,19 @@ extern const VMStateInfo vmstate_info_qtailq;
+ #define VMSTATE_UINT64(_f, _s)                                        \
+     VMSTATE_UINT64_V(_f, _s, 0)
+ 
++#ifdef CONFIG_LINUX
++
++#define VMSTATE_U8(_f, _s)                                         \
++    VMSTATE_U8_V(_f, _s, 0)
++#define VMSTATE_U16(_f, _s)                                        \
++    VMSTATE_U16_V(_f, _s, 0)
++#define VMSTATE_U32(_f, _s)                                        \
++    VMSTATE_U32_V(_f, _s, 0)
++#define VMSTATE_U64(_f, _s)                                        \
++    VMSTATE_U64_V(_f, _s, 0)
++
++#endif
++
+ #define VMSTATE_UINT8_EQUAL(_f, _s, _err_hint)                        \
+     VMSTATE_SINGLE_FULL(_f, _s, 0, 0,                                 \
+                         vmstate_info_uint8_equal, uint8_t, _err_hint)
+-- 
+1.8.3.1
+

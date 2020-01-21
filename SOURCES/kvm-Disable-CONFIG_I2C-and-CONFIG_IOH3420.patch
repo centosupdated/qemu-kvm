@@ -1,0 +1,44 @@
+From 23400c3067fab729fd0584e16f6fa84e1bb3c4f8 Mon Sep 17 00:00:00 2001
+From: Auger Eric <eric.auger@redhat.com>
+Date: Fri, 20 Sep 2019 17:25:08 +0100
+Subject: [PATCH 02/21] Disable CONFIG_I2C and CONFIG_IOH3420
+
+RH-Author: Auger Eric <eric.auger@redhat.com>
+Message-id: <20190920172508.16323-1-eric.auger@redhat.com>
+Patchwork-id: 90825
+O-Subject: [RHEL-8.2.0 qemu-kvm PATCH] Disable CONFIG_I2C and CONFIG_IOH3420
+Bugzilla: 1693140
+RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
+RH-Acked-by: Thomas Huth <thuth@redhat.com>
+RH-Acked-by: Andrew Jones <drjones@redhat.com>
+
+BZ: https://bugzilla.redhat.com/show_bug.cgi?id=1693140
+Branch: rhel-8.2.0
+Upstream: Downstream only
+Brew: https://brewweb.engineering.redhat.com/brew/taskinfo?taskID=23613661
+
+Remove the I2C config which is of no use on aarch64. Also remove the
+IOH3420 to be consistent with AV content (See BZ 1627283).
+
+Signed-off-by: Eric Auger <eric.auger@redhat.com>
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+---
+ default-configs/aarch64-softmmu.mak | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/default-configs/aarch64-softmmu.mak b/default-configs/aarch64-softmmu.mak
+index 860140e..d718243 100644
+--- a/default-configs/aarch64-softmmu.mak
++++ b/default-configs/aarch64-softmmu.mak
+@@ -23,8 +23,6 @@ CONFIG_GPIO_KEY=y
+ CONFIG_ARM_V7M=y
+ CONFIG_PCIE_PORT=y
+ CONFIG_XIO3130=y
+-CONFIG_IOH3420=y
+ CONFIG_USB_XHCI=y
+ CONFIG_USB=y
+-CONFIG_I2C=y
+ CONFIG_FW_CFG_DMA=y
+-- 
+1.8.3.1
+
