@@ -67,7 +67,7 @@ Obsoletes: %1-rhev
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 2.12.0
-Release: 88%{?dist}.1
+Release: 88%{?dist}.2
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1683,6 +1683,10 @@ Patch821: kvm-block-posix-Always-allocate-the-first-block.patch
 Patch822: kvm-iotests-Test-allocate_first_block-with-O_DIRECT.patch
 # For bz#1764829 - RHEL8.1 Snapshot3 - Passthrough PCI card goes into error state if used in domain (kvm) [rhel-8.1.0.z]
 Patch823: kvm-s390-PCI-fix-IOMMU-region-init.patch
+# For bz#1771970 - CVE-2019-11135 virt:rhel/qemu-kvm: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-8.1.0.z]
+Patch824: kvm-target-i386-Export-TAA_NO-bit-to-guests.patch
+# For bz#1771970 - CVE-2019-11135 virt:rhel/qemu-kvm: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-8.1.0.z]
+Patch825: kvm-target-i386-add-support-for-MSR_IA32_TSX_CTRL.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -2569,6 +2573,12 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Tue Dec 10 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-88.el8_1_0.2
+- kvm-target-i386-Export-TAA_NO-bit-to-guests.patch [bz#1771970]
+- kvm-target-i386-add-support-for-MSR_IA32_TSX_CTRL.patch [bz#1771970]
+- Resolves: bz#1771970
+  (CVE-2019-11135 virt:rhel/qemu-kvm: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-8.1.0.z])
+
 * Mon Dec 02 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-88.el8_1_0.1
 - kvm-s390-PCI-fix-IOMMU-region-init.patch [bz#1764829]
 - Resolves: bz#1764829
