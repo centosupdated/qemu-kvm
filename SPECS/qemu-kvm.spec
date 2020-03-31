@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 173%{?dist}
+Release: 173%{?dist}.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -4025,6 +4025,10 @@ Patch1983: kvm-tcp_emu-Fix-oob-access.patch
 Patch1984: kvm-slirp-use-correct-size-while-emulating-IRC-commands.patch
 # For bz#1791560 - CVE-2020-7039 qemu-kvm: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
 Patch1985: kvm-slirp-use-correct-size-while-emulating-commands.patch
+# For bz#1798970 - CVE-2020-8608 qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z]
+Patch1986: kvm-util-add-slirp_fmt-helpers.patch
+# For bz#1798970 - CVE-2020-8608 qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z]
+Patch1987: kvm-tcp_emu-fix-unsafe-snprintf-usages.patch
 
 
 BuildRequires: zlib-devel
@@ -6188,6 +6192,8 @@ tar -xf %{SOURCE21}
 %patch1983 -p1
 %patch1984 -p1
 %patch1985 -p1
+%patch1986 -p1
+%patch1987 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -6633,6 +6639,12 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Wed Mar 04 2020 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-173.el7_8.1
+- kvm-util-add-slirp_fmt-helpers.patch [bz#1798970]
+- kvm-tcp_emu-fix-unsafe-snprintf-usages.patch [bz#1798970]
+- Resolves: bz#1798970
+  (CVE-2020-8608 qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z])
+
 * Thu Jan 23 2020 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-173.el7
 - kvm-tcp_emu-Fix-oob-access.patch [bz#1791560]
 - kvm-slirp-use-correct-size-while-emulating-IRC-commands.patch [bz#1791560]
