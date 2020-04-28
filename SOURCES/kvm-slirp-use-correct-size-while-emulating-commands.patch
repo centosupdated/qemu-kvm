@@ -1,7 +1,7 @@
-From 149a200018dd40ec0f1c494c959a3c03ea60c897 Mon Sep 17 00:00:00 2001
+From cfba2381aaea94b4be5f36ea7b95d42f1c283982 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@redhat.com>
-Date: Fri, 17 Jan 2020 11:49:42 +0000
-Subject: [PATCH 3/5] slirp: use correct size while emulating commands
+Date: Fri, 17 Jan 2020 11:49:42 +0100
+Subject: [PATCH 7/7] slirp: use correct size while emulating commands
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -10,10 +10,10 @@ RH-Author: Philippe Mathieu-Daudé <philmd@redhat.com>
 Message-id: <20200117114942.12236-4-philmd@redhat.com>
 Patchwork-id: 93391
 O-Subject: [RHEL-7.7.z qemu-kvm-rhev + RHEL-7.8 qemu-kvm-rhev + RHEL-7.9 qemu-kvm-rhev + RHEL-8.1.0 qemu-kvm + RHEL-8.2.0 qemu-kvm + RHEL-7.7.z qemu-kvm-ma + RHEL-7.8 qemu-kvm-ma + RHEL-7.9 qemu-kvm-ma PATCH 3/3] slirp: use correct size while emulating commands
-Bugzilla: 1791565
-RH-Acked-by: Thomas Huth <thuth@redhat.com>
-RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+Bugzilla: 1791566
 RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
+RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+RH-Acked-by: Thomas Huth <thuth@redhat.com>
 
 From: Prasad J Pandit <pjp@fedoraproject.org>
 
@@ -27,7 +27,7 @@ Message-Id: <20200109094228.79764-3-ppandit@redhat.com>
 (cherry picked from libslirp commit 82ebe9c370a0e2970fb5695aa19aa5214a6a1c80)
 Signed-off-by: Philippe Mathieu-Daudé <philmd@redhat.com>
 
-Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  slirp/tcp_subr.c | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)

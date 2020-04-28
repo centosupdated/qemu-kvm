@@ -1,13 +1,13 @@
-From 89c4aa9839e314a3ed45b377c8fb9a3b3fd78147 Mon Sep 17 00:00:00 2001
+From 3048f38859988e7b6d63099350769ecb9ac0e76f Mon Sep 17 00:00:00 2001
 From: Eduardo Habkost <ehabkost@redhat.com>
-Date: Tue, 3 Dec 2019 22:51:40 +0000
+Date: Tue, 3 Dec 2019 23:53:07 +0000
 Subject: [PATCH 1/2] target/i386: Export TAA_NO bit to guests
 
 RH-Author: Eduardo Habkost <ehabkost@redhat.com>
-Message-id: <20191203225141.501191-2-ehabkost@redhat.com>
-Patchwork-id: 92842
-O-Subject: [RHEL-8.1.0 qemu-kvm PATCH 1/2] target/i386: Export TAA_NO bit to guests
-Bugzilla: 1771970
+Message-id: <20191203235308.590845-2-ehabkost@redhat.com>
+Patchwork-id: 92851
+O-Subject: [RHEL-8.2.0 qemu-kvm PATCH 1/2] target/i386: Export TAA_NO bit to guests
+Bugzilla: 1771971
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 RH-Acked-by: Igor Mammedov <imammedo@redhat.com>
@@ -31,10 +31,10 @@ Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/target/i386/cpu.c b/target/i386/cpu.c
-index c8f50a7..7baa5d2 100644
+index 3effcf3..68fe865 100644
 --- a/target/i386/cpu.c
 +++ b/target/i386/cpu.c
-@@ -1148,7 +1148,7 @@ static FeatureWordInfo feature_word_info[FEATURE_WORDS] = {
+@@ -1144,7 +1144,7 @@ static FeatureWordInfo feature_word_info[FEATURE_WORDS] = {
          .feat_names = {
              "rdctl-no", "ibrs-all", "rsba", "skip-l1dfl-vmentry",
              "ssb-no", "mds-no", NULL, NULL,

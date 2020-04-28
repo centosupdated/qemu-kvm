@@ -67,7 +67,7 @@ Obsoletes: %1-rhev
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 2.12.0
-Release: 88%{?dist}.3
+Release: 99%{?dist}
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1681,22 +1681,201 @@ Patch820: kvm-iotests-Filter-175-s-allocation-information.patch
 Patch821: kvm-block-posix-Always-allocate-the-first-block.patch
 # For bz#1738839 - I/O error when virtio-blk disk is backed by a raw image on 4k disk
 Patch822: kvm-iotests-Test-allocate_first_block-with-O_DIRECT.patch
-# For bz#1764829 - RHEL8.1 Snapshot3 - Passthrough PCI card goes into error state if used in domain (kvm) [rhel-8.1.0.z]
-Patch823: kvm-s390-PCI-fix-IOMMU-region-init.patch
-# For bz#1771970 - CVE-2019-11135 virt:rhel/qemu-kvm: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-8.1.0.z]
-Patch824: kvm-target-i386-Export-TAA_NO-bit-to-guests.patch
-# For bz#1771970 - CVE-2019-11135 virt:rhel/qemu-kvm: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-8.1.0.z]
-Patch825: kvm-target-i386-add-support-for-MSR_IA32_TSX_CTRL.patch
-# For bz#1791565 - CVE-2020-7039 virt:rhel/qemu-kvm: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-8.1.0.z]
-Patch826: kvm-tcp_emu-Fix-oob-access.patch
-# For bz#1791565 - CVE-2020-7039 virt:rhel/qemu-kvm: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-8.1.0.z]
-Patch827: kvm-slirp-use-correct-size-while-emulating-IRC-commands.patch
-# For bz#1791565 - CVE-2020-7039 virt:rhel/qemu-kvm: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-8.1.0.z]
-Patch828: kvm-slirp-use-correct-size-while-emulating-commands.patch
-# For bz#1794500 - CVE-2020-1711 qemu-kvm: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-8.1.0.z]
-Patch829: kvm-iscsi-Avoid-potential-for-get_status-overflow.patch
-# For bz#1794500 - CVE-2020-1711 qemu-kvm: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-8.1.0.z]
-Patch830: kvm-iscsi-Cap-block-count-from-GET-LBA-STATUS-CVE-2020-1.patch
+# For bz#1749022 - Please backport 950c4e6c94b1 ("opts: don't silently truncate long option values", 2018-05-09)
+Patch823: kvm-accel-use-g_strsplit-for-parsing-accelerator-names.patch
+# For bz#1749022 - Please backport 950c4e6c94b1 ("opts: don't silently truncate long option values", 2018-05-09)
+Patch824: kvm-opts-don-t-silently-truncate-long-parameter-keys.patch
+# For bz#1749022 - Please backport 950c4e6c94b1 ("opts: don't silently truncate long option values", 2018-05-09)
+Patch825: kvm-opts-don-t-silently-truncate-long-option-values.patch
+# For bz#1749022 - Please backport 950c4e6c94b1 ("opts: don't silently truncate long option values", 2018-05-09)
+Patch826: kvm-i386-fix-regression-parsing-multiboot-initrd-modules.patch
+# For bz#1749022 - Please backport 950c4e6c94b1 ("opts: don't silently truncate long option values", 2018-05-09)
+Patch827: kvm-i386-only-parse-the-initrd_filename-once-for-multibo.patch
+# For bz#1749022 - Please backport 950c4e6c94b1 ("opts: don't silently truncate long option values", 2018-05-09)
+Patch828: kvm-opts-remove-redundant-check-for-NULL-parameter.patch
+# For bz#1749724 - CVE-2019-15890 qemu-kvm: QEMU: Slirp: use-after-free during packet reassembly [rhel-8]
+Patch829: kvm-Using-ip_deq-after-m_free-might-read-pointers-from-a.patch
+# For bz#1708459 - qemu-kvm core dumped when repeat "system_reset" multiple times during guest boot
+Patch830: kvm-virtio-blk-Cancel-the-pending-BH-when-the-dataplane-.patch
+# For bz#1660909 - [IBM 8.2 FEAT] KVM s390x: Crypto Passthrough Interrupt Support - qemu part
+Patch831: kvm-s390x-cpumodel-Rework-CPU-feature-definition.patch
+# For bz#1660909 - [IBM 8.2 FEAT] KVM s390x: Crypto Passthrough Interrupt Support - qemu part
+Patch832: kvm-s390x-cpumodel-Set-up-CPU-model-for-AQIC-interceptio.patch
+# For bz#1746361 - ccid: Fix incorrect dwProtocol advertisement of T=0
+Patch833: kvm-ccid-Fix-dwProtocols-advertisement-of-T-0.patch
+# For bz#1754643 - RHEL8.1 Snapshot3 - Passthrough PCI card goes into error state if used in domain (kvm)
+Patch834: kvm-s390-PCI-fix-IOMMU-region-init.patch
+# For bz#1607367 - After boot failed, guest should not reboot when set reboot-timeout < -1
+Patch835: kvm-fw_cfg-Improve-error-message-when-can-t-load-splash-.patch
+# For bz#1607367 - After boot failed, guest should not reboot when set reboot-timeout < -1
+Patch836: kvm-fw_cfg-Fix-boot-bootsplash-error-checking.patch
+# For bz#1607367 - After boot failed, guest should not reboot when set reboot-timeout < -1
+Patch837: kvm-fw_cfg-Fix-boot-reboot-timeout-error-checking.patch
+# For bz#1607367 - After boot failed, guest should not reboot when set reboot-timeout < -1
+Patch838: kvm-hw-nvram-fw_cfg-Store-reboot-timeout-as-little-endia.patch
+# For bz#1738440 - For intel-iommu, qemu shows conflict behaviors between booting a guest with vfio and hot plugging vfio device
+Patch839: kvm-intel_iommu-Correct-caching-mode-error-message.patch
+# For bz#1738440 - For intel-iommu, qemu shows conflict behaviors between booting a guest with vfio and hot plugging vfio device
+Patch840: kvm-intel_iommu-Sanity-check-vfio-pci-config-on-machine-.patch
+# For bz#1738440 - For intel-iommu, qemu shows conflict behaviors between booting a guest with vfio and hot plugging vfio device
+Patch841: kvm-qdev-machine-Introduce-hotplug_allowed-hook.patch
+# For bz#1738440 - For intel-iommu, qemu shows conflict behaviors between booting a guest with vfio and hot plugging vfio device
+Patch842: kvm-pc-q35-Disallow-vfio-pci-hotplug-without-VT-d-cachin.patch
+# For bz#1738440 - For intel-iommu, qemu shows conflict behaviors between booting a guest with vfio and hot plugging vfio device
+Patch843: kvm-intel_iommu-Remove-the-caching-mode-check-during-fla.patch
+# For bz#1651474 - RHEL8.0 Beta - [4.18.0-32.el8.ppc64le] Guest VM crashes during vcpu hotplug with specific numa configuration (kvm)
+Patch844: kvm-pseries-do-not-allow-memory-less-cpu-less-NUMA-node.patch
+# For bz#1719127 - [Intel 8.2 Bug] warning shown when boot VM with “–cpu host” or “–cpu other mode” on ICX platform (physical)
+Patch845: kvm-i386-Don-t-print-warning-if-phys-bits-was-set-automa.patch
+# For bz#1693140 - aarch64: qemu: remove smbus_eeprom and i2c from config
+Patch846: kvm-Disable-CONFIG_I2C-and-CONFIG_IOH3420.patch
+# For bz#1757482 - Fail to migrate a rhel6.10-mt7.6 guest with dimm device
+Patch847: kvm-usb-drop-unnecessary-usb_device_post_load-checks.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch848: kvm-pc-bios-s390-ccw-define-loadparm-length.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch849: kvm-pc-bios-s390-ccw-net-Use-diag308-to-reset-machine-be.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch850: kvm-s390-bios-decouple-cio-setup-from-virtio.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch851: kvm-s390-bios-decouple-common-boot-logic-from-virtio.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch852: kvm-s390-bios-Clean-up-cio.h.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch853: kvm-s390-bios-Decouple-channel-i-o-logic-from-virtio.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch854: kvm-s390-bios-Map-low-core-memory.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch855: kvm-s390-bios-ptr2u32-and-u32toptr.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch856: kvm-s390-bios-Support-for-running-format-0-1-channel-pro.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch857: kvm-s390-bios-cio-error-handling.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch858: kvm-s390-bios-Extend-find_dev-for-non-virtio-devices.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch859: kvm-s390-bios-Factor-finding-boot-device-out-of-virtio-c.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch860: kvm-s390-bios-Refactor-virtio-to-run-channel-programs-vi.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch861: kvm-s390-bios-Use-control-unit-type-to-determine-boot-me.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch862: kvm-s390-bios-Add-channel-command-codes-structs-needed-f.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch863: kvm-s390-bios-Support-booting-from-real-dasd-device.patch
+# For bz#1664376 - [IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part
+Patch864: kvm-s390-bios-Use-control-unit-type-to-find-bootable-dev.patch
+# For bz#1660906 - [IBM 8.2 FEAT] KVM s390x: Crypto Passthrough Hotplug - qemu part
+Patch865: kvm-s390x-vfio-ap-Implement-hot-plug-unplug-of-vfio-ap-d.patch
+# For bz#1730969 - [ppc] qmp: The 'arch' value returned by the command 'query-cpus-fast' does not match
+Patch866: kvm-qapi-fill-in-CpuInfoFast.arch-in-query-cpus-fast.patch
+# For bz#1744602 - qemu-img gets stuck when stream-converting from http
+Patch867: kvm-curl-Keep-pointer-to-the-CURLState-in-CURLSocket.patch
+# For bz#1744602 - qemu-img gets stuck when stream-converting from http
+Patch868: kvm-curl-Keep-socket-until-the-end-of-curl_sock_cb.patch
+# For bz#1744602 - qemu-img gets stuck when stream-converting from http
+Patch869: kvm-curl-Check-completion-in-curl_multi_do.patch
+# For bz#1744602 - qemu-img gets stuck when stream-converting from http
+Patch870: kvm-curl-Pass-CURLSocket-to-curl_multi_do.patch
+# For bz#1744602 - qemu-img gets stuck when stream-converting from http
+Patch871: kvm-curl-Report-only-ready-sockets.patch
+# For bz#1744602 - qemu-img gets stuck when stream-converting from http
+Patch872: kvm-curl-Handle-success-in-multi_check_completion.patch
+# For bz#1744602 - qemu-img gets stuck when stream-converting from http
+Patch873: kvm-curl-Check-curl_multi_add_handle-s-return-code.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch874: kvm-x86-cpu-use-FeatureWordArray-to-define-filtered_feat.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch875: kvm-i386-Add-x-force-features-option-for-testing.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch876: kvm-target-i386-define-a-new-MSR-based-feature-word-FEAT.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch877: kvm-i386-display-known-CPUID-features-linewrapped-in-alp.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch878: kvm-target-i386-kvm-kvm_get_supported_msrs-cleanup.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch879: kvm-target-i386-handle-filtered_features-in-a-new-functi.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch880: kvm-target-i386-introduce-generic-feature-dependency-mec.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch881: kvm-target-i386-expand-feature-words-to-64-bits.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch882: kvm-target-i386-add-VMX-definitions.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch883: kvm-vmxcap-correct-the-name-of-the-variables.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch884: kvm-target-i386-add-VMX-features.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch885: kvm-target-i386-work-around-KVM_GET_MSRS-bug-for-seconda.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch886: kvm-target-i386-adjust-for-missing-VMX-features.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch887: kvm-target-i386-add-VMX-features-to-named-CPU-models.patch
+# For bz#1689270 - Nested KVM: limit VMX features according to CPU models - Slow Train
+Patch888: kvm-target-i386-add-VMX-features-to-named-CPU-models-RHE.patch
+# For bz#1776808 - qemu-kvm crashes when Windows VM is migrated with multiqueue
+Patch889: kvm-vhost-fix-vhost_log-size-overflow-during-migration.patch
+# For bz#1771971 - CVE-2019-11135 virt:rhel/qemu-kvm: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-8.2.0]
+Patch890: kvm-target-i386-Export-TAA_NO-bit-to-guests.patch
+# For bz#1771971 - CVE-2019-11135 virt:rhel/qemu-kvm: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-8.2.0]
+Patch891: kvm-target-i386-add-support-for-MSR_IA32_TSX_CTRL.patch
+# For bz#1539282 - [Intel 8.2 Feature][Crystal Ridge] Support MAP_SYNC  - qemu-kvm
+Patch892: kvm-util-mmap-alloc-Add-a-is_pmem-parameter-to-qemu_ram_.patch
+# For bz#1539282 - [Intel 8.2 Feature][Crystal Ridge] Support MAP_SYNC  - qemu-kvm
+Patch893: kvm-mmap-alloc-unfold-qemu_ram_mmap.patch
+# For bz#1539282 - [Intel 8.2 Feature][Crystal Ridge] Support MAP_SYNC  - qemu-kvm
+Patch894: kvm-mmap-alloc-fix-hugetlbfs-misaligned-length-in-ppc64.patch
+# For bz#1539282 - [Intel 8.2 Feature][Crystal Ridge] Support MAP_SYNC  - qemu-kvm
+Patch895: kvm-util-mmap-alloc-support-MAP_SYNC-in-qemu_ram_mmap.patch
+# For bz#1634827 - [Intel 8.2 Feat] KVM Enable SnowRidge Accelerator Interface Architecture (AIA) - qemu
+Patch896: kvm-x86-cpu-Enable-MOVDIRI-cpu-feature.patch
+# For bz#1634827 - [Intel 8.2 Feat] KVM Enable SnowRidge Accelerator Interface Architecture (AIA) - qemu
+Patch897: kvm-x86-cpu-Enable-MOVDIR64B-cpu-feature.patch
+# For bz#1634827 - [Intel 8.2 Feat] KVM Enable SnowRidge Accelerator Interface Architecture (AIA) - qemu
+Patch898: kvm-add-call-to-qemu_add_opts-for-overcommit-option.patch
+# For bz#1634827 - [Intel 8.2 Feat] KVM Enable SnowRidge Accelerator Interface Architecture (AIA) - qemu
+Patch899: kvm-support-overcommit-cpu-pm-on-off.patch
+Patch900: kvm-i386-cpu-make-cpu-host-support-monitor-mwait.patch
+# For bz#1634827 - [Intel 8.2 Feat] KVM Enable SnowRidge Accelerator Interface Architecture (AIA) - qemu
+Patch901: kvm-x86-cpu-Add-support-for-UMONITOR-UMWAIT-TPAUSE.patch
+# For bz#1634827 - [Intel 8.2 Feat] KVM Enable SnowRidge Accelerator Interface Architecture (AIA) - qemu
+Patch902: kvm-target-i386-Add-support-for-save-load-IA32_UMWAIT_CO.patch
+# For bz#1674324 - With <graphics type='spice'><gl enable='on'/>, qemu either refuses to start completely or spice-server crashes afterwards
+Patch903: kvm-virtio-gpu-block-both-2d-and-3d-rendering.patch
+# For bz#1642541 - [Intel 8.2 Feature] qemu-kvm Enable BFloat16 data type support
+Patch904: kvm-x86-Intel-AVX512_BF16-feature-enabling.patch
+# For bz#1741346 - Remove the "cpu64-rhel6" CPU from qemu-kvm
+Patch905: kvm-i386-Remove-cpu64-rhel6-CPU-model.patch
+# For bz#1769613 - [SEV] kexec mays hang at "[sda] Synchronizing SCSI cache " before switching to new kernel
+Patch906: kvm-exec-Fix-MAP_RAM-for-cached-access.patch
+# For bz#1769613 - [SEV] kexec mays hang at "[sda] Synchronizing SCSI cache " before switching to new kernel
+Patch907: kvm-virtio-Return-true-from-virtio_queue_empty-if-broken.patch
+# For bz#1752320 - vm gets stuck when migrate vm back and forth with remote-viewer trying to connect
+Patch908: kvm-usbredir-Prevent-recursion-in-usbredir_write.patch
+# For bz#1752320 - vm gets stuck when migrate vm back and forth with remote-viewer trying to connect
+Patch909: kvm-xhci-recheck-slot-status.patch
+# For bz#1791566 - CVE-2020-7039 virt:rhel/qemu-kvm: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-8.2.0]
+Patch910: kvm-tcp_emu-Fix-oob-access.patch
+# For bz#1791566 - CVE-2020-7039 virt:rhel/qemu-kvm: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-8.2.0]
+Patch911: kvm-slirp-use-correct-size-while-emulating-IRC-commands.patch
+# For bz#1791566 - CVE-2020-7039 virt:rhel/qemu-kvm: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-8.2.0]
+Patch912: kvm-slirp-use-correct-size-while-emulating-commands.patch
+# For bz#1794501 - CVE-2020-1711 qemu-kvm: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-8.2.0]
+Patch913: kvm-iscsi-Avoid-potential-for-get_status-overflow.patch
+# For bz#1794501 - CVE-2020-1711 qemu-kvm: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-8.2.0]
+Patch914: kvm-iscsi-Cap-block-count-from-GET-LBA-STATUS-CVE-2020-1.patch
+# For bz#1708480 - [Q35] No "DEVICE_DELETED" event in qmp after unplug virtio-net-pci device
+Patch915: kvm-clean-up-callback-when-del-virtqueue.patch
+# For bz#1708480 - [Q35] No "DEVICE_DELETED" event in qmp after unplug virtio-net-pci device
+Patch916: kvm-virtio-add-ability-to-delete-vq-through-a-pointer.patch
+# For bz#1708480 - [Q35] No "DEVICE_DELETED" event in qmp after unplug virtio-net-pci device
+Patch917: kvm-virtio-reset-region-cache-when-on-queue-deletion.patch
+# For bz#1708480 - [Q35] No "DEVICE_DELETED" event in qmp after unplug virtio-net-pci device
+Patch918: kvm-virtio-net-delete-also-control-queue-when-TX-RX-dele.patch
+# For bz#1791677 - QEMU: Slirp: disable emulation of tcp programs like ftp IRC etc. [rhel-8]
+Patch919: kvm-slirp-disable-tcp_emu.patch
+# For bz#1790308 - qemu-kvm core dump when do L1 guest live migration with L2 guest running
+Patch920: kvm-target-i386-kvm-initialize-feature-MSRs-very-early.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -2583,27 +2762,187 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
-* Tue Feb 11 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-88.el8_1_0.3
-- kvm-tcp_emu-Fix-oob-access.patch [bz#1791565]
-- kvm-slirp-use-correct-size-while-emulating-IRC-commands.patch [bz#1791565]
-- kvm-slirp-use-correct-size-while-emulating-commands.patch [bz#1791565]
-- kvm-iscsi-Avoid-potential-for-get_status-overflow.patch [bz#1794500]
-- kvm-iscsi-Cap-block-count-from-GET-LBA-STATUS-CVE-2020-1.patch [bz#1794500]
-- Resolves: bz#1791565
-  (CVE-2020-7039 virt:rhel/qemu-kvm: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-8.1.0.z])
-- Resolves: bz#1794500
-  (CVE-2020-1711 qemu-kvm: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-8.1.0.z])
+* Fri Feb 21 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-99.el8
+- kvm-slirp-disable-tcp_emu.patch [bz#1791677]
+- kvm-target-i386-kvm-initialize-feature-MSRs-very-early.patch [bz#1790308]
+- Resolves: bz#1790308
+  (qemu-kvm core dump when do L1 guest live migration with L2 guest running)
+- Resolves: bz#1791677
+  (QEMU: Slirp: disable emulation of tcp programs like ftp IRC etc. [rhel-8])
 
-* Tue Dec 10 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-88.el8_1_0.2
-- kvm-target-i386-Export-TAA_NO-bit-to-guests.patch [bz#1771970]
-- kvm-target-i386-add-support-for-MSR_IA32_TSX_CTRL.patch [bz#1771970]
-- Resolves: bz#1771970
-  (CVE-2019-11135 virt:rhel/qemu-kvm: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-8.1.0.z])
+* Mon Feb 10 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-98.el8
+- kvm-iscsi-Avoid-potential-for-get_status-overflow.patch [bz#1794501]
+- kvm-iscsi-Cap-block-count-from-GET-LBA-STATUS-CVE-2020-1.patch [bz#1794501]
+- kvm-clean-up-callback-when-del-virtqueue.patch [bz#1708480]
+- kvm-virtio-add-ability-to-delete-vq-through-a-pointer.patch [bz#1708480]
+- kvm-virtio-reset-region-cache-when-on-queue-deletion.patch [bz#1708480]
+- kvm-virtio-net-delete-also-control-queue-when-TX-RX-dele.patch [bz#1708480]
+- Resolves: bz#1708480
+  ([Q35] No "DEVICE_DELETED" event in qmp after unplug virtio-net-pci device)
+- Resolves: bz#1794501
+  (CVE-2020-1711 qemu-kvm: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-8.2.0])
 
-* Mon Dec 02 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-88.el8_1_0.1
-- kvm-s390-PCI-fix-IOMMU-region-init.patch [bz#1764829]
-- Resolves: bz#1764829
-  (RHEL8.1 Snapshot3 - Passthrough PCI card goes into error state if used in domain (kvm) [rhel-8.1.0.z])
+* Fri Jan 24 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-97.el8
+- kvm-exec-Fix-MAP_RAM-for-cached-access.patch [bz#1769613]
+- kvm-virtio-Return-true-from-virtio_queue_empty-if-broken.patch [bz#1769613]
+- kvm-usbredir-Prevent-recursion-in-usbredir_write.patch [bz#1752320]
+- kvm-xhci-recheck-slot-status.patch [bz#1752320]
+- kvm-tcp_emu-Fix-oob-access.patch [bz#1791566]
+- kvm-slirp-use-correct-size-while-emulating-IRC-commands.patch [bz#1791566]
+- kvm-slirp-use-correct-size-while-emulating-commands.patch [bz#1791566]
+- Resolves: bz#1752320
+  (vm gets stuck when migrate vm back and forth with remote-viewer trying to connect)
+- Resolves: bz#1769613
+  ([SEV] kexec mays hang at "[sda] Synchronizing SCSI cache " before switching to new kernel)
+- Resolves: bz#1791566
+  (CVE-2020-7039 virt:rhel/qemu-kvm: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-8.2.0])
+
+* Tue Jan 07 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-96.el8
+- kvm-i386-Remove-cpu64-rhel6-CPU-model.patch [bz#1741346]
+- Resolves: bz#1741346
+  (Remove the "cpu64-rhel6" CPU from qemu-kvm)
+
+* Thu Jan 02 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-95.el8
+- kvm-virtio-gpu-block-both-2d-and-3d-rendering.patch [bz#1674324]
+- kvm-x86-Intel-AVX512_BF16-feature-enabling.patch [bz#1642541]
+- Resolves: bz#1642541
+  ([Intel 8.2 Feature] qemu-kvm Enable BFloat16 data type support)
+- Resolves: bz#1674324
+  (With <graphics type='spice'><gl enable='on'/>, qemu either refuses to start completely or spice-server crashes afterwards)
+
+* Wed Dec 18 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-94.el8
+- kvm-util-mmap-alloc-Add-a-is_pmem-parameter-to-qemu_ram_.patch [bz#1539282]
+- kvm-mmap-alloc-unfold-qemu_ram_mmap.patch [bz#1539282]
+- kvm-mmap-alloc-fix-hugetlbfs-misaligned-length-in-ppc64.patch [bz#1539282]
+- kvm-util-mmap-alloc-support-MAP_SYNC-in-qemu_ram_mmap.patch [bz#1539282]
+- kvm-x86-cpu-Enable-MOVDIRI-cpu-feature.patch [bz#1634827]
+- kvm-x86-cpu-Enable-MOVDIR64B-cpu-feature.patch [bz#1634827]
+- kvm-add-call-to-qemu_add_opts-for-overcommit-option.patch [bz#1634827]
+- kvm-support-overcommit-cpu-pm-on-off.patch [bz#1634827]
+- kvm-i386-cpu-make-cpu-host-support-monitor-mwait.patch []
+- kvm-x86-cpu-Add-support-for-UMONITOR-UMWAIT-TPAUSE.patch [bz#1634827]
+- kvm-target-i386-Add-support-for-save-load-IA32_UMWAIT_CO.patch [bz#1634827]
+- Resolves: bz#1539282
+  ([Intel 8.2 Feature][Crystal Ridge] Support MAP_SYNC  - qemu-kvm)
+- Resolves: bz#1634827
+  ([Intel 8.2 Feat] KVM Enable SnowRidge Accelerator Interface Architecture (AIA) - qemu)
+
+* Wed Dec 11 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-93.el8
+- kvm-target-i386-Export-TAA_NO-bit-to-guests.patch [bz#1771971]
+- kvm-target-i386-add-support-for-MSR_IA32_TSX_CTRL.patch [bz#1771971]
+- Resolves: bz#1771971
+  (CVE-2019-11135 virt:rhel/qemu-kvm: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-8.2.0])
+
+* Mon Dec 02 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-92.el8
+- kvm-x86-cpu-use-FeatureWordArray-to-define-filtered_feat.patch [bz#1689270]
+- kvm-i386-Add-x-force-features-option-for-testing.patch [bz#1689270]
+- kvm-target-i386-define-a-new-MSR-based-feature-word-FEAT.patch [bz#1689270]
+- kvm-i386-display-known-CPUID-features-linewrapped-in-alp.patch [bz#1689270]
+- kvm-target-i386-kvm-kvm_get_supported_msrs-cleanup.patch [bz#1689270]
+- kvm-target-i386-handle-filtered_features-in-a-new-functi.patch [bz#1689270]
+- kvm-target-i386-introduce-generic-feature-dependency-mec.patch [bz#1689270]
+- kvm-target-i386-expand-feature-words-to-64-bits.patch [bz#1689270]
+- kvm-target-i386-add-VMX-definitions.patch [bz#1689270]
+- kvm-vmxcap-correct-the-name-of-the-variables.patch [bz#1689270]
+- kvm-target-i386-add-VMX-features.patch [bz#1689270]
+- kvm-target-i386-work-around-KVM_GET_MSRS-bug-for-seconda.patch [bz#1689270]
+- kvm-target-i386-adjust-for-missing-VMX-features.patch [bz#1689270]
+- kvm-target-i386-add-VMX-features-to-named-CPU-models.patch [bz#1689270]
+- kvm-target-i386-add-VMX-features-to-named-CPU-models-RHE.patch [bz#1689270]
+- kvm-vhost-fix-vhost_log-size-overflow-during-migration.patch [bz#1776808]
+- Resolves: bz#1689270
+  (Nested KVM: limit VMX features according to CPU models - Slow Train)
+- Resolves: bz#1776808
+  (qemu-kvm crashes when Windows VM is migrated with multiqueue)
+
+* Wed Nov 27 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-91.el8
+- kvm-qapi-fill-in-CpuInfoFast.arch-in-query-cpus-fast.patch [bz#1730969]
+- kvm-curl-Keep-pointer-to-the-CURLState-in-CURLSocket.patch [bz#1744602]
+- kvm-curl-Keep-socket-until-the-end-of-curl_sock_cb.patch [bz#1744602]
+- kvm-curl-Check-completion-in-curl_multi_do.patch [bz#1744602]
+- kvm-curl-Pass-CURLSocket-to-curl_multi_do.patch [bz#1744602]
+- kvm-curl-Report-only-ready-sockets.patch [bz#1744602]
+- kvm-curl-Handle-success-in-multi_check_completion.patch [bz#1744602]
+- kvm-curl-Check-curl_multi_add_handle-s-return-code.patch [bz#1744602]
+- Resolves: bz#1730969
+  ([ppc] qmp: The 'arch' value returned by the command 'query-cpus-fast' does not match)
+- Resolves: bz#1744602
+  (qemu-img gets stuck when stream-converting from http)
+
+* Tue Nov 12 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-90.el8
+- kvm-i386-Don-t-print-warning-if-phys-bits-was-set-automa.patch [bz#1719127]
+- kvm-Disable-CONFIG_I2C-and-CONFIG_IOH3420.patch [bz#1693140]
+- kvm-usb-drop-unnecessary-usb_device_post_load-checks.patch [bz#1757482]
+- kvm-pc-bios-s390-ccw-define-loadparm-length.patch [bz#1664376]
+- kvm-pc-bios-s390-ccw-net-Use-diag308-to-reset-machine-be.patch [bz#1664376]
+- kvm-s390-bios-decouple-cio-setup-from-virtio.patch [bz#1664376]
+- kvm-s390-bios-decouple-common-boot-logic-from-virtio.patch [bz#1664376]
+- kvm-s390-bios-Clean-up-cio.h.patch [bz#1664376]
+- kvm-s390-bios-Decouple-channel-i-o-logic-from-virtio.patch [bz#1664376]
+- kvm-s390-bios-Map-low-core-memory.patch [bz#1664376]
+- kvm-s390-bios-ptr2u32-and-u32toptr.patch [bz#1664376]
+- kvm-s390-bios-Support-for-running-format-0-1-channel-pro.patch [bz#1664376]
+- kvm-s390-bios-cio-error-handling.patch [bz#1664376]
+- kvm-s390-bios-Extend-find_dev-for-non-virtio-devices.patch [bz#1664376]
+- kvm-s390-bios-Factor-finding-boot-device-out-of-virtio-c.patch [bz#1664376]
+- kvm-s390-bios-Refactor-virtio-to-run-channel-programs-vi.patch [bz#1664376]
+- kvm-s390-bios-Use-control-unit-type-to-determine-boot-me.patch [bz#1664376]
+- kvm-s390-bios-Add-channel-command-codes-structs-needed-f.patch [bz#1664376]
+- kvm-s390-bios-Support-booting-from-real-dasd-device.patch [bz#1664376]
+- kvm-s390-bios-Use-control-unit-type-to-find-bootable-dev.patch [bz#1664376]
+- kvm-s390x-vfio-ap-Implement-hot-plug-unplug-of-vfio-ap-d.patch [bz#1660906]
+- Resolves: bz#1660906
+  ([IBM 8.2 FEAT] KVM s390x: Crypto Passthrough Hotplug - qemu part)
+- Resolves: bz#1664376
+  ([IBM 8.2 FEAT] CCW IPL Support (kvm) - qemu part)
+- Resolves: bz#1693140
+  (aarch64: qemu: remove smbus_eeprom and i2c from config)
+- Resolves: bz#1719127
+  ([Intel 8.2 Bug] warning shown when boot VM with “–cpu host” or “–cpu other mode” on ICX platform (physical))
+- Resolves: bz#1757482
+  (Fail to migrate a rhel6.10-mt7.6 guest with dimm device)
+
+* Mon Oct 14 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-89.el8
+- kvm-accel-use-g_strsplit-for-parsing-accelerator-names.patch [bz#1749022]
+- kvm-opts-don-t-silently-truncate-long-parameter-keys.patch [bz#1749022]
+- kvm-opts-don-t-silently-truncate-long-option-values.patch [bz#1749022]
+- kvm-i386-fix-regression-parsing-multiboot-initrd-modules.patch [bz#1749022]
+- kvm-i386-only-parse-the-initrd_filename-once-for-multibo.patch [bz#1749022]
+- kvm-opts-remove-redundant-check-for-NULL-parameter.patch [bz#1749022]
+- kvm-Using-ip_deq-after-m_free-might-read-pointers-from-a.patch [bz#1749724]
+- kvm-virtio-blk-Cancel-the-pending-BH-when-the-dataplane-.patch [bz#1708459]
+- kvm-s390x-cpumodel-Rework-CPU-feature-definition.patch [bz#1660909]
+- kvm-s390x-cpumodel-Set-up-CPU-model-for-AQIC-interceptio.patch [bz#1660909]
+- kvm-ccid-Fix-dwProtocols-advertisement-of-T-0.patch [bz#1746361]
+- kvm-s390-PCI-fix-IOMMU-region-init.patch [bz#1754643]
+- kvm-fw_cfg-Improve-error-message-when-can-t-load-splash-.patch [bz#1607367]
+- kvm-fw_cfg-Fix-boot-bootsplash-error-checking.patch [bz#1607367]
+- kvm-fw_cfg-Fix-boot-reboot-timeout-error-checking.patch [bz#1607367]
+- kvm-hw-nvram-fw_cfg-Store-reboot-timeout-as-little-endia.patch [bz#1607367]
+- kvm-intel_iommu-Correct-caching-mode-error-message.patch [bz#1738440]
+- kvm-intel_iommu-Sanity-check-vfio-pci-config-on-machine-.patch [bz#1738440]
+- kvm-qdev-machine-Introduce-hotplug_allowed-hook.patch [bz#1738440]
+- kvm-pc-q35-Disallow-vfio-pci-hotplug-without-VT-d-cachin.patch [bz#1738440]
+- kvm-intel_iommu-Remove-the-caching-mode-check-during-fla.patch [bz#1738440]
+- kvm-pseries-do-not-allow-memory-less-cpu-less-NUMA-node.patch [bz#1651474]
+- Resolves: bz#1607367
+  (After boot failed, guest should not reboot when set reboot-timeout < -1)
+- Resolves: bz#1651474
+  (RHEL8.0 Beta - [4.18.0-32.el8.ppc64le] Guest VM crashes during vcpu hotplug with specific numa configuration (kvm))
+- Resolves: bz#1660909
+  ([IBM 8.2 FEAT] KVM s390x: Crypto Passthrough Interrupt Support - qemu part)
+- Resolves: bz#1708459
+  (qemu-kvm core dumped when repeat "system_reset" multiple times during guest boot)
+- Resolves: bz#1738440
+  (For intel-iommu, qemu shows conflict behaviors between booting a guest with vfio and hot plugging vfio device)
+- Resolves: bz#1746361
+  (ccid: Fix incorrect dwProtocol advertisement of T=0)
+- Resolves: bz#1749022
+  (Please backport 950c4e6c94b1 ("opts: don't silently truncate long option values", 2018-05-09))
+- Resolves: bz#1749724
+  (CVE-2019-15890 qemu-kvm: QEMU: Slirp: use-after-free during packet reassembly [rhel-8])
+- Resolves: bz#1754643
+  (RHEL8.1 Snapshot3 - Passthrough PCI card goes into error state if used in domain (kvm))
 
 * Fri Sep 13 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-88.el8
 - Revert fix for bz#1749724 - this got delayed to 8.2

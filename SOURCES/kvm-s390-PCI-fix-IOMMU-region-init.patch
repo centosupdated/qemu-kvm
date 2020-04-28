@@ -1,25 +1,18 @@
-From 8c8c1a97b07700a2115bf23986fb402fc842bfe1 Mon Sep 17 00:00:00 2001
-From: Cornelia Huck <cohuck@redhat.com>
-Date: Tue, 5 Nov 2019 12:54:41 +0000
-Subject: [PATCH] s390: PCI: fix IOMMU region init
+From 324a0ffc5140c4ece5b720708da2c673a8d1b9cc Mon Sep 17 00:00:00 2001
+From: Thomas Huth <thuth@redhat.com>
+Date: Tue, 1 Oct 2019 06:02:58 +0100
+Subject: [PATCH 12/22] s390: PCI: fix IOMMU region init
 
-RH-Author: Cornelia Huck <cohuck@redhat.com>
-Message-id: <20191105125441.19477-1-cohuck@redhat.com>
-Patchwork-id: 92032
-O-Subject: [RHEL-8.1.0.z qemu-kvm PATCH] s390: PCI: fix IOMMU region init
-Bugzilla: 1764829
+RH-Author: Thomas Huth <thuth@redhat.com>
+Message-id: <20191001060258.28206-2-thuth@redhat.com>
+Patchwork-id: 90929
+O-Subject: [RHEL-8.2.0/RHEL-8.1.z qemu-kvm PATCH 1/1] s390: PCI: fix IOMMU region init
+Bugzilla: 1754643
+RH-Acked-by: Jens Freimann <jfreimann@redhat.com>
 RH-Acked-by: David Hildenbrand <david@redhat.com>
 RH-Acked-by: Maxim Levitsky <mlevitsk@redhat.com>
-RH-Acked-by: Jens Freimann <jfreimann@redhat.com>
-RH-Acked-by: Thomas Huth <thuth@redhat.com>
 
 From: Matthew Rosato <mjrosato@linux.ibm.com>
-
-BUGZILLA: https://bugzilla.redhat.com/show_bug.cgi?id=1764829
-BRANCH: rhel-8.1.0
-UPSTREAM: 7df1dac5f1c85312474df9cb3a8fcae72303da62
-BREW: https://brewweb.engineering.redhat.com/brew/taskinfo?taskID=24461099
-TESTED: only sanity checked, as we lack PCI hardware
 
 The fix in dbe9cf606c shrinks the IOMMU memory region to a size
 that seems reasonable on the surface, however is actually too
@@ -29,7 +22,6 @@ causes breakage with small guests as they can overrun the IOMMU window.
 Let's go back to the prior method of initializing iommu for now.
 
 Fixes: dbe9cf606c ("s390x/pci: Set the iommu region size mpcifc request")
-Cc: qemu-stable@nongnu.org
 Reviewed-by: Pierre Morel <pmorel@linux.ibm.com>
 Reported-by: Boris Fiuczynski <fiuczy@linux.ibm.com>
 Tested-by: Boris Fiuczynski <fiuczy@linux.ibm.com>
@@ -38,7 +30,6 @@ Signed-off-by: Matthew Rosato <mjrosato@linux.ibm.com>
 Message-Id: <1569507036-15314-1-git-send-email-mjrosato@linux.ibm.com>
 Signed-off-by: Christian Borntraeger <borntraeger@de.ibm.com>
 (cherry picked from commit 7df1dac5f1c85312474df9cb3a8fcae72303da62)
-Signed-off-by: Cornelia Huck <cohuck@redhat.com>
 Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
 ---
  hw/s390x/s390-pci-bus.c | 7 ++++++-
