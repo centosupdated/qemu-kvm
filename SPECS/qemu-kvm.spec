@@ -14,7 +14,7 @@
     %global have_usbredir 0
 %endif
 
-%ifnarch s390 s390x %{arm}
+%ifnarch s390 s390x
     %global have_librdma 1
     %global have_tcmalloc 1
 %endif
@@ -40,9 +40,6 @@
 %endif
 %ifarch aarch64
     %global kvm_target    aarch64
-%endif
-%ifarch %{arm}
-    %global kvm_target    arm
 %endif
 
 #Versions of various parts:
@@ -79,13 +76,13 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 173%{?dist}.1
+Release: 173%{?dist}.3
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
 Group: Development/Tools
 URL: http://www.qemu.org/
-ExclusiveArch: x86_64 %{arm}
+ExclusiveArch: x86_64
 Requires: seabios-bin >= 1.7.2.2-5
 Requires: sgabios-bin
 Requires: seavgabios-bin
@@ -4032,6 +4029,10 @@ Patch1985: kvm-slirp-use-correct-size-while-emulating-commands.patch
 Patch1986: kvm-util-add-slirp_fmt-helpers.patch
 # For bz#1798970 - CVE-2020-8608 qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z]
 Patch1987: kvm-tcp_emu-fix-unsafe-snprintf-usages.patch
+# For bz#1822235 - Add support for newer glusterfs [rhel-7.8.z]
+Patch1988: kvm-gluster-Handle-changed-glfs_ftruncate-signature.patch
+# For bz#1822235 - Add support for newer glusterfs [rhel-7.8.z]
+Patch1989: kvm-gluster-the-glfs_io_cbk-callback-function-pointer-ad.patch
 
 
 BuildRequires: zlib-devel
@@ -6197,6 +6198,8 @@ tar -xf %{SOURCE21}
 %patch1985 -p1
 %patch1986 -p1
 %patch1987 -p1
+%patch1988 -p1
+%patch1989 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -6642,6 +6645,12 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Tue Apr 14 2020 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-173.el7_8.3
+- kvm-gluster-Handle-changed-glfs_ftruncate-signature.patch [bz#1822235]
+- kvm-gluster-the-glfs_io_cbk-callback-function-pointer-ad.patch [bz#1822235]
+- Resolves: bz#1822235
+  (Add support for newer glusterfs [rhel-7.8.z])
+
 * Wed Mar 04 2020 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-173.el7_8.1
 - kvm-util-add-slirp_fmt-helpers.patch [bz#1798970]
 - kvm-tcp_emu-fix-unsafe-snprintf-usages.patch [bz#1798970]
