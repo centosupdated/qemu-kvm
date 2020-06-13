@@ -1,0 +1,56 @@
+From 0b358ba0410babbf96d5c0db6ec0502498871435 Mon Sep 17 00:00:00 2001
+From: David Hildenbrand <david@redhat.com>
+Date: Tue, 16 Jul 2019 20:44:21 +0100
+Subject: [PATCH 19/39] s390x/cpumodel: also change name of vxbeh
+
+RH-Author: David Hildenbrand <david@redhat.com>
+Message-id: <20190716204422.9350-4-david@redhat.com>
+Patchwork-id: 89550
+O-Subject: [RHEL8.1 qemu-kvm PATCH 3/4] s390x/cpumodel: also change name of vxbeh
+Bugzilla: 1729975
+RH-Acked-by: Thomas Huth <thuth@redhat.com>
+RH-Acked-by: Cornelia Huck <cohuck@redhat.com>
+RH-Acked-by: Jens Freimann <jfreimann@redhat.com>
+
+Conflicts: upstream moved the definitions
+
+David suggested to keep everything in sync as 4.1 is not yet released.
+This patch fixes the name "vxbeh" into "vxpdeh".
+
+To simplify the backports this patch will not change VECTOR_BCD_ENH as
+this is just an internal name. That will be done by an extra patch that
+does not need to be backported.
+
+Suggested-by: David Hildenbrand <david@redhat.com>
+Fixes: d05be57ddc2e ("s390: cpumodel: fix description for the new vector facility")
+Fixes: 54d65de0b525 ("s390x/cpumodel: vector enhancements")
+Signed-off-by: Christian Borntraeger <borntraeger@de.ibm.com>
+Message-Id: <20190715142304.215018-3-borntraeger@de.ibm.com>
+[CH: vxp->vxpdeh, as discussed]
+Reviewed-by: David Hildenbrand <david@redhat.com>
+Reviewed-by: Thomas Huth <thuth@redhat.com>
+Signed-off-by: Cornelia Huck <cohuck@redhat.com>
+(cherry picked from commit 0d4cb295db7503fbac2f5bb3e878a56630231fed)
+Signed-off-by: David Hildenbrand <david@redhat.com>
+
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+---
+ target/s390x/cpu_features.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/target/s390x/cpu_features.c b/target/s390x/cpu_features.c
+index 5be6f59..065db76 100644
+--- a/target/s390x/cpu_features.c
++++ b/target/s390x/cpu_features.c
+@@ -111,7 +111,7 @@ static const S390FeatDef s390_features[] = {
+     FEAT_INIT("vxeh2", S390_FEAT_TYPE_STFL, 148, "Vector Enhancements facility 2"),
+     FEAT_INIT("esort-base", S390_FEAT_TYPE_STFL, 150, "Enhanced-sort facility (excluding subfunctions)"),
+     FEAT_INIT("deflate-base", S390_FEAT_TYPE_STFL, 151, "Deflate-conversion facility (excluding subfunctions)"),
+-    FEAT_INIT("vxbeh", S390_FEAT_TYPE_STFL, 152, "Vector-Packed-Decimal-Enhancement Facility"),
++    FEAT_INIT("vxpdeh", S390_FEAT_TYPE_STFL, 152, "Vector-Packed-Decimal-Enhancement Facility"),
+     FEAT_INIT("msa9-base", S390_FEAT_TYPE_STFL, 155, "Message-security-assist-extension-9 facility (excluding subfunctions)"),
+     FEAT_INIT("etoken", S390_FEAT_TYPE_STFL, 156, "Etoken facility"),
+ 
+-- 
+1.8.3.1
+

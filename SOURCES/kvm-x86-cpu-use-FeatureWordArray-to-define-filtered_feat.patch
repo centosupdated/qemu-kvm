@@ -1,0 +1,44 @@
+From 8caf8808acc4b95a0bde03430b214a298da3a71a Mon Sep 17 00:00:00 2001
+From: Paolo Bonzini <pbonzini@redhat.com>
+Date: Fri, 22 Nov 2019 11:53:34 +0000
+Subject: [PATCH 01/16] x86/cpu: use FeatureWordArray to define
+ filtered_features
+
+RH-Author: Paolo Bonzini <pbonzini@redhat.com>
+Message-id: <20191122115348.25000-2-pbonzini@redhat.com>
+Patchwork-id: 92599
+O-Subject: [RHEL8.2/rhel qemu-kvm PATCH 01/15] x86/cpu: use FeatureWordArray to define filtered_features
+Bugzilla: 1689270
+RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
+RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
+RH-Acked-by: Maxim Levitsky <mlevitsk@redhat.com>
+
+From: Wei Yang <richardw.yang@linux.intel.com>
+
+Use the same definition as features/user_features in CPUX86State.
+
+Signed-off-by: Wei Yang <richardw.yang@linux.intel.com>
+Message-Id: <20190620023746.9869-1-richardw.yang@linux.intel.com>
+Signed-off-by: Eduardo Habkost <ehabkost@redhat.com>
+(cherry picked from commit f69ecddb4a02b5071297427b4ebb3d8f0cea7323)
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+---
+ target/i386/cpu.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/target/i386/cpu.h b/target/i386/cpu.h
+index 273c90b..add8b60 100644
+--- a/target/i386/cpu.h
++++ b/target/i386/cpu.h
+@@ -1409,7 +1409,7 @@ struct X86CPU {
+     bool cache_info_passthrough;
+ 
+     /* Features that were filtered out because of missing host capabilities */
+-    uint32_t filtered_features[FEATURE_WORDS];
++    FeatureWordArray filtered_features;
+ 
+     /* Enable PMU CPUID bits. This can't be enabled by default yet because
+      * it doesn't have ABI stability guarantees, as it passes all PMU CPUID
+-- 
+1.8.3.1
+
