@@ -67,7 +67,7 @@ Obsoletes: %1-rhev
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 2.12.0
-Release: 99%{?dist}
+Release: 99%{?dist}.2
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1876,6 +1876,22 @@ Patch918: kvm-virtio-net-delete-also-control-queue-when-TX-RX-dele.patch
 Patch919: kvm-slirp-disable-tcp_emu.patch
 # For bz#1790308 - qemu-kvm core dump when do L1 guest live migration with L2 guest running
 Patch920: kvm-target-i386-kvm-initialize-feature-MSRs-very-early.patch
+# For bz#1834477 - CVE-2020-8608 virt:rhel/qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-8.2.0.z]
+Patch921: kvm-util-add-slirp_fmt-helpers.patch
+# For bz#1834477 - CVE-2020-8608 virt:rhel/qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-8.2.0.z]
+Patch922: kvm-dhcpv6-use-slirp_fmt.patch
+# For bz#1834477 - CVE-2020-8608 virt:rhel/qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-8.2.0.z]
+Patch923: kvm-misc-use-slirp_fmt0.patch
+# For bz#1834477 - CVE-2020-8608 virt:rhel/qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-8.2.0.z]
+Patch924: kvm-tftp-use-slirp_fmt0.patch
+# For bz#1834477 - CVE-2020-8608 virt:rhel/qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-8.2.0.z]
+Patch925: kvm-tcp_ctl-use-slirp_fmt.patch
+# For bz#1834477 - CVE-2020-8608 virt:rhel/qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-8.2.0.z]
+Patch926: kvm-tcp_emu-fix-unsafe-snprintf-usages.patch
+# For bz#1816763 - CVE-2019-20382 virt:rhel/qemu-kvm: QEMU: vnc: memory leakage upon disconnect [rhel-8]
+Patch927: kvm-vnc-add-magic-cookie-to-VncState.patch
+# For bz#1816763 - CVE-2019-20382 virt:rhel/qemu-kvm: QEMU: vnc: memory leakage upon disconnect [rhel-8]
+Patch928: kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -2762,6 +2778,22 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Mon Jun 01 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-99.el8_2.2
+- kvm-vnc-add-magic-cookie-to-VncState.patch [bz#1816763]
+- kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch [bz#1816763]
+- Resolves: bz#1816763
+  (CVE-2019-20382 virt:rhel/qemu-kvm: QEMU: vnc: memory leakage upon disconnect [rhel-8])
+
+* Tue May 26 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-99.el8.1
+- kvm-util-add-slirp_fmt-helpers.patch [bz#1834477]
+- kvm-dhcpv6-use-slirp_fmt.patch [bz#1834477]
+- kvm-misc-use-slirp_fmt0.patch [bz#1834477]
+- kvm-tftp-use-slirp_fmt0.patch [bz#1834477]
+- kvm-tcp_ctl-use-slirp_fmt.patch [bz#1834477]
+- kvm-tcp_emu-fix-unsafe-snprintf-usages.patch [bz#1834477]
+- Resolves: bz#1834477
+  (CVE-2020-8608 virt:rhel/qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-8.2.0.z])
+
 * Fri Feb 21 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-99.el8
 - kvm-slirp-disable-tcp_emu.patch [bz#1791677]
 - kvm-target-i386-kvm-initialize-feature-MSRs-very-early.patch [bz#1790308]
