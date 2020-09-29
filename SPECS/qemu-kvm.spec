@@ -76,7 +76,7 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 175%{?dist}
+Release: 175%{?dist}.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -4039,6 +4039,12 @@ Patch1990: kvm-gluster-the-glfs_io_cbk-callback-function-pointer-ad.patch
 Patch1991: kvm-seccomp-set-the-seccomp-filter-to-all-threads.patch
 # For bz#1810408 - CVE-2019-20382 qemu-kvm: QEMU: vnc: memory leakage upon disconnect [rhel-7]
 Patch1992: kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch
+# For bz#1837565 - CVE-2020-1983 qemu-kvm: QEMU: slirp: use-after-free in ip_reass() function in ip_input.c [rhel-7]
+Patch1993: kvm-Fix-use-afte-free-in-ip_reass-CVE-2020-1983.patch
+# For bz#1869693 - CVE-2020-14364 qemu-kvm: QEMU: usb: out-of-bounds r/w access issue while processing usb packets [rhel-7.9.z]
+Patch1994: kvm-usb-check-RNDIS-message-length.patch
+# For bz#1869693 - CVE-2020-14364 qemu-kvm: QEMU: usb: out-of-bounds r/w access issue while processing usb packets [rhel-7.9.z]
+Patch1995: kvm-usb-fix-setup_len-init-CVE-2020-14364.patch
 
 
 BuildRequires: zlib-devel
@@ -6209,6 +6215,9 @@ tar -xf %{SOURCE21}
 %patch1990 -p1
 %patch1991 -p1
 %patch1992 -p1
+%patch1993 -p1
+%patch1994 -p1
+%patch1995 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -6654,6 +6663,18 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Tue Sep 08 2020 Jon Maloy <jmaloy@redhat.com> - 1.5.3-175.el7_9.1
+- Fixing release number for z-stream
+
+* Tue Sep 08 2020 Jon Maloy <jmaloy@redhat.com> - 1.5.3-175.el7
+- kvm-Fix-use-afte-free-in-ip_reass-CVE-2020-1983.patch [bz#1837565]
+- kvm-usb-check-RNDIS-message-length.patch [bz#1869693]
+- kvm-usb-fix-setup_len-init-CVE-2020-14364.patch [bz#1869693]
+- Resolves: bz#1837565
+  (CVE-2020-1983 qemu-kvm: QEMU: slirp: use-after-free in ip_reass() function in ip_input.c [rhel-7])
+- Resolves: bz#1869693
+  (CVE-2020-14364 qemu-kvm: QEMU: usb: out-of-bounds r/w access issue while processing usb packets [rhel-7.9.z])
+
 * Mon Jun 01 2020 Jon Maloy <jmaloy@redhat.com> - 1.5.3-175.el7
 - kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch [bz#1810408]
 - Resolves: bz#1810408
