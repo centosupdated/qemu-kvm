@@ -67,7 +67,7 @@ Obsoletes: %1-rhev
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 2.12.0
-Release: 99%{?dist}.2
+Release: 99%{?dist}.4
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1892,6 +1892,12 @@ Patch926: kvm-tcp_emu-fix-unsafe-snprintf-usages.patch
 Patch927: kvm-vnc-add-magic-cookie-to-VncState.patch
 # For bz#1816763 - CVE-2019-20382 virt:rhel/qemu-kvm: QEMU: vnc: memory leakage upon disconnect [rhel-8]
 Patch928: kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch
+# For bz#1838092 - CVE-2020-10756 virt:8.2/qemu-kvm: QEMU: slirp: networking out-of-bounds read information disclosure vulnerability [rhel-av-8]
+# For bz#1867075 - CVE-2020-10756 virt:8.3/qemu-kvm: QEMU: slirp: networking out-of-bounds read information disclosure vulnerability [rhel-av-8]
+# For bz#1870421 - CVE-2020-10756 virt:rhel/qemu-kvm: QEMU: slirp: networking out-of-bounds read information disclosure vulnerability [rhel-8.2.0.z]
+Patch929: kvm-Drop-bogus-IPv6-messages.patch
+# For bz#1869708 - CVE-2020-14364 qemu-kvm: QEMU: usb: out-of-bounds r/w access issue while processing usb packets [rhel-8.2.0.z]
+Patch930: kvm-usb-fix-setup_len-init-CVE-2020-14364.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -2778,6 +2784,20 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Wed Sep 09 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-99.el8_2.4
+- kvm-usb-fix-setup_len-init-CVE-2020-14364.patch [bz#1869708]
+- Resolves: bz#1869708
+  (CVE-2020-14364 qemu-kvm: QEMU: usb: out-of-bounds r/w access issue while processing usb packets [rhel-8.2.0.z])
+
+* Thu Aug 27 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-99.el8_2.3
+- kvm-Drop-bogus-IPv6-messages.patch [bz#1838092 bz#1867075 bz#1870421]
+- Resolves: bz#1838092
+  (CVE-2020-10756 virt:8.2/qemu-kvm: QEMU: slirp: networking out-of-bounds read information disclosure vulnerability [rhel-av-8])
+- Resolves: bz#1867075
+  (CVE-2020-10756 virt:8.3/qemu-kvm: QEMU: slirp: networking out-of-bounds read information disclosure vulnerability [rhel-av-8])
+- Resolves: bz#1870421
+  (CVE-2020-10756 virt:rhel/qemu-kvm: QEMU: slirp: networking out-of-bounds read information disclosure vulnerability [rhel-8.2.0.z])
+
 * Mon Jun 01 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 2.12.0-99.el8_2.2
 - kvm-vnc-add-magic-cookie-to-VncState.patch [bz#1816763]
 - kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch [bz#1816763]
