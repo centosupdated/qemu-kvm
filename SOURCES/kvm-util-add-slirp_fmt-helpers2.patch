@@ -1,7 +1,7 @@
-From a90900d27423b09f268774dd664fb161a44c1c24 Mon Sep 17 00:00:00 2001
+From cf712371da839a8655506aacc2908f7ffc3988ab Mon Sep 17 00:00:00 2001
 From: jmaloy <jmaloy@redhat.com>
 Date: Thu, 13 Feb 2020 21:08:17 +0100
-Subject: [PATCH 1/2] util: add slirp_fmt() helpers
+Subject: [PATCH 1/6] util: add slirp_fmt() helpers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -9,7 +9,7 @@ Content-Transfer-Encoding: 8bit
 Message-id: <20200213210818.9090-2-jmaloy@redhat.com>
 Patchwork-id: 93831
 O-Subject: [RHEL-7.8 qemu-kvm PATCH 1/2] util: add slirp_fmt() helpers
-Bugzilla: 1798970
+Bugzilla: 1800515
 RH-Acked-by: Maxim Levitsky <mlevitsk@redhat.com>
 RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>

@@ -1,7 +1,7 @@
-From 901de585a893830992a137f6e191434b2f533428 Mon Sep 17 00:00:00 2001
+From 7617de175ec7d3004aa276ffca3f41d721bc4ae5 Mon Sep 17 00:00:00 2001
 From: jmaloy <jmaloy@redhat.com>
 Date: Thu, 13 Feb 2020 21:08:18 +0100
-Subject: [PATCH 2/2] tcp_emu: fix unsafe snprintf() usages
+Subject: [PATCH 2/6] tcp_emu: fix unsafe snprintf() usages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -9,7 +9,7 @@ Content-Transfer-Encoding: 8bit
 Message-id: <20200213210818.9090-3-jmaloy@redhat.com>
 Patchwork-id: 93832
 O-Subject: [RHEL-7.8 qemu-kvm PATCH 2/2] tcp_emu: fix unsafe snprintf() usages
-Bugzilla: 1798970
+Bugzilla: 1800515
 RH-Acked-by: Philippe Mathieu-Daudé <philmd@redhat.com>
 RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>

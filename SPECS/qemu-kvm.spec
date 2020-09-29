@@ -14,7 +14,7 @@
     %global have_usbredir 0
 %endif
 
-%ifnarch s390 s390x %{arm}
+%ifnarch s390 s390x
     %global have_librdma 1
     %global have_tcmalloc 1
 %endif
@@ -40,9 +40,6 @@
 %endif
 %ifarch aarch64
     %global kvm_target    aarch64
-%endif
-%ifarch %{arm}
-    %global kvm_target    arm
 %endif
 
 #Versions of various parts:
@@ -79,13 +76,13 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 173%{?dist}.3
+Release: 175%{?dist}
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
 Group: Development/Tools
 URL: http://www.qemu.org/
-ExclusiveArch: x86_64 %{arm}
+ExclusiveArch: x86_64
 Requires: seabios-bin >= 1.7.2.2-5
 Requires: sgabios-bin
 Requires: seavgabios-bin
@@ -4028,14 +4025,20 @@ Patch1983: kvm-tcp_emu-Fix-oob-access.patch
 Patch1984: kvm-slirp-use-correct-size-while-emulating-IRC-commands.patch
 # For bz#1791560 - CVE-2020-7039 qemu-kvm: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
 Patch1985: kvm-slirp-use-correct-size-while-emulating-commands.patch
-# For bz#1798970 - CVE-2020-8608 qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z]
-Patch1986: kvm-util-add-slirp_fmt-helpers.patch
-# For bz#1798970 - CVE-2020-8608 qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z]
-Patch1987: kvm-tcp_emu-fix-unsafe-snprintf-usages.patch
-# For bz#1822235 - Add support for newer glusterfs [rhel-7.8.z]
-Patch1988: kvm-gluster-Handle-changed-glfs_ftruncate-signature.patch
-# For bz#1822235 - Add support for newer glusterfs [rhel-7.8.z]
-Patch1989: kvm-gluster-the-glfs_io_cbk-callback-function-pointer-ad.patch
+# For bz#1800515 - CVE-2020-8608 qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.9]
+Patch1986: kvm-util-add-slirp_fmt-helpers2.patch
+# For bz#1800515 - CVE-2020-8608 qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.9]
+Patch1987: kvm-tcp_emu-fix-unsafe-snprintf-usages2.patch
+# For bz#1791679 - QEMU: Slirp: disable emulation of tcp programs like ftp IRC etc. [rhel-7]
+Patch1988: kvm-slirp-disable-tcp_emu.patch
+# For bz#1802215 - Add support for newer glusterfs
+Patch1989: kvm-gluster-Handle-changed-glfs_ftruncate-signature.patch
+# For bz#1802215 - Add support for newer glusterfs
+Patch1990: kvm-gluster-the-glfs_io_cbk-callback-function-pointer-ad.patch
+# For bz#1618503 - qemu-kvm: Qemu: seccomp: blacklist is not applied to all threads [rhel-7]
+Patch1991: kvm-seccomp-set-the-seccomp-filter-to-all-threads.patch
+# For bz#1810408 - CVE-2019-20382 qemu-kvm: QEMU: vnc: memory leakage upon disconnect [rhel-7]
+Patch1992: kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch
 
 
 BuildRequires: zlib-devel
@@ -6203,6 +6206,9 @@ tar -xf %{SOURCE21}
 %patch1987 -p1
 %patch1988 -p1
 %patch1989 -p1
+%patch1990 -p1
+%patch1991 -p1
+%patch1992 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -6648,17 +6654,26 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
-* Tue Apr 14 2020 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-173.el7_8.3
-- kvm-gluster-Handle-changed-glfs_ftruncate-signature.patch [bz#1822235]
-- kvm-gluster-the-glfs_io_cbk-callback-function-pointer-ad.patch [bz#1822235]
-- Resolves: bz#1822235
-  (Add support for newer glusterfs [rhel-7.8.z])
+* Mon Jun 01 2020 Jon Maloy <jmaloy@redhat.com> - 1.5.3-175.el7
+- kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch [bz#1810408]
+- Resolves: bz#1810408
+  (CVE-2019-20382 qemu-kvm: QEMU: vnc: memory leakage upon disconnect [rhel-7])
 
-* Wed Mar 04 2020 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-173.el7_8.1
-- kvm-util-add-slirp_fmt-helpers.patch [bz#1798970]
-- kvm-tcp_emu-fix-unsafe-snprintf-usages.patch [bz#1798970]
-- Resolves: bz#1798970
-  (CVE-2020-8608 qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z])
+* Thu Mar 19 2020 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-174.el7
+- kvm-util-add-slirp_fmt-helpers2.patch [bz#1800515]
+- kvm-tcp_emu-fix-unsafe-snprintf-usages2.patch [bz#1800515]
+- kvm-slirp-disable-tcp_emu.patch [bz#1791679]
+- kvm-gluster-Handle-changed-glfs_ftruncate-signature.patch [bz#1802215]
+- kvm-gluster-the-glfs_io_cbk-callback-function-pointer-ad.patch [bz#1802215]
+- kvm-seccomp-set-the-seccomp-filter-to-all-threads.patch [bz#1618503]
+- Resolves: bz#1618503
+  (qemu-kvm: Qemu: seccomp: blacklist is not applied to all threads [rhel-7])
+- Resolves: bz#1791679
+  (QEMU: Slirp: disable emulation of tcp programs like ftp IRC etc. [rhel-7])
+- Resolves: bz#1800515
+  (CVE-2020-8608 qemu-kvm: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.9])
+- Resolves: bz#1802215
+  (Add support for newer glusterfs)
 
 * Thu Jan 23 2020 Miroslav Rezanina <mrezanin@redhat.com> - 1.5.3-173.el7
 - kvm-tcp_emu-Fix-oob-access.patch [bz#1791560]

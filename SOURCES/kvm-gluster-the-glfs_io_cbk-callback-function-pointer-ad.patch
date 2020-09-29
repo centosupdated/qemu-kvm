@@ -1,19 +1,16 @@
-From 0ac5c46ee89604090f766124d67b6530433140fd Mon Sep 17 00:00:00 2001
-From: Miroslav Rezanina <mrezanin@redhat.com>
-Date: Tue, 14 Apr 2020 07:08:27 +0200
-Subject: [PATCH 2/2] gluster: the glfs_io_cbk callback function pointer adds
+From b9bf902e0a6739ba5db697fbd9b8f063dd130618 Mon Sep 17 00:00:00 2001
+From: Maxim Levitsky <mlevitsk@redhat.com>
+Date: Sun, 16 Feb 2020 16:02:25 +0100
+Subject: [PATCH 5/6] gluster: the glfs_io_cbk callback function pointer adds
  pre/post stat args
 
-RH-Author: Miroslav Rezanina <mrezanin@redhat.com>
-Message-id: <5ef3ecfcbfd79eda54fef2609efd3c7cb5710630.1586442545.git.mrezanin@redhat.com>
-Patchwork-id: 94623
-O-Subject: [RHEL-7.8 qemu-kvm PATCH 2/2] gluster: the glfs_io_cbk callback function pointer adds pre/post stat args
-Bugzilla: 1822235
-RH-Acked-by: John Snow <jsnow@redhat.com>
-RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
+Message-id: <20200216160225.22498-3-mlevitsk@redhat.com>
+Patchwork-id: 93880
+O-Subject: [RHEL-7.9 qemu-kvm PATCH 2/2] gluster: the glfs_io_cbk callback function pointer adds pre/post stat args
+Bugzilla: 1802215
+RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Max Reitz <mreitz@redhat.com>
-
-From: Miroslav Rezanina <mrezanin@redhat.com>
+RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
 
 From: Niels de Vos <ndevos@redhat.com>
 

@@ -1,18 +1,15 @@
-From c8c95fc7f40ace3e7125bcd2cbec1a7c39627503 Mon Sep 17 00:00:00 2001
-From: Miroslav Rezanina <mrezanin@redhat.com>
-Date: Tue, 14 Apr 2020 07:08:25 +0200
-Subject: [PATCH 1/2] gluster: Handle changed glfs_ftruncate signature
+From b5c74112b314c185335de246c465d14ef68509a3 Mon Sep 17 00:00:00 2001
+From: Maxim Levitsky <mlevitsk@redhat.com>
+Date: Sun, 16 Feb 2020 16:02:24 +0100
+Subject: [PATCH 4/6] gluster: Handle changed glfs_ftruncate signature
 
-RH-Author: Miroslav Rezanina <mrezanin@redhat.com>
-Message-id: <251e640171ad2596aa802518bbb936478c34c39c.1586442545.git.mrezanin@redhat.com>
-Patchwork-id: 94621
-O-Subject: [RHEL-7.8 qemu-kvm PATCH 1/2] gluster: Handle changed glfs_ftruncate signature
-Bugzilla: 1822235
-RH-Acked-by: John Snow <jsnow@redhat.com>
-RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
+Message-id: <20200216160225.22498-2-mlevitsk@redhat.com>
+Patchwork-id: 93881
+O-Subject: [RHEL-7.9 qemu-kvm PATCH 1/2] gluster: Handle changed glfs_ftruncate signature
+Bugzilla: 1802215
+RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Max Reitz <mreitz@redhat.com>
-
-From: Miroslav Rezanina <mrezanin@redhat.com>
+RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
 
 From: Prasanna Kumar Kalever <prasanna.kalever@redhat.com>
 
@@ -28,6 +25,7 @@ Signed-off-by: Kevin Wolf <kwolf@redhat.com>
 (cherry picked from commit e014dbe74e0484188164c61ff6843f8a04a8cb9d)
 Signed-off-by: Maxim Levitsky <mlevitsk@redhat.com>
 
+RHEL: fixed conflicts
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  block/gluster.c |  5 +++++
