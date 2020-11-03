@@ -1,19 +1,19 @@
-From 1406157e5944e023b07a644d5a8377db708134e8 Mon Sep 17 00:00:00 2001
+From ab87c0ed2a8f0a626099261a3028bc34cfac3929 Mon Sep 17 00:00:00 2001
 From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
-Date: Wed, 15 Jan 2020 12:07:42 +0100
-Subject: [PATCH 4/7] xhci: recheck slot status
+Date: Tue, 14 Jan 2020 20:23:31 +0000
+Subject: [PATCH 5/5] xhci: recheck slot status
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
-Message-id: <20200115120742.19583-3-dgilbert@redhat.com>
-Patchwork-id: 93353
-O-Subject: [RHEL-8.2.0 qemu-kvm PATCH 2/2] xhci: recheck slot status
-Bugzilla: 1752320
-RH-Acked-by: Gerd Hoffmann <kraxel@redhat.com>
-RH-Acked-by: Philippe Mathieu-Daudé <philmd@redhat.com>
+Message-id: <20200114202331.51831-3-dgilbert@redhat.com>
+Patchwork-id: 93345
+O-Subject: [RHEL-AV-8.2.0 qemu-kvm PATCH 2/2] xhci: recheck slot status
+Bugzilla: 1790844
 RH-Acked-by: Peter Xu <peterx@redhat.com>
+RH-Acked-by: Philippe Mathieu-Daudé <philmd@redhat.com>
+RH-Acked-by: Gerd Hoffmann <kraxel@redhat.com>
 
 From: Gerd Hoffmann <kraxel@redhat.com>
 
@@ -27,16 +27,16 @@ Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
 Reviewed-by: Philippe Mathieu-Daudé <philmd@redhat.com>
 Message-id: 20200107083606.12393-1-kraxel@redhat.com
 (cherry picked from commit 236846a019c4f7aa3111026fc9a1fe09684c8978)
-Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
 ---
  hw/usb/hcd-xhci.c | 15 ++++++++++++---
  1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/hw/usb/hcd-xhci.c b/hw/usb/hcd-xhci.c
-index 45fcce3..e63a603 100644
+index d2b9744..646c78c 100644
 --- a/hw/usb/hcd-xhci.c
 +++ b/hw/usb/hcd-xhci.c
-@@ -1853,6 +1853,13 @@ static void xhci_kick_ep(XHCIState *xhci, unsigned int slotid,
+@@ -1861,6 +1861,13 @@ static void xhci_kick_ep(XHCIState *xhci, unsigned int slotid,
      xhci_kick_epctx(epctx, streamid);
  }
  
@@ -50,7 +50,7 @@ index 45fcce3..e63a603 100644
  static void xhci_kick_epctx(XHCIEPContext *epctx, unsigned int streamid)
  {
      XHCIState *xhci = epctx->xhci;
-@@ -1870,9 +1877,7 @@ static void xhci_kick_epctx(XHCIEPContext *epctx, unsigned int streamid)
+@@ -1878,9 +1885,7 @@ static void xhci_kick_epctx(XHCIEPContext *epctx, unsigned int streamid)
  
      /* If the device has been detached, but the guest has not noticed this
         yet the 2 above checks will succeed, but we must NOT continue */
@@ -61,7 +61,7 @@ index 45fcce3..e63a603 100644
          return;
      }
  
-@@ -1968,6 +1973,10 @@ static void xhci_kick_epctx(XHCIEPContext *epctx, unsigned int streamid)
+@@ -1987,6 +1992,10 @@ static void xhci_kick_epctx(XHCIEPContext *epctx, unsigned int streamid)
          } else {
              xhci_fire_transfer(xhci, xfer, epctx);
          }

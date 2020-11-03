@@ -1,19 +1,19 @@
-From 2a4ee2d1702febccc0d81c1724eb61cb654ed72f Mon Sep 17 00:00:00 2001
+From 5dc50c6bca059a9cda6677b1fd0187df1de78ed7 Mon Sep 17 00:00:00 2001
 From: jmaloy <jmaloy@redhat.com>
-Date: Thu, 14 May 2020 21:13:09 +0100
-Subject: [PATCH 1/6] util: add slirp_fmt() helpers
+Date: Thu, 13 Feb 2020 15:50:48 +0000
+Subject: [PATCH 2/7] util: add slirp_fmt() helpers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: jmaloy <jmaloy@redhat.com>
-Message-id: <20200514211314.1534001-2-jmaloy@redhat.com>
-Patchwork-id: 96585
-O-Subject: [RHEL-8.2.0 qemu-kvm PATCH v2 1/6] util: add slirp_fmt() helpers
-Bugzilla: 1834477
+Message-id: <20200213155049.3936-2-jmaloy@redhat.com>
+Patchwork-id: 93824
+O-Subject: [RHEL-AV-8.2.0 qemu-kvm PATCH 1/2] util: add slirp_fmt() helpers
+Bugzilla: 1798994
+RH-Acked-by: Eduardo Habkost <ehabkost@redhat.com>
+RH-Acked-by: Philippe Mathieu-Daudé <philmd@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
-RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
-RH-Acked-by: Kevin Wolf <kwolf@redhat.com>
 
 From: Marc-André Lureau <marcandre.lureau@redhat.com>
 
@@ -34,35 +34,32 @@ way libslirp usually expect:
 - fmt0() will always \0 end
 
 - return the number of bytes actually written (instead of what would
-  have been written, which would usually result in OOB later), including
-  the ending \0 for fmt0()
+have been written, which would usually result in OOB later), including
+the ending \0 for fmt0()
 
 - warn if truncation happened (instead of ignoring)
 
-  Other less common cases can still be handled with strcpy/snprintf() etc.
+Other less common cases can still be handled with strcpy/snprintf() etc.
 
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 Reviewed-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Message-Id: <20200127092414.169796-2-marcandre.lureau@redhat.com>
-
-(cherry-picked from libslirp commit 30648c03b27fb8d9611b723184216cd3174b6775)
-Manual cherry pick, since there is no util.c file in this code version.
-Instead, we add the new functions to the file misc.c.
-
+(cherry picked from libslirp commit 30648c03b27fb8d9611b723184216cd3174b6775)
 Signed-off-by: Jon Maloy <jmaloy@redhat.com>
+
 Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
 ---
- slirp/misc.c  | 62 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- slirp/slirp.h |  2 ++
- 2 files changed, 64 insertions(+)
+ slirp/src/util.c | 62 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ slirp/src/util.h |  3 +++
+ 2 files changed, 65 insertions(+)
 
-diff --git a/slirp/misc.c b/slirp/misc.c
-index 260187b..035b9ab 100644
---- a/slirp/misc.c
-+++ b/slirp/misc.c
-@@ -293,3 +293,65 @@ void slirp_connection_info(Slirp *slirp, Monitor *mon)
-                        so->so_rcv.sb_cc, so->so_snd.sb_cc);
+diff --git a/slirp/src/util.c b/slirp/src/util.c
+index e596087..e3b6257 100644
+--- a/slirp/src/util.c
++++ b/slirp/src/util.c
+@@ -364,3 +364,65 @@ void slirp_pstrcpy(char *buf, int buf_size, const char *str)
      }
+     *q = '\0';
  }
 +
 +static int slirp_vsnprintf(char *str, size_t size,
@@ -126,17 +123,17 @@ index 260187b..035b9ab 100644
 +
 +    return rv;
 +}
-diff --git a/slirp/slirp.h b/slirp/slirp.h
-index 06febfc..49b8c2c 100644
---- a/slirp/slirp.h
-+++ b/slirp/slirp.h
-@@ -292,5 +292,7 @@ uint8_t tcp_tos(struct socket *);
- int tcp_emu(struct socket *, struct mbuf *);
- int tcp_ctl(struct socket *);
- struct tcpcb *tcp_drop(struct tcpcb *tp, int err);
+diff --git a/slirp/src/util.h b/slirp/src/util.h
+index 3c6223c..0558dfc 100644
+--- a/slirp/src/util.h
++++ b/slirp/src/util.h
+@@ -177,4 +177,7 @@ static inline int slirp_socket_set_fast_reuse(int fd)
+ 
+ void slirp_pstrcpy(char *buf, int buf_size, const char *str);
+ 
 +int slirp_fmt(char *str, size_t size, const char *format, ...);
 +int slirp_fmt0(char *str, size_t size, const char *format, ...);
- 
++
  #endif
 -- 
 1.8.3.1

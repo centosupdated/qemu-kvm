@@ -1,15 +1,15 @@
-From 83da09b513ecdc9225188de859f4d35184094522 Mon Sep 17 00:00:00 2001
+From 8bf4f561262d9282cebdb3418cdb9a69c92216a0 Mon Sep 17 00:00:00 2001
 From: Julia Suvorova <jusual@redhat.com>
-Date: Tue, 4 Feb 2020 18:20:06 +0000
-Subject: [PATCH 5/6] virtio: reset region cache when on queue deletion
+Date: Wed, 19 Feb 2020 21:34:30 +0000
+Subject: [PATCH 6/7] virtio: reset region cache when on queue deletion
 
 RH-Author: Julia Suvorova <jusual@redhat.com>
-Message-id: <20200204182007.183537-4-jusual@redhat.com>
-Patchwork-id: 93704
-O-Subject: [RHEL-8.2.0 qemu-kvm PATCH 3/4] virtio: reset region cache when on queue deletion
-Bugzilla: 1708480
-RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
-RH-Acked-by: Cornelia Huck <cohuck@redhat.com>
+Message-id: <20200219213431.11913-4-jusual@redhat.com>
+Patchwork-id: 93982
+O-Subject: [RHEL-AV-8.2.0 qemu-kvm PATCH 3/4] virtio: reset region cache when on queue deletion
+Bugzilla: 1791590
+RH-Acked-by: Danilo de Paula <ddepaula@redhat.com>
+RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
 RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
 
 From: Yuri Benditovich <yuri.benditovich@daynix.com>
@@ -30,13 +30,13 @@ Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
  1 file changed, 1 insertion(+)
 
 diff --git a/hw/virtio/virtio.c b/hw/virtio/virtio.c
-index 624f6e2..c105873 100644
+index e6a9ba4..f644d9a 100644
 --- a/hw/virtio/virtio.c
 +++ b/hw/virtio/virtio.c
-@@ -1607,6 +1607,7 @@ void virtio_delete_queue(VirtQueue *vq)
-     vq->vring.num_default = 0;
-     vq->handle_output = NULL;
+@@ -2343,6 +2343,7 @@ void virtio_delete_queue(VirtQueue *vq)
      vq->handle_aio_output = NULL;
+     g_free(vq->used_elems);
+     vq->used_elems = NULL;
 +    virtio_virtqueue_reset_region_cache(vq);
  }
  
