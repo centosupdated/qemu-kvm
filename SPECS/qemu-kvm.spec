@@ -14,7 +14,7 @@
     %global have_usbredir 0
 %endif
 
-%ifnarch s390 s390x %{arm}
+%ifnarch s390 s390x
     %global have_librdma 1
     %global have_tcmalloc 1
 %endif
@@ -40,9 +40,6 @@
 %endif
 %ifarch aarch64
     %global kvm_target    aarch64
-%endif
-%ifarch %{arm}
-    %global kvm_target    arm
 %endif
 
 #Versions of various parts:
@@ -79,13 +76,13 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 175%{?dist}.1
+Release: 175%{?dist}.3
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
 Group: Development/Tools
 URL: http://www.qemu.org/
-ExclusiveArch: x86_64 %{arm}
+ExclusiveArch: x86_64
 Requires: seabios-bin >= 1.7.2.2-5
 Requires: sgabios-bin
 Requires: seavgabios-bin
@@ -4048,6 +4045,12 @@ Patch1993: kvm-Fix-use-afte-free-in-ip_reass-CVE-2020-1983.patch
 Patch1994: kvm-usb-check-RNDIS-message-length.patch
 # For bz#1869693 - CVE-2020-14364 qemu-kvm: QEMU: usb: out-of-bounds r/w access issue while processing usb packets [rhel-7.9.z]
 Patch1995: kvm-usb-fix-setup_len-init-CVE-2020-14364.patch
+# For bz#1860960 - CVE-2020-16092 qemu-kvm: QEMU: reachable assertion failure in net_tx_pkt_add_raw_fragment() in hw/net/net_tx_pkt.c [rhel-7.9.z]
+Patch1996: kvm-hw-net-vmxnet_tx_pkt-fix-assertion-failure-in-vmxnet.patch
+# For bz#1842923 - CVE-2020-13765 qemu-kvm: QEMU: loader: OOB access while loading registered ROM may lead to code execution [rhel-7.9.z]
+Patch1997: kvm-hw-core-loader-Fix-possible-crash-in-rom_copy.patch
+# For bz#1884997 - qemu-kvm FTBFS on rhel7.9
+Patch1998: kvm-Suppress-prototype-warning-for-nss-headers.patch
 
 
 BuildRequires: zlib-devel
@@ -6221,6 +6224,9 @@ tar -xf %{SOURCE21}
 %patch1993 -p1
 %patch1994 -p1
 %patch1995 -p1
+%patch1996 -p1
+%patch1997 -p1
+%patch1998 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -6666,6 +6672,19 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Tue Jan 05 2021 Jon Maloy <jmaloy@redhat.com> - 1.5.3-175.el7_9.3
+- kvm-Suppress-prototype-warning-for-nss-headers.patch [bz#1884997]
+- Resolves: bz#1884997
+  (qemu-kvm FTBFS on rhel7.9)
+
+* Tue Nov 17 2020 Jon Maloy <jmaloy@redhat.com> - 1.5.3-175.el7_9.2
+- kvm-hw-net-vmxnet_tx_pkt-fix-assertion-failure-in-vmxnet.patch [bz#1860960]
+- kvm-hw-core-loader-Fix-possible-crash-in-rom_copy.patch [bz#1842923]
+- Resolves: bz#1842923
+  (CVE-2020-13765 qemu-kvm: QEMU: loader: OOB access while loading registered ROM may lead to code execution [rhel-7.9.z])
+- Resolves: bz#1860960
+  (CVE-2020-16092 qemu-kvm: QEMU: reachable assertion failure in net_tx_pkt_add_raw_fragment() in hw/net/net_tx_pkt.c [rhel-7.9.z])
+
 * Tue Sep 08 2020 Jon Maloy <jmaloy@redhat.com> - 1.5.3-175.el7_9.1
 - Fixing release number for z-stream
 
