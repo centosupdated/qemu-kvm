@@ -67,7 +67,7 @@ Obsoletes: %1-rhev
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 4.2.0
-Release: 34%{?dist}.1
+Release: 34%{?dist}.3
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -940,6 +940,28 @@ Patch391: kvm-s390x-protvirt-allow-to-IPL-secure-guests-with-no-re.patch
 Patch392: kvm-usb-fix-setup_len-init-CVE-2020-14364.patch
 # For bz#1890885 - qemu use SCMP_ACT_TRAP even SCMP_ACT_KILL_PROCESS is available [rhel-8.3.0.z]
 Patch393: kvm-seccomp-fix-killing-of-whole-process-instead-of-thre.patch
+# For bz#1900578 - qemu-ga aborts after guest-shutdown command [rhel-8.3.0.z]
+Patch394: kvm-qga-fix-assert-regression-on-guest-shutdown.patch
+# For bz#1913818 - Report logical_name for disks without mounted file-system [rhel-8.3.0.z]
+Patch395: kvm-qapi-enable-use-of-g_autoptr-with-QAPI-types.patch
+# For bz#1913818 - Report logical_name for disks without mounted file-system [rhel-8.3.0.z]
+Patch396: kvm-error-Fix-examples-in-error.h-s-big-comment.patch
+# For bz#1913818 - Report logical_name for disks without mounted file-system [rhel-8.3.0.z]
+Patch397: kvm-error-Improve-error.h-s-big-comment.patch
+# For bz#1913818 - Report logical_name for disks without mounted file-system [rhel-8.3.0.z]
+Patch398: kvm-error-Document-Error-API-usage-rules.patch
+# For bz#1913818 - Report logical_name for disks without mounted file-system [rhel-8.3.0.z]
+Patch399: kvm-error-New-macro-ERRP_GUARD.patch
+# For bz#1913818 - Report logical_name for disks without mounted file-system [rhel-8.3.0.z]
+Patch400: kvm-qga-add-command-guest-get-disks.patch
+# For bz#1913818 - Report logical_name for disks without mounted file-system [rhel-8.3.0.z]
+Patch401: kvm-qga-add-implementation-of-guest-get-disks-for-Linux.patch
+# For bz#1913818 - Report logical_name for disks without mounted file-system [rhel-8.3.0.z]
+Patch402: kvm-qga-add-implementation-of-guest-get-disks-for-Window.patch
+# For bz#1913818 - Report logical_name for disks without mounted file-system [rhel-8.3.0.z]
+Patch403: kvm-qga-fix-missing-closedir-in-qmp_guest_get_disks.patch
+# For bz#1913818 - Report logical_name for disks without mounted file-system [rhel-8.3.0.z]
+Patch404: kvm-qga-update-schema-for-guest-get-disks-dependents-fie.patch
 
 BuildRequires: wget
 BuildRequires: rpm-build
@@ -1875,6 +1897,25 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Fri Feb 05 2021 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 4.2.0-34.el8_3.3
+- kvm-qapi-enable-use-of-g_autoptr-with-QAPI-types.patch [bz#1913818]
+- kvm-error-Fix-examples-in-error.h-s-big-comment.patch [bz#1913818]
+- kvm-error-Improve-error.h-s-big-comment.patch [bz#1913818]
+- kvm-error-Document-Error-API-usage-rules.patch [bz#1913818]
+- kvm-error-New-macro-ERRP_GUARD.patch [bz#1913818]
+- kvm-qga-add-command-guest-get-disks.patch [bz#1913818]
+- kvm-qga-add-implementation-of-guest-get-disks-for-Linux.patch [bz#1913818]
+- kvm-qga-add-implementation-of-guest-get-disks-for-Window.patch [bz#1913818]
+- kvm-qga-fix-missing-closedir-in-qmp_guest_get_disks.patch [bz#1913818]
+- kvm-qga-update-schema-for-guest-get-disks-dependents-fie.patch [bz#1913818]
+- Resolves: bz#1913818
+  (Report logical_name for disks without mounted file-system [rhel-8.3.0.z])
+
+* Wed Dec 09 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 4.2.0-34.el8_3.2
+- kvm-qga-fix-assert-regression-on-guest-shutdown.patch [bz#1900578]
+- Resolves: bz#1900578
+  (qemu-ga aborts after guest-shutdown command [rhel-8.3.0.z])
+
 * Mon Nov 23 2020 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 4.2.0-34.el8_3.1
 - kvm-seccomp-fix-killing-of-whole-process-instead-of-thre.patch [bz#1890885]
 - Resolves: bz#1890885
