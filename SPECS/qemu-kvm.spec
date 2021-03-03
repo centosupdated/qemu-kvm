@@ -67,7 +67,7 @@ Obsoletes: %1-rhev
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 4.2.0
-Release: 34%{?dist}.3
+Release: 34%{?dist}.4
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -962,6 +962,12 @@ Patch402: kvm-qga-add-implementation-of-guest-get-disks-for-Window.patch
 Patch403: kvm-qga-fix-missing-closedir-in-qmp_guest_get_disks.patch
 # For bz#1913818 - Report logical_name for disks without mounted file-system [rhel-8.3.0.z]
 Patch404: kvm-qga-update-schema-for-guest-get-disks-dependents-fie.patch
+# For bz#1919109 - CVE-2020-35517 virt:rhel/qemu-kvm: QEMU: virtiofsd: potential privileged host device access from guest [rhel-8.3.0.z]
+Patch405: kvm-virtiofsd-extract-lo_do_open-from-lo_open.patch
+# For bz#1919109 - CVE-2020-35517 virt:rhel/qemu-kvm: QEMU: virtiofsd: potential privileged host device access from guest [rhel-8.3.0.z]
+Patch406: kvm-virtiofsd-optionally-return-inode-pointer-from-lo_do.patch
+# For bz#1919109 - CVE-2020-35517 virt:rhel/qemu-kvm: QEMU: virtiofsd: potential privileged host device access from guest [rhel-8.3.0.z]
+Patch407: kvm-virtiofsd-prevent-opening-of-special-files-CVE-2020-.patch
 
 BuildRequires: wget
 BuildRequires: rpm-build
@@ -1897,6 +1903,13 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Wed Feb 10 2021 Jon Maloy <jmaloy@redhat.com> - 4.2.0-34.el8_3.4
+- kvm-virtiofsd-extract-lo_do_open-from-lo_open.patch [bz#1919109]
+- kvm-virtiofsd-optionally-return-inode-pointer-from-lo_do.patch [bz#1919109]
+- kvm-virtiofsd-prevent-opening-of-special-files-CVE-2020-.patch [bz#1919109]
+- Resolves: bz#1919109
+  (CVE-2020-35517 virt:rhel/qemu-kvm: QEMU: virtiofsd: potential privileged host device access from guest [rhel-8.3.0.z])
+
 * Fri Feb 05 2021 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 4.2.0-34.el8_3.3
 - kvm-qapi-enable-use-of-g_autoptr-with-QAPI-types.patch [bz#1913818]
 - kvm-error-Fix-examples-in-error.h-s-big-comment.patch [bz#1913818]
