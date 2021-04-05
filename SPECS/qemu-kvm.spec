@@ -67,7 +67,7 @@ Obsoletes: %1-rhev
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 4.2.0
-Release: 34%{?dist}.4
+Release: 34%{?dist}.5
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -968,6 +968,8 @@ Patch405: kvm-virtiofsd-extract-lo_do_open-from-lo_open.patch
 Patch406: kvm-virtiofsd-optionally-return-inode-pointer-from-lo_do.patch
 # For bz#1919109 - CVE-2020-35517 virt:rhel/qemu-kvm: QEMU: virtiofsd: potential privileged host device access from guest [rhel-8.3.0.z]
 Patch407: kvm-virtiofsd-prevent-opening-of-special-files-CVE-2020-.patch
+# For bz#1939493 - CVE-2020-10756 virt:rhel/qemu-kvm: QEMU: slirp: networking out-of-bounds read information disclosure vulnerability [rhel-8.3.0.z] [rhel-8.3.0.z]
+Patch408: kvm-Drop-bogus-IPv6-messages.patch
 
 BuildRequires: wget
 BuildRequires: rpm-build
@@ -1903,6 +1905,11 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Mon Mar 22 2021 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 4.2.0-34.el8_3.5
+- kvm-Drop-bogus-IPv6-messages.patch [bz#1939493]
+- Resolves: bz#1939493
+  (CVE-2020-10756 virt:rhel/qemu-kvm: QEMU: slirp: networking out-of-bounds read information disclosure vulnerability [rhel-8.3.0.z] [rhel-8.3.0.z])
+
 * Wed Feb 10 2021 Jon Maloy <jmaloy@redhat.com> - 4.2.0-34.el8_3.4
 - kvm-virtiofsd-extract-lo_do_open-from-lo_open.patch [bz#1919109]
 - kvm-virtiofsd-optionally-return-inode-pointer-from-lo_do.patch [bz#1919109]
