@@ -1,14 +1,14 @@
-From 5a26d7e5d858b3d608e885351099a12dcc4ae1da Mon Sep 17 00:00:00 2001
+From f2c0b07088966c396ddcee54f4bed97cdb01192f Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
-Date: Wed, 10 Feb 2021 00:02:16 -0500
+Date: Tue, 9 Feb 2021 23:14:55 -0500
 Subject: [PATCH 2/3] virtiofsd: optionally return inode pointer from
  lo_do_lookup()
 
 RH-Author: Jon Maloy <jmaloy@redhat.com>
-Message-id: <20210210000217.1561306-3-jmaloy@redhat.com>
-Patchwork-id: 101026
-O-Subject: [RHEL-8.3.0.z qemu-kvm PATCH 2/3] virtiofsd: optionally return inode pointer from lo_do_lookup()
-Bugzilla: 1919109
+Message-id: <20210209231456.1555472-3-jmaloy@redhat.com>
+Patchwork-id: 101022
+O-Subject: [RHEL-8.4.0 qemu-kvm PATCH 2/3] virtiofsd: optionally return inode pointer from lo_do_lookup()
+Bugzilla: 1919111
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Greg Kurz <gkurz@redhat.com>
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>

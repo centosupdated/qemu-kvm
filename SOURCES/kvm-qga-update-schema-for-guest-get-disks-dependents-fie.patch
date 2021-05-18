@@ -1,22 +1,20 @@
-From 0829b1e0a9ca1a8270e138beb0c58b0b1ad67c9a Mon Sep 17 00:00:00 2001
+From ff881d64d3f29825ab093eb2be183658226ccba3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>
-Date: Fri, 8 Jan 2021 07:41:01 -0500
-Subject: [PATCH 10/10] qga: update schema for guest-get-disks 'dependents'
+Date: Wed, 16 Dec 2020 16:06:15 -0500
+Subject: [PATCH 14/14] qga: update schema for guest-get-disks 'dependents'
  field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Marc-André Lureau <marcandre.lureau@redhat.com>
-Message-id: <20210108074101.290008-11-marcandre.lureau@redhat.com>
-Patchwork-id: 100529
-O-Subject: [RHEL-8.3.0.z qemu-kvm PATCH 10/10] qga: update schema for guest-get-disks 'dependents' field
-Bugzilla: 1913818
-RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
-RH-Acked-by: Philippe Mathieu-Daudé <philmd@redhat.com>
-RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
-
-From: Marc-André Lureau <marcandre.lureau@redhat.com>
+Message-id: <20201216160615.324213-11-marcandre.lureau@redhat.com>
+Patchwork-id: 100480
+O-Subject: [RHEL-8.4.0 qemu-kvm PATCH v2 10/10] qga: update schema for guest-get-disks 'dependents' field
+Bugzilla: 1859494
+RH-Acked-by: Danilo de Paula <ddepaula@redhat.com>
+RH-Acked-by: Sergio Lopez Pascual <slp@redhat.com>
+RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 
 From: Michael Roth <michael.roth@amd.com>
 
@@ -50,10 +48,10 @@ Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
  2 files changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/qga/commands-posix.c b/qga/commands-posix.c
-index 1a9c2cbc3e6..38bc9a229db 100644
+index 9a170dee14c..c02373cdf7d 100644
 --- a/qga/commands-posix.c
 +++ b/qga/commands-posix.c
-@@ -1226,6 +1226,7 @@ static void get_disk_deps(const char *disk_dir, GuestDiskInfo *disk)
+@@ -1287,6 +1287,7 @@ static void get_disk_deps(const char *disk_dir, GuestDiskInfo *disk)
          g_debug("failed to list entries in %s", deps_dir);
          return;
      }
@@ -61,7 +59,7 @@ index 1a9c2cbc3e6..38bc9a229db 100644
      while ((dep = g_dir_read_name(dp_deps)) != NULL) {
          g_autofree char *dep_dir = NULL;
          strList *dep_item = NULL;
-@@ -1238,8 +1239,8 @@ static void get_disk_deps(const char *disk_dir, GuestDiskInfo *disk)
+@@ -1299,8 +1300,8 @@ static void get_disk_deps(const char *disk_dir, GuestDiskInfo *disk)
              g_debug("  adding dependent device: %s", dev_name);
              dep_item = g_new0(strList, 1);
              dep_item->value = dev_name;
@@ -72,7 +70,7 @@ index 1a9c2cbc3e6..38bc9a229db 100644
          }
      }
      g_dir_close(dp_deps);
-@@ -1292,8 +1293,9 @@ static GuestDiskInfoList *get_disk_partitions(
+@@ -1353,8 +1354,9 @@ static GuestDiskInfoList *get_disk_partitions(
          partition->name = dev_name;
          partition->partition = true;
          /* Add parent disk as dependent for easier tracking of hierarchy */

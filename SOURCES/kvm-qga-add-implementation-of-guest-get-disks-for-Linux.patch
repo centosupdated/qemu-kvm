@@ -1,21 +1,19 @@
-From 7be40868e976b12107a0111dcd5ee5fe77e9df61 Mon Sep 17 00:00:00 2001
+From 086957b970a8f4165249589e2bc0cc08d1800db3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>
-Date: Fri, 8 Jan 2021 07:40:58 -0500
-Subject: [PATCH 07/10] qga: add implementation of guest-get-disks for Linux
+Date: Wed, 16 Dec 2020 16:06:12 -0500
+Subject: [PATCH 11/14] qga: add implementation of guest-get-disks for Linux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Marc-André Lureau <marcandre.lureau@redhat.com>
-Message-id: <20210108074101.290008-8-marcandre.lureau@redhat.com>
-Patchwork-id: 100526
-O-Subject: [RHEL-8.3.0.z qemu-kvm PATCH 07/10] qga: add implementation of guest-get-disks for Linux
-Bugzilla: 1913818
-RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
-RH-Acked-by: Philippe Mathieu-Daudé <philmd@redhat.com>
-RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
-
-From: Marc-André Lureau <marcandre.lureau@redhat.com>
+Message-id: <20201216160615.324213-8-marcandre.lureau@redhat.com>
+Patchwork-id: 100478
+O-Subject: [RHEL-8.4.0 qemu-kvm PATCH v2 07/10] qga: add implementation of guest-get-disks for Linux
+Bugzilla: 1859494
+RH-Acked-by: Danilo de Paula <ddepaula@redhat.com>
+RH-Acked-by: Sergio Lopez Pascual <slp@redhat.com>
+RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 
 From: Tomáš Golembiovský <tgolembi@redhat.com>
 
@@ -66,19 +64,17 @@ Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 *add missing stub for !defined(CONFIG_FSFREEZE)
 *remove unused deps_dir variable
 Signed-off-by: Michael Roth <michael.roth@amd.com>
-
 (cherry picked from commit fed3956429d560a06fc2d2fcf1a01efb58659f87)
-Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
 ---
  qga/commands-posix.c | 303 +++++++++++++++++++++++++++++++++++++++++--
  1 file changed, 292 insertions(+), 11 deletions(-)
 
 diff --git a/qga/commands-posix.c b/qga/commands-posix.c
-index 9b690f3cceb..af80bb7ccbb 100644
+index 5095104afc0..96f5ddafd3a 100644
 --- a/qga/commands-posix.c
 +++ b/qga/commands-posix.c
-@@ -1091,13 +1091,27 @@ static void build_guest_fsinfo_for_virtual_device(char const *syspath,
+@@ -1152,13 +1152,27 @@ static void build_guest_fsinfo_for_virtual_device(char const *syspath,
      closedir(dir);
  }
  
@@ -107,7 +103,7 @@ index 9b690f3cceb..af80bb7ccbb 100644
      if (!syspath) {
          error_setg_errno(errp, errno, "realpath(\"%s\")", devpath);
          return;
-@@ -1108,16 +1122,281 @@ static void build_guest_fsinfo_for_device(char const *devpath,
+@@ -1169,16 +1183,281 @@ static void build_guest_fsinfo_for_device(char const *devpath,
      }
  
      g_debug("  parse sysfs path '%s'", syspath);
@@ -392,7 +388,7 @@ index 9b690f3cceb..af80bb7ccbb 100644
  /* Return a list of the disk device(s)' info which @mount lies on */
  static GuestFilesystemInfo *build_guest_fsinfo(struct FsMount *mount,
                                                 Error **errp)
-@@ -2709,6 +2988,13 @@ int64_t qmp_guest_fsfreeze_thaw(Error **errp)
+@@ -2770,6 +3049,13 @@ int64_t qmp_guest_fsfreeze_thaw(Error **errp)
  
      return 0;
  }
@@ -406,7 +402,7 @@ index 9b690f3cceb..af80bb7ccbb 100644
  #endif /* CONFIG_FSFREEZE */
  
  #if !defined(CONFIG_FSTRIM)
-@@ -2745,7 +3031,8 @@ GList *ga_command_blacklist_init(GList *blacklist)
+@@ -2806,7 +3092,8 @@ GList *ga_command_blacklist_init(GList *blacklist)
          const char *list[] = {
              "guest-get-fsinfo", "guest-fsfreeze-status",
              "guest-fsfreeze-freeze", "guest-fsfreeze-freeze-list",
@@ -416,7 +412,7 @@ index 9b690f3cceb..af80bb7ccbb 100644
          char **p = (char **)list;
  
          while (*p) {
-@@ -2978,9 +3265,3 @@ GuestOSInfo *qmp_guest_get_osinfo(Error **errp)
+@@ -3039,9 +3326,3 @@ GuestOSInfo *qmp_guest_get_osinfo(Error **errp)
  
      return info;
  }
