@@ -14,7 +14,7 @@
     %global have_usbredir 0
 %endif
 
-%ifnarch s390 s390x %{arm}
+%ifnarch s390 s390x
     %global have_librdma 1
     %global have_tcmalloc 1
 %endif
@@ -40,9 +40,6 @@
 %endif
 %ifarch aarch64
     %global kvm_target    aarch64
-%endif
-%ifarch %{arm}
-    %global kvm_target    arm
 %endif
 
 #Versions of various parts:
@@ -79,13 +76,13 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 175%{?dist}.3
+Release: 175%{?dist}.4
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
 Group: Development/Tools
 URL: http://www.qemu.org/
-ExclusiveArch: x86_64 %{arm}
+ExclusiveArch: x86_64
 Requires: seabios-bin >= 1.7.2.2-5
 Requires: sgabios-bin
 Requires: seavgabios-bin
@@ -4054,6 +4051,8 @@ Patch1996: kvm-hw-net-vmxnet_tx_pkt-fix-assertion-failure-in-vmxnet.patch
 Patch1997: kvm-hw-core-loader-Fix-possible-crash-in-rom_copy.patch
 # For bz#1884997 - qemu-kvm FTBFS on rhel7.9
 Patch1998: kvm-Suppress-prototype-warning-for-nss-headers.patch
+# For bz#1917449 - CVE-2020-29443 qemu-kvm: QEMU: ide: atapi: OOB access while processing read commands [rhel-7.9.z]
+Patch1999: kvm-ide-atapi-check-logical-block-address-and-read-size-.patch
 
 
 BuildRequires: zlib-devel
@@ -6230,6 +6229,7 @@ tar -xf %{SOURCE21}
 %patch1996 -p1
 %patch1997 -p1
 %patch1998 -p1
+%patch1999 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -6675,6 +6675,11 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Fri May 07 2021 Jon Maloy <jmaloy@redhat.com> - 1.5.3-175.el7_9.4
+- kvm-ide-atapi-check-logical-block-address-and-read-size-.patch [bz#1917449]
+- Resolves: bz#1917449
+  (CVE-2020-29443 qemu-kvm: QEMU: ide: atapi: OOB access while processing read commands [rhel-7.9.z])
+
 * Tue Jan 05 2021 Jon Maloy <jmaloy@redhat.com> - 1.5.3-175.el7_9.3
 - kvm-Suppress-prototype-warning-for-nss-headers.patch [bz#1884997]
 - Resolves: bz#1884997
