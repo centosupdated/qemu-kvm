@@ -1,7 +1,7 @@
-From 6c2949cba8971971c89fb1e5db9e557dfcd156ef Mon Sep 17 00:00:00 2001
+From dcac680adb6b8624f14eda3e812521bddbe8ecea Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Wed, 21 Apr 2021 22:30:04 -0400
-Subject: [PATCH 5/8] acpi: accept byte and word access to core ACPI registers
+Subject: [PATCH 5/7] acpi: accept byte and word access to core ACPI registers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -10,7 +10,7 @@ RH-Author: Jon Maloy <jmaloy@redhat.com>
 Message-id: <20210421223006.19650-5-jmaloy@redhat.com>
 Patchwork-id: 101482
 O-Subject: [RHEL-8.5.0 qemu-kvm PATCH v2 4/6] acpi: accept byte and word access to core ACPI registers
-Bugzilla: 1944621
+Bugzilla: 1842478
 RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
 RH-Acked-by: Philippe Mathieu-Daudé <philmd@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>

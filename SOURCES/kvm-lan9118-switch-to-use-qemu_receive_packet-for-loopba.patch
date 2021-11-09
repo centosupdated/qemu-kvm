@@ -1,4 +1,4 @@
-From 0438b497def59f2101864d79a20e50b896ae1870 Mon Sep 17 00:00:00 2001
+From e2cafb929acb74377754cb688419575b139b922a Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Tue, 29 Jun 2021 03:42:47 -0400
 Subject: [PATCH 9/9] lan9118: switch to use qemu_receive_packet() for loopback

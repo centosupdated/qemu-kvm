@@ -1,7 +1,7 @@
-From 9c10bd2a3cd83c06add41e61a970da304fb0d3bf Mon Sep 17 00:00:00 2001
+From 6320b4e76965b1cf64da4307f4d313fe6b2aa971 Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Wed, 21 Apr 2021 22:30:01 -0400
-Subject: [PATCH 2/8] libqos: usb-hcd-ehci: use 32-bit write for config
+Subject: [PATCH 2/7] libqos: usb-hcd-ehci: use 32-bit write for config
  register
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -11,7 +11,7 @@ RH-Author: Jon Maloy <jmaloy@redhat.com>
 Message-id: <20210421223006.19650-2-jmaloy@redhat.com>
 Patchwork-id: 101478
 O-Subject: [RHEL-8.5.0 qemu-kvm PATCH v2 1/6] libqos: usb-hcd-ehci: use 32-bit write for config register
-Bugzilla: 1944621
+Bugzilla: 1842478
 RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
 RH-Acked-by: Philippe Mathieu-Daudé <philmd@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>

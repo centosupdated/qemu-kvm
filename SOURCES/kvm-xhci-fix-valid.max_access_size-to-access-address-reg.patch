@@ -1,7 +1,7 @@
-From 33e907b7be4636a726d40a3d68cab24574bc597a Mon Sep 17 00:00:00 2001
+From f38f51d422e82d1241b678960dd6a033ffa398da Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Wed, 21 Apr 2021 22:30:05 -0400
-Subject: [PATCH 6/8] xhci: fix valid.max_access_size to access address
+Subject: [PATCH 6/7] xhci: fix valid.max_access_size to access address
  registers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -11,7 +11,7 @@ RH-Author: Jon Maloy <jmaloy@redhat.com>
 Message-id: <20210421223006.19650-6-jmaloy@redhat.com>
 Patchwork-id: 101483
 O-Subject: [RHEL-8.5.0 qemu-kvm PATCH v2 5/6] xhci: fix valid.max_access_size to access address registers
-Bugzilla: 1944621
+Bugzilla: 1842478
 RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
 RH-Acked-by: Philippe Mathieu-Daudé <philmd@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>

@@ -1,7 +1,7 @@
-From e4010373c72eab2342d2ba7f10c1ddf43dc618c8 Mon Sep 17 00:00:00 2001
+From 13f4ebe4708f4f4dc20d710e475a42d520459860 Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Wed, 21 Apr 2021 22:30:03 -0400
-Subject: [PATCH 4/8] memory: Revert "memory: accept mismatching sizes in
+Subject: [PATCH 4/7] memory: Revert "memory: accept mismatching sizes in
  memory_region_access_valid"
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -11,7 +11,7 @@ RH-Author: Jon Maloy <jmaloy@redhat.com>
 Message-id: <20210421223006.19650-4-jmaloy@redhat.com>
 Patchwork-id: 101480
 O-Subject: [RHEL-8.5.0 qemu-kvm PATCH v2 3/6] memory: Revert "memory: accept mismatching sizes in memory_region_access_valid"
-Bugzilla: 1944621
+Bugzilla: 1842478
 RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
 RH-Acked-by: Philippe Mathieu-Daudé <philmd@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>

@@ -1,4 +1,4 @@
-From e0b83063b76725878c466f1b8918c61864cfd0c2 Mon Sep 17 00:00:00 2001
+From 4079c4e96f910fe7e57af13feb433f06246f1d79 Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Tue, 29 Jun 2021 03:42:44 -0400
 Subject: [PATCH 6/9] rtl8139: switch to use qemu_receive_packet() for loopback

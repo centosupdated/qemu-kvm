@@ -1,4 +1,4 @@
-From 3427c5573a7ab788e0c39e30b4d0ed5db85f03b3 Mon Sep 17 00:00:00 2001
+From b36a9259e085b4d32532d896e485889181b130ae Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Tue, 29 Jun 2021 03:42:45 -0400
 Subject: [PATCH 7/9] pcnet: switch to use qemu_receive_packet() for loopback

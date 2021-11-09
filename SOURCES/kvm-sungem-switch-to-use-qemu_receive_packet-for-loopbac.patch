@@ -1,4 +1,4 @@
-From 1a56df13e6a033548b22489d3b148009c8f80718 Mon Sep 17 00:00:00 2001
+From 07df0f52c26a3819bc02b4f2970b6735bcf15c5b Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Tue, 29 Jun 2021 03:42:42 -0400
 Subject: [PATCH 4/9] sungem: switch to use qemu_receive_packet() for loopback

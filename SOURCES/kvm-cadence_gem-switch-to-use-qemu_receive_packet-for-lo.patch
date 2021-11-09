@@ -1,4 +1,4 @@
-From 1cbb554a4057afd4d71c04757ef7fd1bbb7114ee Mon Sep 17 00:00:00 2001
+From 6f1ebcfdb92d12ef2caae0b63a3a380265cba1fa Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Tue, 29 Jun 2021 03:42:46 -0400
 Subject: [PATCH 8/9] cadence_gem: switch to use qemu_receive_packet() for
