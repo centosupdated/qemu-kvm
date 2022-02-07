@@ -1,4 +1,4 @@
-From 19aac3bf72e5b3d0599da32452e72fc32be311d5 Mon Sep 17 00:00:00 2001
+From 19ce5ff93ddd6b8a998348f2a5f59f603c5e11b7 Mon Sep 17 00:00:00 2001
 From: Miroslav Rezanina <mrezanin@redhat.com>
 Date: Fri, 12 Oct 2018 07:31:11 +0200
 Subject: Initial redhat build
@@ -11,7 +11,7 @@ several issues are fixed in QEMU tree:
  - Man page renamed from qemu to qemu-kvm
   - man page is installed using make install so we have to fix it in qemu tree
 
-This rebase includes changes up to qemu-kvm-6.0.0-28.el8
+This rebase includes changes up to qemu-kvm-6.1.0-5.el9
 
 Rebase notes (3.1.0):
 - added new configure options
@@ -89,63 +89,43 @@ Rebase notes (5.2.0 rc3):
 - Added new configure options
 - Update qemu-kiwi patches to v4
 
-Rebase notes (weekly-210106):
+Rebase notes (6.0.0):
 - update tracetool usage in spec file
 - remove qemu-storage-daemon-qmp-ref man page
-
-Rebase notes (weekly-210113):
 - remove qemu-storage-daemon man page
-
-Rebase notes (weekly-210120):
 - Added devel documentation
-
-Rebase notes (weeky-210127):
 - do not package virtfs-proxy-helper files
-
-Rebase notes (weekly-210203):
 - Use --with-git-submodules instead of --(enable|disable)-git-update
-
-Rebase notes (weekly-210217):
 - Minor build fixes for sending upstream
-
-Rebase notes (6.0.0 rc0):
 - g_autofree initialization fixed upstream
 - Updated rc information usage
-
-Rebase notes (6.0.0 rc1):
 - do not package package hw-s390x-virtio-gpu-ccw.so
-
-Rebase note (6.0.0 rc2):
 - Disable new switch options
 
-Rebase note (weekly-210505):
+Rebase notes (6.1.0):
 - Fix warning issue in block.c
-
-Rebase note (weekly-210512):
 - Download tarball from dist-git cache
-
-Rebase note (weekly-210519):
 - Removed sheepdog driver
 - Added new display modules:
   - hw-display-virtio-gpu-gl.so
   - hw-display-virtio-gpu-pci-gl.so
   - hw-display-virtio-vga-gl.so
-
-Rebase note (weekly-210623):
 - sasl fix moved from ui/vnc.c to ui/vnc-auth-sasl.c
-
-Rebase note (weekly-210714):
 - Added accel-qtest-%{kvm_target} and accel-tcg-%{kvm_target}
-
-Rebase note (6.1.0-rc0):
 - Added about docs
 - Use -q option for setup
-
-Rebase note (6.1.0-rc1):
 - Added hw-usb-host.so
-
-Rebase note (6.1.0-rc4):
 - Disable new options (bpf, nvmm, slirp-smbd)
+
+Rebase notes (6.2.0):
+- Using internal meson
+- removed --disable-jemalloc and --disable-tcmalloc configure options
+- added audio-oss.so
+- added fdt requirement for x86_64
+- tests/acceptance renamed to tests/avocado
+- added multiboot_dma.bin
+- Removed conflict relics
+- Updated configure options
 
 Merged patches (3.1.0):
 - 01f0c9f RHEL8: Add disable configure options to qemu spec file
@@ -194,49 +174,37 @@ Merged patches (5.2.0 rc3):
 - pjw 99887 - redhat: allow Makefile rh-prep builddep to fail
 - pjw 99885 - redhat: adding rh-rpm target
 
-Merged patches (weekly-210120):
+Merged patches (6.0.0):
 - 5ab9954a3b spec: find system python via meson
 - cd0f7db11f build-system: use b_staticpic=false
 - 80d2dec42c udev-kvm-check: remove the "exceeded subscription limit" message
-
-Merged patches (weekly-210203):
 - 38959d51c0 redhat: Allow make to inherit params from parent make for rh-local
-
-Merged patches (weekly-210210):
 - 1e0cfe458f redhat: moving all documentation files to qemu-kvm-docs
 - d7a594d02b redhat: makes qemu respect system's crypto profile
-
-Merged patches (weekly-210303):
 - e2bbf1572b spec: Package qemu-storage-daemon
-
-Merged patches (6.0.0 rc0):
 - 92f10993ba spec: ui-spice sub-package
 - 8931e46069 spec: ui-opengl sub-package
 
-Merged patches (weekly-210616):
+Merged patches (6.1.0):
 - 7bb57541b3 redhat: Install the s390-netboot.img that we've built
-
-Merged patches (weekly-210714):
 - b4a8531f41 redhat: Fix "unversioned Obsoletes" warning
 - 141a1693c7 redhat: Move qemu-kvm-docs dependency to qemu-kvm
 - d75f59c6f9 redhat: introducting qemu-kvm-hw-usbredir
 - a934d8bf44 redhat: use the standard vhost-user JSON path
 
-Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+Merged patches (6.2.0):
+- 4f3f04bbb6 spec: Remove qemu-kiwi build
 ---
  .gitignore                                 |    1 +
  .gitlab-ci.yml                             |   24 -
  .gitlab/issue_templates/bug.md             |   64 -
  .gitlab/issue_templates/feature_request.md |   32 -
  README.systemtap                           |   43 +
- configure                                  |    5 -
- hw/remote/memory.c                         |    5 +
- hw/remote/proxy.c                          |    4 +
- meson.build                                |    8 +-
+ meson.build                                |    4 +-
  redhat/Makefile                            |   90 +
- redhat/Makefile.common                     |   50 +
+ redhat/Makefile.common                     |   48 +
  redhat/README.tests                        |   39 +
- redhat/qemu-kvm.spec.template              | 3977 ++++++++++++++++++++
+ redhat/qemu-kvm.spec.template              | 3896 ++++++++++++++++++++
  redhat/scripts/extract_build_cmd.py        |    5 +-
  redhat/scripts/process-patches.sh          |   20 +-
  redhat/scripts/tarball_checksum.sh         |    2 +-
@@ -246,7 +214,7 @@ Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
  scripts/systemtap/script.d/qemu_kvm.stp    |    1 +
  tests/check-block.sh                       |    2 +
  ui/vnc-auth-sasl.c                         |    2 +-
- 22 files changed, 4236 insertions(+), 163 deletions(-)
+ 19 files changed, 4142 insertions(+), 156 deletions(-)
  delete mode 100644 .gitlab-ci.yml
  delete mode 100644 .gitlab/issue_templates/bug.md
  delete mode 100644 .gitlab/issue_templates/feature_request.md
@@ -307,77 +275,11 @@ index 0000000000..ad913fc990
 +
 +3. Translate the trace record to readable format.
 +  # /usr/share/qemu-kvm/simpletrace.py --no-header /usr/share/qemu-kvm/trace-events /tmp/trace.log
-diff --git a/configure b/configure
-index 9a79a004d7..97a815d493 100755
---- a/configure
-+++ b/configure
-@@ -5166,10 +5166,6 @@ if test "$skip_meson" = no; then
-   mv $cross config-meson.cross
- 
-   rm -rf meson-private meson-info meson-logs
--  unset staticpic
--  if ! version_ge "$($meson --version)" 0.56.0; then
--    staticpic=$(if test "$pie" = yes; then echo true; else echo false; fi)
--  fi
-   NINJA=$ninja $meson setup \
-         --prefix "$prefix" \
-         --libdir "$libdir" \
-@@ -5189,7 +5185,6 @@ if test "$skip_meson" = no; then
-         -Dwerror=$(if test "$werror" = yes; then echo true; else echo false; fi) \
-         -Dstrip=$(if test "$strip_opt" = yes; then echo true; else echo false; fi) \
-         -Db_pie=$(if test "$pie" = yes; then echo true; else echo false; fi) \
--        ${staticpic:+-Db_staticpic=$staticpic} \
-         -Db_coverage=$(if test "$gcov" = yes; then echo true; else echo false; fi) \
-         -Db_lto=$lto -Dcfi=$cfi -Dcfi_debug=$cfi_debug \
-         -Dmalloc=$malloc -Dmalloc_trim=$malloc_trim -Dsparse=$sparse \
-diff --git a/hw/remote/memory.c b/hw/remote/memory.c
-index 6e21ab1a45..1188680ca0 100644
---- a/hw/remote/memory.c
-+++ b/hw/remote/memory.c
-@@ -41,8 +41,13 @@ void remote_sysmem_reconfig(MPQemuMsg *msg, Error **errp)
- 
-     remote_sysmem_reset();
- 
-+<<<<<<< HEAD
-     for (region = 0; region < msg->num_fds; region++, suffix++) {
-         g_autofree char *name = g_strdup_printf("remote-mem-%u", suffix);
-+=======
-+    for (region = 0; region < msg->num_fds; region++) {
-+        g_autofree char *name = NULL;
-+>>>>>>> e0233e3bb3... Initial redhat build
-         subregion = g_new(MemoryRegion, 1);
-         memory_region_init_ram_from_fd(subregion, NULL,
-                                        name, sysmem_info->sizes[region],
-diff --git a/hw/remote/proxy.c b/hw/remote/proxy.c
-index 6dda705fc2..bb6636be7d 100644
---- a/hw/remote/proxy.c
-+++ b/hw/remote/proxy.c
-@@ -347,7 +347,11 @@ static void probe_pci_info(PCIDevice *dev, Error **errp)
-                    PCI_BASE_ADDRESS_SPACE_IO : PCI_BASE_ADDRESS_SPACE_MEMORY;
- 
-         if (size) {
-+<<<<<<< HEAD
-             g_autofree char *name = g_strdup_printf("bar-region-%d", i);
-+=======
-+            g_autofree char *name = NULL;
-+>>>>>>> e0233e3bb3... Initial redhat build
-             pdev->region[i].dev = pdev;
-             pdev->region[i].present = true;
-             if (type == PCI_BASE_ADDRESS_SPACE_MEMORY) {
 diff --git a/meson.build b/meson.build
-index b3e7ec0e92..f626ed9c14 100644
+index 96de1a6ef9..5f6ba86dbb 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -1,6 +1,6 @@
- project('qemu', ['c'], meson_version: '>=0.55.0',
--        default_options: ['warning_level=1', 'c_std=gnu11', 'cpp_std=gnu++11', 'b_colorout=auto'] +
--                         (meson.version().version_compare('>=0.56.0') ? [ 'b_staticpic=false' ] : []),
-+        default_options: ['warning_level=1', 'c_std=gnu11', 'cpp_std=gnu++11', 'b_colorout=auto',
-+                          'b_staticpic=false' ],
-         version: run_command('head', meson.source_root() / 'VERSION').stdout().strip())
- 
- not_found = dependency('', required: false)
-@@ -1790,7 +1790,9 @@ if capstone_opt == 'internal'
+@@ -2108,7 +2108,9 @@ if capstone_opt == 'internal'
      # Include all configuration defines via a header file, which will wind up
      # as a dependency on the object file, and thus changes here will result
      # in a rebuild.
@@ -445,5 +347,5 @@ index 47fdae5b21..2a950caa2a 100644
      if (saslErr != SASL_OK) {
          error_setg(errp, "Failed to initialize SASL auth: %s",
 -- 
-2.31.1
+2.27.0
 

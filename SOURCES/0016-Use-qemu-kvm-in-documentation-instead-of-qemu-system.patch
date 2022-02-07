@@ -1,4 +1,4 @@
-From c05425555925206ce8d1bfc347313a101444cff7 Mon Sep 17 00:00:00 2001
+From 0d3fc0b4c5773c6cabb0a58c064475f76eb6ac1e Mon Sep 17 00:00:00 2001
 From: Miroslav Rezanina <mrezanin@redhat.com>
 Date: Wed, 8 Jul 2020 08:35:50 +0200
 Subject: Use qemu-kvm in documentation instead of qemu-system-<arch>
@@ -22,8 +22,6 @@ Rebase notes (5.1.0 rc0):
 
 Rebase notes (5.2.0 rc0):
  - rewrite patch to new docs structure
-
-Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
 ---
  docs/defs.rst.inc              |  4 ++--
  docs/tools/qemu-trace-stap.rst | 14 +++++++-------
@@ -45,10 +43,10 @@ index 52d6454b93..d74dbdeca9 100644
  .. |I2C| replace:: I\ :sup:`2`\ C
  .. |I2S| replace:: I\ :sup:`2`\ S
 diff --git a/docs/tools/qemu-trace-stap.rst b/docs/tools/qemu-trace-stap.rst
-index fb70445c75..0d9a783112 100644
+index d53073b52b..9e93df084f 100644
 --- a/docs/tools/qemu-trace-stap.rst
 +++ b/docs/tools/qemu-trace-stap.rst
-@@ -45,19 +45,19 @@ The following commands are valid:
+@@ -46,19 +46,19 @@ The following commands are valid:
    any of the listed names. If no *PATTERN* is given, the all possible
    probes will be listed.
  
@@ -71,7 +69,7 @@ index fb70445c75..0d9a783112 100644
  
  .. option:: run OPTIONS BINARY PATTERN...
  
-@@ -89,18 +89,18 @@ The following commands are valid:
+@@ -90,18 +90,18 @@ The following commands are valid:
      Restrict the tracing session so that it only triggers for the process
      identified by *PID*.
  
@@ -93,7 +91,7 @@ index fb70445c75..0d9a783112 100644
  
    To monitor QEMU processes running an alternative binary outside of
    ``$PATH``, displaying verbose information about setup of the
-@@ -108,7 +108,7 @@ The following commands are valid:
+@@ -109,7 +109,7 @@ The following commands are valid:
  
    ::
  
@@ -103,10 +101,10 @@ index fb70445c75..0d9a783112 100644
  See also
  --------
 diff --git a/qemu-options.hx b/qemu-options.hx
-index ac596e01a1..eea5fe9f68 100644
+index ae2c6dbbfc..94c4a8dbaf 100644
 --- a/qemu-options.hx
 +++ b/qemu-options.hx
-@@ -3124,11 +3124,11 @@ SRST
+@@ -3150,11 +3150,11 @@ SRST
  
      ::
  
@@ -124,5 +122,5 @@ index ac596e01a1..eea5fe9f68 100644
  ``-netdev vhost-vdpa,vhostdev=/path/to/dev``
      Establish a vhost-vdpa netdev.
 -- 
-2.31.1
+2.27.0
 

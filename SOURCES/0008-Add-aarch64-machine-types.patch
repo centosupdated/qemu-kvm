@@ -1,4 +1,4 @@
-From 2e90ba946088b23ff8fdc8067e6ba8c3cc463679 Mon Sep 17 00:00:00 2001
+From 670e90f5cbd92189155e079b8c6e2aafdf82d162 Mon Sep 17 00:00:00 2001
 From: Miroslav Rezanina <mrezanin@redhat.com>
 Date: Fri, 19 Oct 2018 12:53:31 +0200
 Subject: Add aarch64 machine types
@@ -74,18 +74,19 @@ Merged patches (weekly-210609):
 - 5333038d11 hw/arm/virt: Disable PL011 clock migration through hw_compat_rhel_8_3
 - 63adb8ae86 arm/virt: Register highmem and gic-version as class properties
 
-Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+Merged patches (weekly-211027):
+- 86e3057c0a hw: arm: virt: Add hw_compat_rhel_8_5 to 8.5 machine type
 ---
- hw/arm/virt.c         | 225 +++++++++++++++++++++++++++++++++++++++++-
+ hw/arm/virt.c         | 226 +++++++++++++++++++++++++++++++++++++++++-
  hw/core/machine.c     |   2 +
  include/hw/arm/virt.h |   8 ++
- 3 files changed, 234 insertions(+), 1 deletion(-)
+ 3 files changed, 235 insertions(+), 1 deletion(-)
 
 diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index cd1a2d985d..07f9e64b23 100644
+index 5de4d9d73b..c77d26ab13 100644
 --- a/hw/arm/virt.c
 +++ b/hw/arm/virt.c
-@@ -78,6 +78,7 @@
+@@ -79,6 +79,7 @@
  #include "hw/char/pl011.h"
  #include "qemu/guest-random.h"
  
@@ -93,7 +94,7 @@ index cd1a2d985d..07f9e64b23 100644
  #define DEFINE_VIRT_MACHINE_LATEST(major, minor, latest) \
      static void virt_##major##_##minor##_class_init(ObjectClass *oc, \
                                                      void *data) \
-@@ -104,7 +105,48 @@
+@@ -105,7 +106,48 @@
      DEFINE_VIRT_MACHINE_LATEST(major, minor, true)
  #define DEFINE_VIRT_MACHINE(major, minor) \
      DEFINE_VIRT_MACHINE_LATEST(major, minor, false)
@@ -143,7 +144,7 @@ index cd1a2d985d..07f9e64b23 100644
  
  /* Number of external interrupt lines to configure the GIC with */
  #define NUM_IRQS 256
-@@ -2117,6 +2159,7 @@ static void machvirt_init(MachineState *machine)
+@@ -2180,6 +2222,7 @@ static void machvirt_init(MachineState *machine)
      qemu_add_machine_init_done_notifier(&vms->machine_done);
  }
  
@@ -151,7 +152,7 @@ index cd1a2d985d..07f9e64b23 100644
  static bool virt_get_secure(Object *obj, Error **errp)
  {
      VirtMachineState *vms = VIRT_MACHINE(obj);
-@@ -2144,6 +2187,7 @@ static void virt_set_virt(Object *obj, bool value, Error **errp)
+@@ -2207,6 +2250,7 @@ static void virt_set_virt(Object *obj, bool value, Error **errp)
  
      vms->virt = value;
  }
@@ -159,7 +160,7 @@ index cd1a2d985d..07f9e64b23 100644
  
  static bool virt_get_highmem(Object *obj, Error **errp)
  {
-@@ -2241,6 +2285,7 @@ static void virt_set_acpi(Object *obj, Visitor *v, const char *name,
+@@ -2304,6 +2348,7 @@ static void virt_set_acpi(Object *obj, Visitor *v, const char *name,
      visit_type_OnOffAuto(v, name, &vms->acpi, errp);
  }
  
@@ -167,7 +168,7 @@ index cd1a2d985d..07f9e64b23 100644
  static bool virt_get_ras(Object *obj, Error **errp)
  {
      VirtMachineState *vms = VIRT_MACHINE(obj);
-@@ -2268,6 +2313,7 @@ static void virt_set_mte(Object *obj, bool value, Error **errp)
+@@ -2331,6 +2376,7 @@ static void virt_set_mte(Object *obj, bool value, Error **errp)
  
      vms->mte = value;
  }
@@ -175,7 +176,7 @@ index cd1a2d985d..07f9e64b23 100644
  
  static char *virt_get_gic_version(Object *obj, Error **errp)
  {
-@@ -2603,6 +2649,7 @@ static int virt_kvm_type(MachineState *ms, const char *type_str)
+@@ -2666,6 +2712,7 @@ static int virt_kvm_type(MachineState *ms, const char *type_str)
      return fixed_ipa ? 0 : requested_pa_size;
  }
  
@@ -183,7 +184,7 @@ index cd1a2d985d..07f9e64b23 100644
  static void virt_machine_class_init(ObjectClass *oc, void *data)
  {
      MachineClass *mc = MACHINE_CLASS(oc);
-@@ -2948,3 +2995,179 @@ static void virt_machine_2_6_options(MachineClass *mc)
+@@ -3031,3 +3078,180 @@ static void virt_machine_2_6_options(MachineClass *mc)
      vmc->no_pmu = true;
  }
  DEFINE_VIRT_MACHINE(2, 6)
@@ -335,6 +336,7 @@ index cd1a2d985d..07f9e64b23 100644
 +static void rhel850_virt_options(MachineClass *mc)
 +{
 +    compat_props_add(mc->compat_props, arm_rhel_compat, arm_rhel_compat_len);
++    compat_props_add(mc->compat_props, hw_compat_rhel_8_5, hw_compat_rhel_8_5_len);
 +}
 +DEFINE_RHEL_MACHINE_AS_LATEST(8, 5, 0)
 +
@@ -364,10 +366,10 @@ index cd1a2d985d..07f9e64b23 100644
 +}
 +DEFINE_RHEL_MACHINE(8, 2, 0)
 diff --git a/hw/core/machine.c b/hw/core/machine.c
-index c7ddca1778..4601281b9c 100644
+index be4f9864cd..62febde5aa 100644
 --- a/hw/core/machine.c
 +++ b/hw/core/machine.c
-@@ -70,6 +70,8 @@ GlobalProperty hw_compat_rhel_8_3[] = {
+@@ -87,6 +87,8 @@ GlobalProperty hw_compat_rhel_8_3[] = {
      { "nvme", "use-intel-id", "on"},
      /* hw_compat_rhel_8_3 from hw_compat_5_1 */
      { "pvpanic", "events", "1"}, /* PVPANIC_PANICKED */
@@ -377,10 +379,10 @@ index c7ddca1778..4601281b9c 100644
      { "pci-xhci", "x-rh-late-msi-cap", "off" },
      /* hw_compat_rhel_8_3 from hw_compat_5_1 */
 diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
-index 9661c46699..ac21ca712a 100644
+index dc6b66ffc8..9364628847 100644
 --- a/include/hw/arm/virt.h
 +++ b/include/hw/arm/virt.h
-@@ -171,9 +171,17 @@ struct VirtMachineState {
+@@ -175,9 +175,17 @@ struct VirtMachineState {
  
  #define VIRT_ECAM_ID(high) (high ? VIRT_HIGH_PCIE_ECAM : VIRT_PCIE_ECAM)
  
@@ -399,5 +401,5 @@ index 9661c46699..ac21ca712a 100644
  bool virt_is_acpi_enabled(VirtMachineState *vms);
  
 -- 
-2.31.1
+2.27.0
 

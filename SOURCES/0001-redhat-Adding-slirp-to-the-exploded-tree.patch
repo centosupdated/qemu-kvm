@@ -1,4 +1,4 @@
-From 94b5698846611388888bc16f392a4a4e26f921df Mon Sep 17 00:00:00 2001
+From 0a17d5f6abf800e88069738904e3fcd8427ab28a Mon Sep 17 00:00:00 2001
 From: Miroslav Rezanina <mrezanin@redhat.com>
 Date: Thu, 5 Aug 2021 01:07:55 -0400
 Subject: redhat: Adding slirp to the exploded tree
@@ -64,8 +64,6 @@ Merged commits (weekly-210714):
 - 76f81fc22c tftp: introduce a header structure
 - 6903e9ba25 udp: check upd_input buffer size
 - 8aa4fe0b6d Fix "DHCP broken in libslirp v4.6.0"
-
-Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
 ---
  .gitmodules                     |    3 -
  slirp/.clang-format             |   58 ++
@@ -17929,5 +17927,5 @@ index 0000000000..94c6a4bc7b
 +
 +#endif
 -- 
-2.31.1
+2.27.0
 

@@ -1,4 +1,4 @@
-From 4ff7102cb75e8501c6657ccef0f7009e1c18cb5f Mon Sep 17 00:00:00 2001
+From adca046d9db670637b9bf2b24f7a4349a9fe2628 Mon Sep 17 00:00:00 2001
 From: Miroslav Rezanina <mrezanin@redhat.com>
 Date: Fri, 11 Jan 2019 09:54:45 +0100
 Subject: Machine type related general changes
@@ -22,6 +22,9 @@ Rebase changes (4.1.0):
 
 Rebase changes (weekly-210303):
 - Added rhel 8.4.0 compat based on 5.2 compat
+
+Rebase changes (weekly-211103):
+- Do not duplicate minimal_version_id for piix4_pm
 
 Merged patches (4.0.0):
 - d4c0957 compat: Generic HW_COMPAT_RHEL7_6
@@ -55,20 +58,21 @@ Merged patches (6.0.0):
 Merged patches (weekly-210602):
 - 26f25108c1 redhat: add missing entries in hw_compat_rhel_8_4
 
-Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+Merged patches (weekly-211006):
+- 43c4b9bea6 redhat: Define hw_compat_rhel_8_5
 ---
- hw/acpi/ich9.c               |  15 +++
- hw/acpi/piix4.c              |   5 +-
+ hw/acpi/ich9.c               |  15 ++
+ hw/acpi/piix4.c              |   6 +-
  hw/arm/virt.c                |   2 +-
  hw/char/serial.c             |  16 +++
- hw/core/machine.c            | 255 +++++++++++++++++++++++++++++++++++
+ hw/core/machine.c            | 272 +++++++++++++++++++++++++++++++++++
  hw/display/vga-isa.c         |   2 +-
  hw/i386/pc_piix.c            |   2 +
  hw/i386/pc_q35.c             |   2 +
  hw/net/e1000e.c              |  22 +++
  hw/net/rtl8139.c             |   4 +-
  hw/rtc/mc146818rtc.c         |   6 +
- hw/smbios/smbios.c           |  46 ++++++-
+ hw/smbios/smbios.c           |  46 +++++-
  hw/timer/i8254_common.c      |   2 +-
  hw/usb/hcd-uhci.c            |   4 +-
  hw/usb/hcd-xhci-pci.c        |  59 ++++++--
@@ -76,20 +80,20 @@ Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
  hw/usb/hcd-xhci.c            |  20 +++
  hw/usb/hcd-xhci.h            |   2 +
  include/hw/acpi/ich9.h       |   3 +
- include/hw/boards.h          |  33 +++++
+ include/hw/boards.h          |  36 +++++
  include/hw/firmware/smbios.h |   5 +-
  include/hw/i386/pc.h         |   3 +
  include/hw/usb.h             |   3 +
  migration/migration.c        |   2 +
  migration/migration.h        |   5 +
- 25 files changed, 494 insertions(+), 25 deletions(-)
+ 25 files changed, 514 insertions(+), 26 deletions(-)
 
 diff --git a/hw/acpi/ich9.c b/hw/acpi/ich9.c
-index 802501881f..147b5d9815 100644
+index 381ef2ddcf..82bd805b55 100644
 --- a/hw/acpi/ich9.c
 +++ b/hw/acpi/ich9.c
-@@ -419,6 +419,18 @@ static void ich9_pm_set_acpi_pci_hotplug(Object *obj, bool value, Error **errp)
-     s->pm.use_acpi_hotplug_bridge = value;
+@@ -433,6 +433,18 @@ static void ich9_pm_set_keep_pci_slot_hpc(Object *obj, bool value, Error **errp)
+     s->pm.keep_pci_slot_hpc = value;
  }
  
 +static bool ich9_pm_get_force_rev1_fadt(Object *obj, Error **errp)
@@ -107,7 +111,7 @@ index 802501881f..147b5d9815 100644
  void ich9_pm_add_properties(Object *obj, ICH9LPCPMRegs *pm)
  {
      static const uint32_t gpe0_len = ICH9_PMIO_GPE0_LEN;
-@@ -442,6 +454,9 @@ void ich9_pm_add_properties(Object *obj, ICH9LPCPMRegs *pm)
+@@ -457,6 +469,9 @@ void ich9_pm_add_properties(Object *obj, ICH9LPCPMRegs *pm)
      object_property_add_bool(obj, "cpu-hotplug-legacy",
                               ich9_pm_get_cpu_hotplug_legacy,
                               ich9_pm_set_cpu_hotplug_legacy);
@@ -118,18 +122,19 @@ index 802501881f..147b5d9815 100644
                                    &pm->disable_s3, OBJ_PROP_FLAG_READWRITE);
      object_property_add_uint8_ptr(obj, ACPI_PM_PROP_S4_DISABLED,
 diff --git a/hw/acpi/piix4.c b/hw/acpi/piix4.c
-index 48f7a1edbc..af21cb4ac3 100644
+index f0b5fac44a..8d6011c0a3 100644
 --- a/hw/acpi/piix4.c
 +++ b/hw/acpi/piix4.c
-@@ -279,6 +279,7 @@ static const VMStateDescription vmstate_acpi = {
+@@ -278,7 +278,7 @@ static bool piix4_vmstate_need_smbus(void *opaque, int version_id)
+ static const VMStateDescription vmstate_acpi = {
      .name = "piix4_pm",
      .version_id = 3,
-     .minimum_version_id = 3,
+-    .minimum_version_id = 3,
 +    .minimum_version_id = 2,
      .post_load = vmstate_acpi_post_load,
      .fields = (VMStateField[]) {
          VMSTATE_PCI_DEVICE(parent_obj, PIIX4PMState),
-@@ -644,8 +645,8 @@ static void piix4_send_gpe(AcpiDeviceIf *adev, AcpiEventStatusBits ev)
+@@ -644,8 +644,8 @@ static void piix4_send_gpe(AcpiDeviceIf *adev, AcpiEventStatusBits ev)
  
  static Property piix4_pm_properties[] = {
      DEFINE_PROP_UINT32("smb_io_base", PIIX4PMState, smb_io_base, 0),
@@ -138,13 +143,13 @@ index 48f7a1edbc..af21cb4ac3 100644
 +    DEFINE_PROP_UINT8(ACPI_PM_PROP_S3_DISABLED, PIIX4PMState, disable_s3, 1),
 +    DEFINE_PROP_UINT8(ACPI_PM_PROP_S4_DISABLED, PIIX4PMState, disable_s4, 1),
      DEFINE_PROP_UINT8(ACPI_PM_PROP_S4_VAL, PIIX4PMState, s4_val, 2),
-     DEFINE_PROP_BOOL("acpi-pci-hotplug-with-bridge-support", PIIX4PMState,
+     DEFINE_PROP_BOOL(ACPI_PM_PROP_ACPI_PCIHP_BRIDGE, PIIX4PMState,
                       use_acpi_hotplug_bridge, true),
 diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 81eda46b0b..cd1a2d985d 100644
+index 30da05dfe0..5de4d9d73b 100644
 --- a/hw/arm/virt.c
 +++ b/hw/arm/virt.c
-@@ -1524,7 +1524,7 @@ static void virt_build_smbios(VirtMachineState *vms)
+@@ -1590,7 +1590,7 @@ static void virt_build_smbios(VirtMachineState *vms)
  
      smbios_set_defaults("QEMU", product,
                          vmc->smbios_old_sys_ver ? "1.0" : mc->name, false,
@@ -209,13 +214,30 @@ index 7061aacbce..fe8d0afbb0 100644
  }
  
 diff --git a/hw/core/machine.c b/hw/core/machine.c
-index 54e040587d..c7ddca1778 100644
+index 53a99abc56..be4f9864cd 100644
 --- a/hw/core/machine.c
 +++ b/hw/core/machine.c
-@@ -37,6 +37,261 @@
+@@ -37,6 +37,278 @@
  #include "hw/virtio/virtio.h"
  #include "hw/virtio/virtio-pci.h"
  
++/*
++ * Mostly the same as hw_compat_6_0
++ */
++GlobalProperty hw_compat_rhel_8_5[] = {
++    /* hw_compat_rhel_8_5 from hw_compat_6_0 */
++    { "gpex-pcihost", "allow-unmapped-accesses", "false" },
++    /* hw_compat_rhel_8_5 from hw_compat_6_0 */
++    { "i8042", "extended-state", "false"},
++    /* hw_compat_rhel_8_5 from hw_compat_6_0 */
++    { "nvme-ns", "eui64-default", "off"},
++    /* hw_compat_rhel_8_5 from hw_compat_6_0 */
++    { "e1000", "init-vet", "off" },
++    /* hw_compat_rhel_8_5 from hw_compat_6_0 */
++    { "e1000e", "init-vet", "off" },
++};
++const size_t hw_compat_rhel_8_5_len = G_N_ELEMENTS(hw_compat_rhel_8_5);
++
 +/*
 + * Mostly the same as hw_compat_5_2
 + */
@@ -471,9 +493,9 @@ index 54e040587d..c7ddca1778 100644
 +};
 +const size_t hw_compat_rhel_7_1_len = G_N_ELEMENTS(hw_compat_rhel_7_1);
 +
- GlobalProperty hw_compat_6_0[] = {
-     { "gpex-pcihost", "allow-unmapped-accesses", "false" },
-     { "i8042", "extended-state", "false"},
+ GlobalProperty hw_compat_6_1[] = {
+     { "vhost-user-vsock-device", "seqpacket", "off" },
+     { "nvme-ns", "shared", "off" },
 diff --git a/hw/display/vga-isa.c b/hw/display/vga-isa.c
 index 90851e730b..a91c5d7467 100644
 --- a/hw/display/vga-isa.c
@@ -488,7 +510,7 @@ index 90851e730b..a91c5d7467 100644
  };
  
 diff --git a/hw/i386/pc_piix.c b/hw/i386/pc_piix.c
-index 30b8bd6ea9..eebb4f3141 100644
+index 223dd3e05d..dda3f64f19 100644
 --- a/hw/i386/pc_piix.c
 +++ b/hw/i386/pc_piix.c
 @@ -177,6 +177,8 @@ static void pc_init1(MachineState *machine,
@@ -501,10 +523,10 @@ index 30b8bd6ea9..eebb4f3141 100644
      }
  
 diff --git a/hw/i386/pc_q35.c b/hw/i386/pc_q35.c
-index 04b4a4788d..e7724fd02c 100644
+index e1e100316d..235054a643 100644
 --- a/hw/i386/pc_q35.c
 +++ b/hw/i386/pc_q35.c
-@@ -199,6 +199,8 @@ static void pc_q35_init(MachineState *machine)
+@@ -200,6 +200,8 @@ static void pc_q35_init(MachineState *machine)
          smbios_set_defaults("QEMU", "Standard PC (Q35 + ICH9, 2009)",
                              mc->name, pcmc->smbios_legacy_mode,
                              pcmc->smbios_uuid_encoded,
@@ -731,10 +753,10 @@ index 050875b497..32935da46c 100644
                               vmstate_pit_channel, PITChannelState),
          VMSTATE_INT64(channels[0].next_transition_time,
 diff --git a/hw/usb/hcd-uhci.c b/hw/usb/hcd-uhci.c
-index 0cb02a6432..962a9622e5 100644
+index d1b5657d72..7930b868fa 100644
 --- a/hw/usb/hcd-uhci.c
 +++ b/hw/usb/hcd-uhci.c
-@@ -1167,12 +1167,14 @@ void usb_uhci_common_realize(PCIDevice *dev, Error **errp)
+@@ -1166,11 +1166,13 @@ void usb_uhci_common_realize(PCIDevice *dev, Error **errp)
      UHCIState *s = UHCI(dev);
      uint8_t *pci_conf = s->dev.config;
      int i;
@@ -742,14 +764,13 @@ index 0cb02a6432..962a9622e5 100644
  
      pci_conf[PCI_CLASS_PROG] = 0x00;
      /* TODO: reset value should be 0. */
-     pci_conf[USB_SBRN] = USB_RELEASE_1; // release number
- 
+     pci_conf[USB_SBRN] = USB_RELEASE_1; /* release number */
 -    pci_config_set_interrupt_pin(pci_conf, u->info.irq_pin + 1);
 +    irq_pin = u->info.irq_pin;
 +    pci_config_set_interrupt_pin(pci_conf, irq_pin + 1);
+     s->irq = pci_allocate_irq(dev);
  
      if (s->masterbus) {
-         USBPort *ports[NB_PORTS];
 diff --git a/hw/usb/hcd-xhci-pci.c b/hw/usb/hcd-xhci-pci.c
 index e934b1a5b1..e18b05e528 100644
 --- a/hw/usb/hcd-xhci-pci.c
@@ -916,10 +937,10 @@ index 98f598382a..50a7b6f6c4 100644
  
  typedef struct XHCIInterrupter {
 diff --git a/include/hw/acpi/ich9.h b/include/hw/acpi/ich9.h
-index a329ce43ab..6aa02f2d8f 100644
+index 7ca92843c6..21abfd8447 100644
 --- a/include/hw/acpi/ich9.h
 +++ b/include/hw/acpi/ich9.h
-@@ -67,6 +67,9 @@ typedef struct ICH9LPCPMRegs {
+@@ -68,6 +68,9 @@ typedef struct ICH9LPCPMRegs {
      bool smm_compat;
      bool enable_tco;
      TCOIORegs tco_regs;
@@ -930,13 +951,16 @@ index a329ce43ab..6aa02f2d8f 100644
  
  #define ACPI_PM_PROP_TCO_ENABLED "enable_tco"
 diff --git a/include/hw/boards.h b/include/hw/boards.h
-index accd6eff35..ff4674474f 100644
+index 9c1c190104..8bba96ef2b 100644
 --- a/include/hw/boards.h
 +++ b/include/hw/boards.h
-@@ -416,4 +416,37 @@ extern const size_t hw_compat_2_2_len;
+@@ -441,4 +441,40 @@ extern const size_t hw_compat_2_2_len;
  extern GlobalProperty hw_compat_2_1[];
  extern const size_t hw_compat_2_1_len;
  
++extern GlobalProperty hw_compat_rhel_8_5[];
++extern const size_t hw_compat_rhel_8_5_len;
++
 +extern GlobalProperty hw_compat_rhel_8_4[];
 +extern const size_t hw_compat_rhel_8_4_len;
 +
@@ -988,7 +1012,7 @@ index 5a0dd0c8cf..2cb1ec2bab 100644
  void smbios_get_tables(MachineState *ms,
                         const struct smbios_phys_mem_area *mem_array,
 diff --git a/include/hw/i386/pc.h b/include/hw/i386/pc.h
-index 88dffe7517..17ad7bfc3a 100644
+index 9ab39e428f..7ccc9a1a07 100644
 --- a/include/hw/i386/pc.h
 +++ b/include/hw/i386/pc.h
 @@ -107,6 +107,9 @@ struct PCMachineClass {
@@ -1014,7 +1038,7 @@ index 33668dd0a9..e6b2fe72da 100644
 +
  #endif
 diff --git a/migration/migration.c b/migration/migration.c
-index 041b8451a6..dc5f2df00a 100644
+index abaf6f9e3d..a87ff01b81 100644
 --- a/migration/migration.c
 +++ b/migration/migration.c
 @@ -164,6 +164,8 @@ INITIALIZE_MIGRATE_CAPS_SET(check_caps_background_snapshot,
@@ -1027,7 +1051,7 @@ index 041b8451a6..dc5f2df00a 100644
     migrations at once.  For now we don't need to add
     dynamic creation of migration */
 diff --git a/migration/migration.h b/migration/migration.h
-index 7a5aa8c2fd..e06778f3a4 100644
+index 8130b703eb..d016cedd9d 100644
 --- a/migration/migration.h
 +++ b/migration/migration.h
 @@ -381,6 +381,11 @@ bool check_dirty_bitmap_mig_alias_map(const BitmapMigrationNodeAliasList *bbm,
@@ -1043,5 +1067,5 @@ index 7a5aa8c2fd..e06778f3a4 100644
  #define qemu_ram_foreach_block \
    #warning "Use foreach_not_ignored_block in migration code"
 -- 
-2.31.1
+2.27.0
 
