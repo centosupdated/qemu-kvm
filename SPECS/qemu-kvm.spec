@@ -135,16 +135,23 @@ Requires: %{name}-audio-pa = %{epoch}:%{version}-%{release}
 # removes {name}-ui-spice for upgrades from RHEL-8
 # The "<= {version}" assumes RHEL-9 version >= RHEL-8 version (in
 # other words RHEL-9 rebases are done together/before RHEL-8 ones)
+
+# In addition, we obsolete some block drivers as we are no longer support
+# them in default qemu-kvm installation.
+
+# Note: ssh driver wasn't removed yet just disabled due to late handling
+
 %global obsoletes_some_modules                                  \
-Obsoletes: %{name}-ui-spice <= %{version}                       \
-Obsoletes: %{name}-block-gluster <= %{version}                  \
-Obsoletes: %{name}-block-iscsi <= %{version}                    \
+Obsoletes: %{name}-ui-spice <= %{epoch}:%{version}                       \
+Obsoletes: %{name}-block-gluster <= %{epoch}:%{version}                  \
+Obsoletes: %{name}-block-iscsi <= %{epoch}:%{version}                    \
+Obsoletes: %{name}-block-ssh <= %{epoch}:%{version}                    \
 
 
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 6.2.0
-Release: 9%{?rcrel}%{?dist}%{?cc_suffix}
+Release: 11%{?rcrel}%{?dist}%{?cc_suffix}.2
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 # Epoch 15 used for RHEL 8
 # Epoch 17 used for RHEL 9 (due to release versioning offset in RHEL 8.5)
@@ -167,6 +174,10 @@ Source28: 95-kvm-memlock.conf
 Source30: kvm-s390x.conf
 Source31: kvm-x86.conf
 Source36: README.tests
+Source37: tests_data_acpi_pc_SSDT.dimmpxm
+Source38: tests_data_acpi_q35_FACP.slic
+Source39: tests_data_acpi_q35_SSDT.dimmpxm
+Source40: tests_data_acpi_virt_SSDT.memhp
 
 
 Patch0001: 0001-ui-clipboard-Don-t-use-g_autoptr-just-to-free-a-vari.patch
@@ -267,6 +278,48 @@ Patch61: kvm-iotests-281-Test-lingering-timers.patch
 Patch62: kvm-block-nbd-Move-s-ioc-on-AioContext-change.patch
 # For bz#2033626 - Qemu core dump when start guest with nbd node or do block jobs to nbd node
 Patch63: kvm-iotests-281-Let-NBD-connection-yield-in-iothread.patch
+# For bz#2042820 - qemu crash when try to copy and paste contents from client to VM
+Patch64: kvm-Revert-ui-clipboard-Don-t-use-g_autoptr-just-to-free.patch
+# For bz#2042820 - qemu crash when try to copy and paste contents from client to VM
+Patch65: kvm-ui-avoid-compiler-warnings-from-unused-clipboard-inf.patch
+# For bz#2042820 - qemu crash when try to copy and paste contents from client to VM
+Patch66: kvm-ui-clipboard-fix-use-after-free-regression.patch
+# For bz#2042820 - qemu crash when try to copy and paste contents from client to VM
+Patch67: kvm-ui-vnc.c-Fixed-a-deadlock-bug.patch
+# For bz#2044818 - Qemu Core Dumped when migrate -> migrate_cancel -> migrate again during guest is paused
+Patch68: kvm-memory-Fix-incorrect-calls-of-log_global_start-stop.patch
+# For bz#2044818 - Qemu Core Dumped when migrate -> migrate_cancel -> migrate again during guest is paused
+Patch69: kvm-memory-Fix-qemu-crash-on-starting-dirty-log-twice-wi.patch
+# For bz#2052050 - Mark all RHEL-8 and earlier machine types as deprecated
+Patch70: kvm-RHEL-mark-old-machine-types-as-deprecated.patch
+# For bz#2059786 - [virtual network][rhel9][vDPA] qemu crash after hot unplug vdpa device
+Patch71: kvm-hw-virtio-vdpa-Fix-leak-of-host-notifier-memory-regi.patch
+# For bz#2053584 - watchdog: BUG: soft lockup - CPU#3 stuck for 22s! [cat:2843]
+Patch72: kvm-pci-expose-TYPE_XIO3130_DOWNSTREAM-name.patch
+# For bz#2053584 - watchdog: BUG: soft lockup - CPU#3 stuck for 22s! [cat:2843]
+Patch73: kvm-acpi-pcihp-pcie-set-power-on-cap-on-parent-slot.patch
+# For bz#2038051 - Win11 (q35+edk2) guest broke after install wsl2 through 'wsl --install -d Ubuntu-20.04'
+Patch74: kvm-vmxcap-Add-5-level-EPT-bit.patch
+# For bz#2038051 - Win11 (q35+edk2) guest broke after install wsl2 through 'wsl --install -d Ubuntu-20.04'
+Patch75: kvm-i386-Add-Icelake-Server-v6-CPU-model-with-5-level-EP.patch
+# For bz#2043531 - Guest can not start with SLIC acpi table
+Patch76: kvm-acpi-fix-QEMU-crash-when-started-with-SLIC-table.patch
+# For bz#2043531 - Guest can not start with SLIC acpi table
+Patch77: kvm-tests-acpi-whitelist-expected-blobs-before-changing-.patch
+# For bz#2043531 - Guest can not start with SLIC acpi table
+Patch78: kvm-tests-acpi-add-SLIC-table-test.patch
+# For bz#2043531 - Guest can not start with SLIC acpi table
+Patch79: kvm-tests-acpi-SLIC-update-expected-blobs.patch
+# For bz#2043531 - Guest can not start with SLIC acpi table
+Patch80: kvm-tests-acpi-manually-pad-OEM_ID-OEM_TABLE_ID-for-test.patch
+# For bz#2043531 - Guest can not start with SLIC acpi table
+Patch81: kvm-tests-acpi-whitelist-nvdimm-s-SSDT-and-FACP.slic-exp.patch
+# For bz#2043531 - Guest can not start with SLIC acpi table
+Patch82: kvm-acpi-fix-OEM-ID-OEM-Table-ID-padding.patch
+# For bz#2043531 - Guest can not start with SLIC acpi table
+Patch83: kvm-tests-acpi-update-expected-blobs.patch
+# For bz#2043531 - Guest can not start with SLIC acpi table
+Patch84: kvm-tests-acpi-test-short-OEM_ID-OEM_TABLE_ID-values-in-.patch
 
 # Source-git patches
 
@@ -431,15 +484,6 @@ This package provides the qemu-pr-helper utility that is required for certain
 SCSI features. 
 
 
-%package -n qemu-virtiofsd
-Summary: QEMU virtio-fs shared file system daemon
-Provides: virtiofsd
-%description -n qemu-virtiofsd
-This package provides virtiofsd daemon. This program is a vhost-user backend
-that implements the virtio-fs device that is used for sharing a host directory
-tree with a guest.
-
-
 %package -n qemu-img
 Summary: QEMU command line tool for manipulating disk images
 %description -n qemu-img
@@ -591,6 +635,7 @@ Summary: QEMU usbredir support
 Requires: %{name}-common%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: usbredir >= 0.7.1
 Provides: %{name}-hw-usbredir
+Obsoletes: %{name}-hw-usbredir <= %{epoch}:%{version} 
 
 %description device-usb-redirect
 This package provides usbredir support.
@@ -603,6 +648,10 @@ This package provides usbredir support.
 %global qemu_kvm_build qemu_kvm_build
 mkdir -p %{qemu_kvm_build}
 
+cp -f %{SOURCE37} tests/data/acpi/pc/SSDT.dimmpxm
+cp -f %{SOURCE38} tests/data/acpi/q35/FACP.slic
+cp -f %{SOURCE39} tests/data/acpi/q35/SSDT.dimmpxm
+cp -f %{SOURCE40} tests/data/acpi/virt/SSDT.memhp
 
 %build
 %define disable_everything         \\\
@@ -1097,6 +1146,10 @@ rm -rf %{buildroot}%{_datadir}/%{name}/vgabios*bin
 rm -rf %{buildroot}%{_datadir}/%{name}/bios*.bin
 rm -rf %{buildroot}%{_datadir}/%{name}/sgabios.bin
 
+# Remove virtiofsd (we use separate package for virtiofsd)
+rm -rf %{buildroot}%{_mandir}/man1/virtiofsd.1*
+rm -rf %{buildroot}%{_libexecdir}/virtiofsd
+rm -rf %{buildroot}%{_datadir}/qemu/vhost-user/50-qemu-virtiofsd.json
 
 %if %{have_modules_load}
     install -D -p -m 644 %{_sourcedir}/modules-load.conf %{buildroot}%{_sysconfdir}/modules-load.d/kvm.conf
@@ -1210,14 +1263,6 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %{_unitdir}/qemu-pr-helper.socket
 %{_mandir}/man8/qemu-pr-helper.8*
 
-%files -n qemu-virtiofsd
-%{_mandir}/man1/virtiofsd.1*
-%{_libexecdir}/virtiofsd
-# This is the standard location for vhost-user JSON files defined in the
-# vhost-user specification for interoperability with other software. Unlike
-# most other paths we use it's "qemu" instead of "qemu-kvm".
-%{_datadir}/qemu/vhost-user/50-qemu-virtiofsd.json
-
 %files docs
 %doc %{qemudocdir}
 
@@ -1325,6 +1370,60 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
+* Tue Mar 22 2022  <cconte@redhat.com> - 6.2.0-11.el9_0.2
+- kvm-pci-expose-TYPE_XIO3130_DOWNSTREAM-name.patch [bz#2053584]
+- kvm-acpi-pcihp-pcie-set-power-on-cap-on-parent-slot.patch [bz#2053584]
+- kvm-vmxcap-Add-5-level-EPT-bit.patch [bz#2038051]
+- kvm-i386-Add-Icelake-Server-v6-CPU-model-with-5-level-EP.patch [bz#2038051]
+- kvm-acpi-fix-QEMU-crash-when-started-with-SLIC-table.patch [bz#2043531]
+- kvm-tests-acpi-whitelist-expected-blobs-before-changing-.patch [bz#2043531]
+- kvm-tests-acpi-add-SLIC-table-test.patch [bz#2043531]
+- kvm-tests-acpi-SLIC-update-expected-blobs.patch [bz#2043531]
+- kvm-tests-acpi-manually-pad-OEM_ID-OEM_TABLE_ID-for-test.patch [bz#2043531]
+- kvm-tests-acpi-whitelist-nvdimm-s-SSDT-and-FACP.slic-exp.patch [bz#2043531]
+- kvm-acpi-fix-OEM-ID-OEM-Table-ID-padding.patch [bz#2043531]
+- kvm-tests-acpi-update-expected-blobs.patch [bz#2043531]
+- kvm-tests-acpi-test-short-OEM_ID-OEM_TABLE_ID-values-in-.patch [bz#2043531]
+- kvm-rhel-workaround-for-lack-of-binary-patches-in-SRPM.patch [bz#2043531]
+- Resolves: bz#2053584
+  (watchdog: BUG: soft lockup - CPU#3 stuck for 22s! [cat:2843])
+- Resolves: bz#2038051
+  (Win11 (q35+edk2) guest broke after install wsl2 through 'wsl --install -d Ubuntu-20.04')
+- Resolves: bz#2043531
+  (Guest can not start with SLIC acpi table)
+
+* Tue Mar 15 2022 Miroslav Rezanina <mrezanin@redhat.com> - 6.2.0-11.el9_0.1
+- kvm-RHEL-mark-old-machine-types-as-deprecated.patch [bz#2052050]
+- kvm-hw-virtio-vdpa-Fix-leak-of-host-notifier-memory-regi.patch [bz#2059786]
+- kvm-spec-Fix-obsolete-for-spice-subpackages.patch [bz#2059175 bz#2059146]
+- kvm-spec-Obsolete-old-usb-redir-subpackage.patch [bz#2059175 bz#2059146]
+- kvm-spec-Obsolete-ssh-driver.patch [bz#2059175 bz#2059146]
+- Resolves: bz#2052050
+  (Mark all RHEL-8 and earlier machine types as deprecated)
+- Resolves: bz#2059786
+  ([virtual network][rhel9][vDPA] qemu crash after hot unplug vdpa device)
+- Resolves: bz#2059175
+  (Broken upgrade path due to qemu-kvm-hw-usbredir  rename)
+- Resolves: bz#2059146
+  (Missing qemu-kvm-block-ssh obsolete breaks upgrade path)
+
+* Tue Mar 01 2022 Miroslav Rezanina <mrezanin@redhat.com> - 6.2.0-11
+- kvm-spec-Remove-qemu-virtiofsd.patch [bz#2055284]
+- Resolves: bz#2055284
+  (Remove the qemu-virtiofsd subpackage)
+
+* Thu Feb 24 2022 Miroslav Rezanina <mrezanin@redhat.com> - 6.2.0-10
+- kvm-Revert-ui-clipboard-Don-t-use-g_autoptr-just-to-free.patch [bz#2042820]
+- kvm-ui-avoid-compiler-warnings-from-unused-clipboard-inf.patch [bz#2042820]
+- kvm-ui-clipboard-fix-use-after-free-regression.patch [bz#2042820]
+- kvm-ui-vnc.c-Fixed-a-deadlock-bug.patch [bz#2042820]
+- kvm-memory-Fix-incorrect-calls-of-log_global_start-stop.patch [bz#2044818]
+- kvm-memory-Fix-qemu-crash-on-starting-dirty-log-twice-wi.patch [bz#2044818]
+- Resolves: bz#2042820
+  (qemu crash when try to copy and paste contents from client to VM)
+- Resolves: bz#2044818
+  (Qemu Core Dumped when migrate -> migrate_cancel -> migrate again during guest is paused)
+
 * Thu Feb 17 2022 Miroslav Rezanina <mrezanin@redhat.com> - 6.2.0-9
 - kvm-block-Lock-AioContext-for-drain_end-in-blockdev-reop.patch [bz#2046659]
 - kvm-iotests-Test-blockdev-reopen-with-iothreads-and-thro.patch [bz#2046659]
