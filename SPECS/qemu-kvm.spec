@@ -67,7 +67,7 @@ Obsoletes: %1-rhev <= %{epoch}:%{version}-%{release}
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 4.2.0
-Release: 59%{?dist}.2
+Release: 60%{?dist}.2
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1254,6 +1254,20 @@ Patch545: kvm-hw-scsi-scsi-disk-MODE_PAGE_ALLS-not-allowed-in-MODE.patch
 Patch546: kvm-e1000-fix-tx-re-entrancy-problem.patch
 # For bz#2048627 - CVE-2022-0358 virt:rhel/qemu-kvm: QEMU: virtiofsd: potential privilege escalation via CVE-2018-13405 [rhel-8.5.0.z]
 Patch547: kvm-virtiofsd-Drop-membership-of-all-supplementary-group.patch
+# For bz#2065239 - KVM Fedora 35 guest x86 programs randomly crash in signal handler [rhel-8.5.0.z]
+Patch548: kvm-target-i386-Declare-constants-for-XSAVE-offsets.patch
+# For bz#2065239 - KVM Fedora 35 guest x86 programs randomly crash in signal handler [rhel-8.5.0.z]
+Patch549: kvm-target-i386-Consolidate-the-X86XSaveArea-offset-chec.patch
+# For bz#2065239 - KVM Fedora 35 guest x86 programs randomly crash in signal handler [rhel-8.5.0.z]
+Patch550: kvm-target-i386-Clarify-the-padding-requirements-of-X86X.patch
+# For bz#2065239 - KVM Fedora 35 guest x86 programs randomly crash in signal handler [rhel-8.5.0.z]
+Patch551: kvm-target-i386-Pass-buffer-and-length-to-XSAVE-helper.patch
+# For bz#2065239 - KVM Fedora 35 guest x86 programs randomly crash in signal handler [rhel-8.5.0.z]
+Patch552: kvm-target-i386-Make-x86_ext_save_areas-visible-outside-.patch
+# For bz#2065239 - KVM Fedora 35 guest x86 programs randomly crash in signal handler [rhel-8.5.0.z]
+Patch553: kvm-target-i386-Observe-XSAVE-state-area-offsets.patch
+# For bz#2065239 - KVM Fedora 35 guest x86 programs randomly crash in signal handler [rhel-8.5.0.z]
+Patch554: kvm-target-i386-Populate-x86_ext_save_areas-offsets-usin.patch
 
 BuildRequires: wget
 BuildRequires: rpm-build
@@ -2202,6 +2216,17 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Tue Mar 22 2022 Jon Maloy <jmaloy@redhat.com> - 4.2.0-60.el8_5.2
+- kvm-target-i386-Declare-constants-for-XSAVE-offsets.patch [bz#2065239]
+- kvm-target-i386-Consolidate-the-X86XSaveArea-offset-chec.patch [bz#2065239]
+- kvm-target-i386-Clarify-the-padding-requirements-of-X86X.patch [bz#2065239]
+- kvm-target-i386-Pass-buffer-and-length-to-XSAVE-helper.patch [bz#2065239]
+- kvm-target-i386-Make-x86_ext_save_areas-visible-outside-.patch [bz#2065239]
+- kvm-target-i386-Observe-XSAVE-state-area-offsets.patch [bz#2065239]
+- kvm-target-i386-Populate-x86_ext_save_areas-offsets-usin.patch [bz#2065239]
+- Resolves: bz#2065239
+  (KVM Fedora 35 guest x86 programs randomly crash in signal handler [rhel-8.5.0.z])
+
 * Tue Feb 08 2022 Jon Maloy <jmaloy@redhat.com> - 4.2.0-59.el8_5.2
 - kvm-virtiofsd-Drop-membership-of-all-supplementary-group.patch [bz#2048627]
 - Resolves: bz#2048627
