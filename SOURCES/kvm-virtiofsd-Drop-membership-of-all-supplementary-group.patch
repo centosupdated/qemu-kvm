@@ -1,16 +1,16 @@
-From 746e07f2d54908296dde64e97e12ea33a35063e0 Mon Sep 17 00:00:00 2001
+From 2754dc2c7def01d7dd1bb39f3e86ef444652d397 Mon Sep 17 00:00:00 2001
 From: Vivek Goyal <vgoyal@redhat.com>
 Date: Tue, 25 Jan 2022 13:51:14 -0500
-Subject: [PATCH] virtiofsd: Drop membership of all supplementary groups
+Subject: [PATCH 1/6] virtiofsd: Drop membership of all supplementary groups
  (CVE-2022-0358)
 
 RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
-RH-MergeRequest: 106: 8.5.0z non-av; virtiofsd security fix - drop secondary groups
-RH-Commit: [1/1] e39df0b31f3c236675262395b94d5c10e8e3073f
-RH-Bugzilla: 2048627
-RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+RH-MergeRequest: 102: virtiofsd: Drop membership of all supplementary groups (CVE-2022-0358)
+RH-Commit: [1/1] 93e56c88277fec8e42559a899d32b80fac4a923f
+RH-Bugzilla: 2046198
+RH-Acked-by: Greg Kurz <gkurz@redhat.com>
+RH-Acked-by: Sergio Lopez <None>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
-RH-Acked-by: Vivek Goyal <None>
 
 At the start, drop membership of all supplementary groups. This is
 not required.
@@ -49,24 +49,23 @@ Message-Id: <YfBGoriS38eBQrAb@redhat.com>
 Signed-off-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
   dgilbert: Fixed missing {}'s style nit
 (cherry picked from commit 449e8171f96a6a944d1f3b7d3627ae059eae21ca)
-  dgilbert: Minor fixup around #includes on backport
 ---
  tools/virtiofsd/passthrough_ll.c | 27 +++++++++++++++++++++++++++
  1 file changed, 27 insertions(+)
 
 diff --git a/tools/virtiofsd/passthrough_ll.c b/tools/virtiofsd/passthrough_ll.c
-index b47029da89..578131179c 100644
+index 64b5b4fbb1..b3d0674f6d 100644
 --- a/tools/virtiofsd/passthrough_ll.c
 +++ b/tools/virtiofsd/passthrough_ll.c
-@@ -63,6 +63,7 @@
+@@ -54,6 +54,7 @@
+ #include <sys/wait.h>
  #include <sys/xattr.h>
  #include <syslog.h>
- #include <unistd.h>
 +#include <grp.h>
  
+ #include "qemu/cutils.h"
  #include "passthrough_helpers.h"
- #include "seccomp.h"
-@@ -1058,6 +1059,30 @@ static void lo_lookup(fuse_req_t req, fuse_ino_t parent, const char *name)
+@@ -1161,6 +1162,30 @@ static void lo_lookup(fuse_req_t req, fuse_ino_t parent, const char *name)
  #define OURSYS_setresuid SYS_setresuid
  #endif
  
@@ -97,9 +96,9 @@ index b47029da89..578131179c 100644
  /*
   * Change to uid/gid of caller so that file is created with
   * ownership of caller.
-@@ -3010,6 +3035,8 @@ int main(int argc, char *argv[])
-     /* Don't mask creation mode, kernel already did that */
-     umask(0);
+@@ -3926,6 +3951,8 @@ int main(int argc, char *argv[])
+ 
+     qemu_init_exec_dir(argv[0]);
  
 +    drop_supplementary_groups();
 +
