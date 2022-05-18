@@ -14,7 +14,7 @@
     %global have_usbredir 0
 %endif
 
-%ifnarch s390 s390x %{arm}
+%ifnarch s390 s390x
     %global have_librdma 1
     %global have_tcmalloc 1
 %endif
@@ -40,9 +40,6 @@
 %endif
 %ifarch aarch64
     %global kvm_target    aarch64
-%endif
-%ifarch %{arm}
-    %global kvm_target    arm
 %endif
 
 #Versions of various parts:
@@ -79,13 +76,13 @@ Obsoletes: %1 < %{obsoletes_version}                                      \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 1.5.3
-Release: 175%{?dist}.5
+Release: 175%{?dist}.6
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
 Group: Development/Tools
 URL: http://www.qemu.org/
-ExclusiveArch: x86_64 %{arm}
+ExclusiveArch: x86_64
 Requires: seabios-bin >= 1.7.2.2-5
 Requires: sgabios-bin
 Requires: seavgabios-bin
@@ -4058,6 +4055,8 @@ Patch1998: kvm-Suppress-prototype-warning-for-nss-headers.patch
 Patch1999: kvm-ide-atapi-check-logical-block-address-and-read-size-.patch
 # For bz#2007036 - Memory leak when using dma_read/write with virtio-scsi
 Patch2000: kvm-dma-helpers-Initialize-DMAAIOCB-in_cancel-flag.patch
+# For bz#2056725 - qemu-kvm leaks on qemu_rbd_snap_list
+Patch2001: kvm-rbd-avoid-qemu_rbd_snap_list-memory-leaks.patch
 
 
 BuildRequires: zlib-devel
@@ -6236,6 +6235,7 @@ tar -xf %{SOURCE21}
 %patch1998 -p1
 %patch1999 -p1
 %patch2000 -p1
+%patch2001 -p1
 
 %build
 buildarch="%{kvm_target}-softmmu"
@@ -6681,6 +6681,11 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 %{_mandir}/man8/qemu-nbd.8*
 
 %changelog
+* Fri Feb 25 2022 Jon Maloy <jmaloy@redhat.com> - 1.5.3-175.el7_9.6
+- kvm-rbd-avoid-qemu_rbd_snap_list-memory-leaks.patch [bz#2056725]
+- Resolves: bz#2056725
+  (qemu-kvm leaks on qemu_rbd_snap_list)
+
 * Fri Nov 12 2021 Jon Maloy <jmaloy@redhat.com> - 1.5.3-175.el7_9.5
 - kvm-dma-helpers-Initialize-DMAAIOCB-in_cancel-flag.patch [bz#2007036]
 - Resolves: bz#2007036
