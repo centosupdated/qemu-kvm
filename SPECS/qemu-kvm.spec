@@ -83,7 +83,7 @@ Obsoletes: %1-rhev <= %{epoch}:%{version}-%{release}
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 6.2.0
-Release: 11%{?rcrel}%{?dist}
+Release: 11%{?rcrel}%{?dist}.2
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -242,6 +242,32 @@ Patch70: kvm-tests-acpi-update-expected-blobs.patch
 Patch71: kvm-tests-acpi-test-short-OEM_ID-OEM_TABLE_ID-values-in-.patch
 # For bz#1975840 - Windows guest hangs after updating and restarting from the guest OS
 Patch72: kvm-target-i386-properly-reset-TSC-on-reset.patch
+# For bz#2071103 - RHEL 9.0 guest with vsock device migration failed from RHEL 9.0 > RHEL 8.6 [rhel-8.6.0.z]
+Patch73: kvm-RHEL-disable-seqpacket-for-vhost-vsock-device-in-rhe.patch
+# For bz#2075686 - CVE-2021-3750 virt:rhel/qemu-kvm: QEMU: hcd-ehci: DMA reentrancy issue leads to use-after-free [rhel-8] [rhel-8.6.0.z]
+Patch74: kvm-hw-intc-arm_gicv3-Check-for-MEMTX_OK-instead-of-MEMT.patch
+# For bz#2075686 - CVE-2021-3750 virt:rhel/qemu-kvm: QEMU: hcd-ehci: DMA reentrancy issue leads to use-after-free [rhel-8] [rhel-8.6.0.z]
+Patch75: kvm-softmmu-physmem-Simplify-flatview_write-and-address_.patch
+# For bz#2075686 - CVE-2021-3750 virt:rhel/qemu-kvm: QEMU: hcd-ehci: DMA reentrancy issue leads to use-after-free [rhel-8] [rhel-8.6.0.z]
+Patch76: kvm-softmmu-physmem-Introduce-MemTxAttrs-memory-field-an.patch
+# For bz#2075683 - CVE-2021-4207 virt:rhel/qemu-kvm: QEMU: QXL: double fetch in qxl_cursor() can lead to heap buffer overflow [rhel-8] [rhel-8.6.0.z]
+Patch77: kvm-display-qxl-render-fix-race-condition-in-qxl_cursor-.patch
+# For bz#2075637 - CVE-2022-26353 virt:rhel/qemu-kvm: QEMU: virtio-net: map leaking on error during receive [rhel-8] [rhel-8.6.0.z]
+Patch78: kvm-virtio-net-fix-map-leaking-on-error-during-receive.patch
+# For bz#2075639 - CVE-2022-26354 virt:rhel/qemu-kvm: QEMU: vhost-vsock: missing virtqueue detach on error can lead to memory leak [rhel-8] [rhel-8.6.0.z]
+Patch79: kvm-vhost-vsock-detach-the-virqueue-element-in-case-of-e.patch
+# For bz#2072242 - Fail to rebuild the reference count tables of qcow2 image on host block devices (e.g. LVs) [rhel-8.6.0.z]
+Patch80: kvm-qcow2-Improve-refcount-structure-rebuilding.patch
+# For bz#2072242 - Fail to rebuild the reference count tables of qcow2 image on host block devices (e.g. LVs) [rhel-8.6.0.z]
+Patch81: kvm-iotests-108-Test-new-refcount-rebuild-algorithm.patch
+# For bz#2072242 - Fail to rebuild the reference count tables of qcow2 image on host block devices (e.g. LVs) [rhel-8.6.0.z]
+Patch82: kvm-qcow2-Add-errp-to-rebuild_refcount_structure.patch
+# For bz#2072242 - Fail to rebuild the reference count tables of qcow2 image on host block devices (e.g. LVs) [rhel-8.6.0.z]
+Patch83: kvm-iotests-108-Fix-when-missing-user_allow_other.patch
+# For bz#2077928 - Remove upstream-only devices from the qemu-kvm binary [rhel-8.6.0.z]
+Patch84: kvm-Revert-redhat-Add-some-devices-for-exporting-upstrea.patch
+# For bz#2082622 - CVE-2021-4206 virt:rhel/qemu-kvm: QEMU: QXL: integer overflow in cursor_alloc() can lead to heap buffer overflow [rhel-8.6.0.z]
+Patch85: kvm-ui-cursor-fix-integer-overflow-in-cursor_alloc-CVE-2.patch
 
 
 BuildRequires: wget
@@ -1411,6 +1437,39 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 
 
 %changelog
+* Wed Jun 15 2022 Jon Maloy <jmaloy@redhat.com> - 6.2.0-11.el8_6.2
+- kvm-Revert-redhat-Add-some-devices-for-exporting-upstrea.patch [bz#2077928]
+- kvm-ui-cursor-fix-integer-overflow-in-cursor_alloc-CVE-2.patch [bz#2082622]
+- Resolves: bz#2077928
+  (Remove upstream-only devices from the qemu-kvm binary [rhel-8.6.0.z])
+- Resolves: bz#2082622
+  (CVE-2021-4206 virt:rhel/qemu-kvm: QEMU: QXL: integer overflow in cursor_alloc() can lead to heap buffer overflow [rhel-8.6.0.z])
+
+* Wed May 25 2022 Jon Maloy <jmaloy@redhat.com> - 6.2.0-11.el8_6.1
+- kvm-RHEL-disable-seqpacket-for-vhost-vsock-device-in-rhe.patch [bz#2071103]
+- kvm-hw-intc-arm_gicv3-Check-for-MEMTX_OK-instead-of-MEMT.patch [bz#2075686]
+- kvm-softmmu-physmem-Simplify-flatview_write-and-address_.patch [bz#2075686]
+- kvm-softmmu-physmem-Introduce-MemTxAttrs-memory-field-an.patch [bz#2075686]
+- kvm-display-qxl-render-fix-race-condition-in-qxl_cursor-.patch [bz#2075683]
+- kvm-virtio-net-fix-map-leaking-on-error-during-receive.patch [bz#2075637]
+- kvm-vhost-vsock-detach-the-virqueue-element-in-case-of-e.patch [bz#2075639]
+- kvm-qcow2-Improve-refcount-structure-rebuilding.patch [bz#2072242]
+- kvm-iotests-108-Test-new-refcount-rebuild-algorithm.patch [bz#2072242]
+- kvm-qcow2-Add-errp-to-rebuild_refcount_structure.patch [bz#2072242]
+- kvm-iotests-108-Fix-when-missing-user_allow_other.patch [bz#2072242]
+- Resolves: bz#2071103
+  (RHEL 9.0 guest with vsock device migration failed from RHEL 9.0 > RHEL 8.6 [rhel-8.6.0.z])
+- Resolves: bz#2075686
+  (CVE-2021-3750 virt:rhel/qemu-kvm: QEMU: hcd-ehci: DMA reentrancy issue leads to use-after-free [rhel-8] [rhel-8.6.0.z])
+- Resolves: bz#2075683
+  (CVE-2021-4207 virt:rhel/qemu-kvm: QEMU: QXL: double fetch in qxl_cursor() can lead to heap buffer overflow [rhel-8] [rhel-8.6.0.z])
+- Resolves: bz#2075637
+  (CVE-2022-26353 virt:rhel/qemu-kvm: QEMU: virtio-net: map leaking on error during receive [rhel-8] [rhel-8.6.0.z])
+- Resolves: bz#2075639
+  (CVE-2022-26354 virt:rhel/qemu-kvm: QEMU: vhost-vsock: missing virtqueue detach on error can lead to memory leak [rhel-8] [rhel-8.6.0.z])
+- Resolves: bz#2072242
+  (Fail to rebuild the reference count tables of qcow2 image on host block devices (e.g. LVs) [rhel-8.6.0.z])
+
 * Tue Apr 05 2022 Jon Maloy <jmaloy@redhat.com> - 6.2.0-11
 - kvm-target-i386-properly-reset-TSC-on-reset.patch [bz#1975840]
 - Resolves: bz#1975840
