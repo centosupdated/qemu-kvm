@@ -83,7 +83,7 @@ Obsoletes: %1-rhev <= %{epoch}:%{version}-%{release}
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 6.2.0
-Release: 11%{?rcrel}%{?dist}.2
+Release: 11%{?rcrel}%{?dist}.5
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -268,6 +268,92 @@ Patch83: kvm-iotests-108-Fix-when-missing-user_allow_other.patch
 Patch84: kvm-Revert-redhat-Add-some-devices-for-exporting-upstrea.patch
 # For bz#2082622 - CVE-2021-4206 virt:rhel/qemu-kvm: QEMU: QXL: integer overflow in cursor_alloc() can lead to heap buffer overflow [rhel-8.6.0.z]
 Patch85: kvm-ui-cursor-fix-integer-overflow-in-cursor_alloc-CVE-2.patch
+# For bz#2095794 - PXE boot crash qemu when using multiqueue vDPA [rhel-8.6.0.z]
+Patch86: kvm-virtio-net-setup-vhost_dev-and-notifiers-for-cvq-onl.patch
+# For bz#2095794 - PXE boot crash qemu when using multiqueue vDPA [rhel-8.6.0.z]
+Patch87: kvm-virtio-net-align-ctrl_vq-index-for-non-mq-guest-for-.patch
+# For bz#2095794 - PXE boot crash qemu when using multiqueue vDPA [rhel-8.6.0.z]
+Patch88: kvm-vhost-vdpa-fix-improper-cleanup-in-net_init_vhost_vd.patch
+# For bz#2095794 - PXE boot crash qemu when using multiqueue vDPA [rhel-8.6.0.z]
+Patch89: kvm-vhost-net-fix-improper-cleanup-in-vhost_net_start.patch
+# For bz#2095794 - PXE boot crash qemu when using multiqueue vDPA [rhel-8.6.0.z]
+Patch90: kvm-vhost-vdpa-backend-feature-should-set-only-once.patch
+# For bz#2095794 - PXE boot crash qemu when using multiqueue vDPA [rhel-8.6.0.z]
+Patch91: kvm-vhost-vdpa-change-name-and-polarity-for-vhost_vdpa_o.patch
+# For bz#2095794 - PXE boot crash qemu when using multiqueue vDPA [rhel-8.6.0.z]
+Patch92: kvm-virtio-net-don-t-handle-mq-request-in-userspace-hand.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch93: kvm-migration-Never-call-twice-qemu_target_page_size.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch94: kvm-multifd-Rename-used-field-to-num.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch95: kvm-multifd-Add-missing-documention.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch96: kvm-multifd-The-variable-is-only-used-inside-the-loop.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch97: kvm-multifd-remove-used-parameter-from-send_prepare-meth.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch98: kvm-multifd-remove-used-parameter-from-send_recv_pages-m.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch99: kvm-multifd-Fill-offset-and-block-for-reception.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch100: kvm-multifd-Make-zstd-compression-method-not-use-iovs.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch101: kvm-multifd-Make-zlib-compression-method-not-use-iovs.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch102: kvm-migration-All-this-fields-are-unsigned.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch103: kvm-multifd-Move-iov-from-pages-to-params.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch104: kvm-multifd-Make-zlib-use-iov-s.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch105: kvm-multifd-Make-zstd-use-iov-s.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch106: kvm-multifd-Remove-send_write-method.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch107: kvm-multifd-Use-a-single-writev-on-the-send-side.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch108: kvm-multifd-Use-normal-pages-array-on-the-send-side.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch109: kvm-QIOChannel-Add-flags-on-io_writev-and-introduce-io_f.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch110: kvm-QIOChannelSocket-Implement-io_writev-zero-copy-flag-.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch111: kvm-migration-Add-zero-copy-send-parameter-for-QMP-HMP-f.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch112: kvm-migration-Add-migrate_use_tls-helper.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch113: kvm-multifd-multifd_send_sync_main-now-returns-negative-.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch114: kvm-multifd-Send-header-packet-without-flags-if-zero-cop.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch115: kvm-multifd-Implement-zero-copy-write-in-multifd-migrati.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch116: kvm-QIOChannelSocket-Introduce-assert-and-reduce-ifdefs-.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch117: kvm-QIOChannelSocket-Fix-zero-copy-send-so-socket-flush-.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch118: kvm-migration-Change-zero_copy_send-from-migration-param.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch119: kvm-migration-Introduce-ram_transferred_add.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch120: kvm-migration-Tally-pre-copy-downtime-and-post-copy-byte.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch121: kvm-QIOChannelSocket-Fix-zero-copy-flush-returning-code-.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch122: kvm-Add-dirty-sync-missed-zero-copy-migration-stat.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch123: kvm-migration-multifd-Report-to-user-when-zerocopy-not-w.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch124: kvm-migration-Avoid-false-positive-on-non-supported-scen.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch125: kvm-migration-add-remaining-params-has_-true-in-migratio.patch
+# For bz#2117252 - Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z]
+Patch126: kvm-QIOChannelSocket-Add-support-for-MSG_ZEROCOPY-IPV6.patch
+# For bz#2109570 - Stalled IO Operations in VM [rhel-8.6.0.z]
+Patch127: kvm-linux-aio-fix-unbalanced-plugged-counter-in-laio_io_.patch
+# For bz#2109570 - Stalled IO Operations in VM [rhel-8.6.0.z]
+Patch128: kvm-linux-aio-explain-why-max-batch-is-checked-in-laio_i.patch
 
 
 BuildRequires: wget
@@ -1437,6 +1523,61 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 
 
 %changelog
+* Mon Aug 29 2022 Jon Maloy <jmaloy@redhat.com> - 6.2.0-11.el8_6.5
+- kvm-linux-aio-fix-unbalanced-plugged-counter-in-laio_io_.patch [bz#2109570]
+- kvm-linux-aio-explain-why-max-batch-is-checked-in-laio_i.patch [bz#2109570]
+- Resolves: bz#2109570
+  (Stalled IO Operations in VM [rhel-8.6.0.z])
+
+* Tue Aug 16 2022 Jon Maloy <jmaloy@redhat.com> - 6.2.0-11.el8_6.4
+- kvm-migration-Never-call-twice-qemu_target_page_size.patch [bz#2117252]
+- kvm-multifd-Rename-used-field-to-num.patch [bz#2117252]
+- kvm-multifd-Add-missing-documention.patch [bz#2117252]
+- kvm-multifd-The-variable-is-only-used-inside-the-loop.patch [bz#2117252]
+- kvm-multifd-remove-used-parameter-from-send_prepare-meth.patch [bz#2117252]
+- kvm-multifd-remove-used-parameter-from-send_recv_pages-m.patch [bz#2117252]
+- kvm-multifd-Fill-offset-and-block-for-reception.patch [bz#2117252]
+- kvm-multifd-Make-zstd-compression-method-not-use-iovs.patch [bz#2117252]
+- kvm-multifd-Make-zlib-compression-method-not-use-iovs.patch [bz#2117252]
+- kvm-migration-All-this-fields-are-unsigned.patch [bz#2117252]
+- kvm-multifd-Move-iov-from-pages-to-params.patch [bz#2117252]
+- kvm-multifd-Make-zlib-use-iov-s.patch [bz#2117252]
+- kvm-multifd-Make-zstd-use-iov-s.patch [bz#2117252]
+- kvm-multifd-Remove-send_write-method.patch [bz#2117252]
+- kvm-multifd-Use-a-single-writev-on-the-send-side.patch [bz#2117252]
+- kvm-multifd-Use-normal-pages-array-on-the-send-side.patch [bz#2117252]
+- kvm-QIOChannel-Add-flags-on-io_writev-and-introduce-io_f.patch [bz#2117252]
+- kvm-QIOChannelSocket-Implement-io_writev-zero-copy-flag-.patch [bz#2117252]
+- kvm-migration-Add-zero-copy-send-parameter-for-QMP-HMP-f.patch [bz#2117252]
+- kvm-migration-Add-migrate_use_tls-helper.patch [bz#2117252]
+- kvm-multifd-multifd_send_sync_main-now-returns-negative-.patch [bz#2117252]
+- kvm-multifd-Send-header-packet-without-flags-if-zero-cop.patch [bz#2117252]
+- kvm-multifd-Implement-zero-copy-write-in-multifd-migrati.patch [bz#2117252]
+- kvm-QIOChannelSocket-Introduce-assert-and-reduce-ifdefs-.patch [bz#2117252]
+- kvm-QIOChannelSocket-Fix-zero-copy-send-so-socket-flush-.patch [bz#2117252]
+- kvm-migration-Change-zero_copy_send-from-migration-param.patch [bz#2117252]
+- kvm-migration-Introduce-ram_transferred_add.patch [bz#2117252]
+- kvm-migration-Tally-pre-copy-downtime-and-post-copy-byte.patch [bz#2117252]
+- kvm-QIOChannelSocket-Fix-zero-copy-flush-returning-code-.patch [bz#2117252]
+- kvm-Add-dirty-sync-missed-zero-copy-migration-stat.patch [bz#2117252]
+- kvm-migration-multifd-Report-to-user-when-zerocopy-not-w.patch [bz#2117252]
+- kvm-migration-Avoid-false-positive-on-non-supported-scen.patch [bz#2117252]
+- kvm-migration-add-remaining-params-has_-true-in-migratio.patch [bz#2117252]
+- kvm-QIOChannelSocket-Add-support-for-MSG_ZEROCOPY-IPV6.patch [bz#2117252]
+- Resolves: bz#2117252
+  (Pull  MSG_ZEROCOPY on QEMU Live Migration Patches into RHEL 8 [rhel-8.6.0.z])
+
+* Mon Aug 08 2022 Miroslav Rezanina <mrezanin@redhat.com> - 6.2.0-11.el8_6.3
+- kvm-virtio-net-setup-vhost_dev-and-notifiers-for-cvq-onl.patch [bz#2095794]
+- kvm-virtio-net-align-ctrl_vq-index-for-non-mq-guest-for-.patch [bz#2095794]
+- kvm-vhost-vdpa-fix-improper-cleanup-in-net_init_vhost_vd.patch [bz#2095794]
+- kvm-vhost-net-fix-improper-cleanup-in-vhost_net_start.patch [bz#2095794]
+- kvm-vhost-vdpa-backend-feature-should-set-only-once.patch [bz#2095794]
+- kvm-vhost-vdpa-change-name-and-polarity-for-vhost_vdpa_o.patch [bz#2095794]
+- kvm-virtio-net-don-t-handle-mq-request-in-userspace-hand.patch [bz#2095794]
+- Resolves: bz#2095794
+  (PXE boot crash qemu when using multiqueue vDPA [rhel-8.6.0.z])
+
 * Wed Jun 15 2022 Jon Maloy <jmaloy@redhat.com> - 6.2.0-11.el8_6.2
 - kvm-Revert-redhat-Add-some-devices-for-exporting-upstrea.patch [bz#2077928]
 - kvm-ui-cursor-fix-integer-overflow-in-cursor_alloc-CVE-2.patch [bz#2082622]
