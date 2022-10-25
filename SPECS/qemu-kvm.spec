@@ -83,7 +83,7 @@ Obsoletes: %1-rhev <= %{epoch}:%{version}-%{release}
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 6.2.0
-Release: 11%{?rcrel}%{?dist}.5
+Release: 11%{?rcrel}%{?dist}.6
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -354,6 +354,8 @@ Patch126: kvm-QIOChannelSocket-Add-support-for-MSG_ZEROCOPY-IPV6.patch
 Patch127: kvm-linux-aio-fix-unbalanced-plugged-counter-in-laio_io_.patch
 # For bz#2109570 - Stalled IO Operations in VM [rhel-8.6.0.z]
 Patch128: kvm-linux-aio-explain-why-max-batch-is-checked-in-laio_i.patch
+# For bz#2121783 - Wrong max_sectors_kb and Maximum transfer length on the pass-through device [rhel-8.7] [rhel-8.6.0.z]
+Patch129: kvm-scsi-generic-Fix-emulated-block-limits-VPD-page.patch
 
 
 BuildRequires: wget
@@ -1523,6 +1525,11 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 
 
 %changelog
+* Thu Sep 01 2022 Jon Maloy <jmaloy@redhat.com> - 6.2.0-11.el8_6.6
+- kvm-scsi-generic-Fix-emulated-block-limits-VPD-page.patch [bz#2121783]
+- Resolves: bz#2121783
+  (Wrong max_sectors_kb and Maximum transfer length on the pass-through device [rhel-8.7] [rhel-8.6.0.z])
+
 * Mon Aug 29 2022 Jon Maloy <jmaloy@redhat.com> - 6.2.0-11.el8_6.5
 - kvm-linux-aio-fix-unbalanced-plugged-counter-in-laio_io_.patch [bz#2109570]
 - kvm-linux-aio-explain-why-max-batch-is-checked-in-laio_i.patch [bz#2109570]
