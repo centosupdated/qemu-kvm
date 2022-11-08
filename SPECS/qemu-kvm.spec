@@ -83,7 +83,7 @@ Obsoletes: %1-rhev <= %{epoch}:%{version}-%{release}
 Summary: QEMU is a machine emulator and virtualizer
 Name: qemu-kvm
 Version: 6.2.0
-Release: 20%{?rcrel}%{?dist}.1
+Release: 20%{?rcrel}%{?dist}.2
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 15
 License: GPLv2 and GPLv2+ and CC-BY
@@ -431,6 +431,8 @@ Patch165: kvm-scsi-generic-Fix-emulated-block-limits-VPD-page.patch
 Patch166: kvm-i386-reset-KVM-nested-state-upon-CPU-reset.patch
 # For bz#2116743 - [RHEL8.7] Guests in VMX root operation fail to reboot with QEMU's 'system_reset' command
 Patch167: kvm-i386-do-kvm_put_msr_feature_control-first-thing-when.patch
+# For bz#2132391 - [virtiofs] virtiofsd debug log's timestamp is NULL [rhel-8.7.0.z]
+Patch168: kvm-virtiofsd-use-g_date_time_get_microsecond-to-get-sub.patch
 
 BuildRequires: wget
 BuildRequires: rpm-build
@@ -1600,6 +1602,11 @@ sh %{_sysconfdir}/sysconfig/modules/kvm.modules &> /dev/null || :
 
 
 %changelog
+* Wed Oct 12 2022 Miroslav Rezanina <mrezanin@redhat.com> - 6.2.0-20.el8_7.2
+- kvm-virtiofsd-use-g_date_time_get_microsecond-to-get-sub.patch [bz#2132391]
+- Resolves: bz#2132391
+  ([virtiofs] virtiofsd debug log's timestamp is NULL [rhel-8.7.0.z])
+
 * Wed Sep 14 2022 Miroslav Rezanina <mrezanin@redhat.com> - 6.2.0-20.el8.1
 - kvm-i386-reset-KVM-nested-state-upon-CPU-reset.patch [bz#2116743]
 - kvm-i386-do-kvm_put_msr_feature_control-first-thing-when.patch [bz#2116743]
