@@ -1,21 +1,20 @@
-From b570eb3a78a3096af55979ce63d96f5fc012f9e5 Mon Sep 17 00:00:00 2001
+From 916423392b46167c6683b0240610bb5a745590da Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Wed, 13 Apr 2022 14:51:06 -0400
-Subject: [PATCH 03/11] softmmu/physmem: Simplify flatview_write and
+Subject: [PATCH 2/3] softmmu/physmem: Simplify flatview_write and
  address_space_access_valid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Jon Maloy <jmaloy@redhat.com>
-RH-MergeRequest: 158: hw/intc/arm_gicv3: Check for !MEMTX_OK instead of MEMTX_ERROR
-RH-Commit: [2/3] 66281d1c439be549c7890a662a817dd1b9367ef2 (jmaloy/qemu-kvm)
-RH-Bugzilla: 2075686
-RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
+RH-MergeRequest: 151: hw/intc/arm_gicv3: Check for !MEMTX_OK instead of MEMTX_ERROR
+RH-Commit: [2/3] daabe41eefd5c519def592e374fa368e32a680d3 (jmaloy/qemu-kvm)
+RH-Bugzilla: 1999236
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 RH-Acked-by: Peter Xu <peterx@redhat.com>
 
-Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2075686
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=1999236
 Upstream: Merged
 CVE: CVE-2021-3750
 

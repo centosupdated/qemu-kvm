@@ -1,15 +1,16 @@
-From 2fdce42dabea90646371c4cc19bfca1db666aaea Mon Sep 17 00:00:00 2001
+From a9a4dfdd6312e192e9134d46edfac4c1b1bfa63d Mon Sep 17 00:00:00 2001
 From: Kevin Wolf <kwolf@redhat.com>
 Date: Mon, 22 Aug 2022 14:53:20 +0200
 Subject: [PATCH] scsi-generic: Fix emulated block limits VPD page
 
 RH-Author: Kevin Wolf <kwolf@redhat.com>
-RH-MergeRequest: 214: scsi-generic: Fix emulated block limits VPD page
-RH-Commit: [1/1] 6f980d29b849a7b5cea894aefed5f0b6502c6298
-RH-Bugzilla: 2121783
+RH-MergeRequest: 212: scsi-generic: Fix emulated block limits VPD page
+RH-Commit: [1/1] d3ba6b2e03039043716ddc6b7d4a424d92249081
+RH-Bugzilla: 2120279
+RH-Acked-by: Emanuele Giuseppe Esposito <eesposit@redhat.com>
 RH-Acked-by: Hanna Reitz <hreitz@redhat.com>
+RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
-RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 
 Commits 01ef8185b80 amd 24b36e9813e updated the way that the maximum
 transfer length is calculated for patching block limits VPD page in an
@@ -92,5 +93,5 @@ index 0306ccc7b1..3742899839 100644
  
      memset(r->buf, 0, r->buflen);
 -- 
-2.27.0
+2.35.3
 

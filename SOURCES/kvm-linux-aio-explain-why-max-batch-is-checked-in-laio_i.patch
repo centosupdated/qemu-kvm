@@ -1,15 +1,15 @@
-From 286d9e4512a3b7ab6e2a1ce6b4a872e5defb0ffe Mon Sep 17 00:00:00 2001
+From 99d33621440fd30e0da2974dafb0cd372334305a Mon Sep 17 00:00:00 2001
 From: Stefan Hajnoczi <stefanha@redhat.com>
 Date: Thu, 9 Jun 2022 17:47:12 +0100
 Subject: [PATCH 2/2] linux-aio: explain why max batch is checked in
  laio_io_unplug()
 
 RH-Author: Stefan Hajnoczi <stefanha@redhat.com>
-RH-MergeRequest: 209: linux-aio: fix unbalanced plugged counter in laio_io_unplug()
-RH-Commit: [2/2] c6194a9929e7e3807c5402b5364ab9dc2edf420c
-RH-Bugzilla: 2109570
+RH-MergeRequest: 199: linux-aio: fix unbalanced plugged counter in laio_io_unplug()
+RH-Commit: [2/2] 8617870ed70e3a57269f06eeb242d0fab79a66fb
+RH-Bugzilla: 2105410
+RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 RH-Acked-by: Hanna Reitz <hreitz@redhat.com>
-RH-Acked-by: Kevin Wolf <kwolf@redhat.com>
 RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
 
 It may not be obvious why laio_io_unplug() checks max batch. I discussed

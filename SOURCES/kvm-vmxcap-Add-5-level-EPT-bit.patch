@@ -1,18 +1,16 @@
-From 51246c7571ba4cac7bd08ad318abe135a9ca7aa5 Mon Sep 17 00:00:00 2001
-From: Vitaly Kuznetsov <vkuznets@redhat.com>
-Date: Wed, 16 Mar 2022 09:47:32 +0100
-Subject: [PATCH 01/12] vmxcap: Add 5-level EPT bit
+From f0f87dcea3fe14b20b8599cda9b1151ca2490d0c Mon Sep 17 00:00:00 2001
+From: Jon Maloy <jmaloy@redhat.com>
+Date: Wed, 30 Mar 2022 14:52:34 -0400
+Subject: [PATCH 07/18] vmxcap: Add 5-level EPT bit
 
-RH-Author: Vitaly Kuznetsov <vkuznets@redhat.com>
-RH-MergeRequest: 127: i386: Add Icelake-Server-v6 CPU model with 5-level EPT support
-RH-Commit: [1/2] e05cbbd3e6544fc86f2cfa86a097cbd11a91a68e
-RH-Bugzilla: 2056986
+RH-Author: Jon Maloy <jmaloy@redhat.com>
+RH-MergeRequest: 139: vmxcap: Add 5-level EPT bit
+RH-Commit: [1/2] 4c098f551f1ed8e2a5582f466afda35b28d97055 (jmaloy/qemu-kvm)
+RH-Bugzilla: 2065207
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
-RH-Acked-by: Igor Mammedov <imammedo@redhat.com>
-RH-Acked-by: Cornelia Huck <cohuck@redhat.com>
 
-Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2056986
-Brew: https://brewweb.engineering.redhat.com/brew/taskinfo?taskID=43862707
+BZ: https://bugzilla.redhat.com/show_bug.cgi?id=2065207
+UPSTREAM: Merged
 
 commit d312378e59658473aa91aa15c67ec6200d92e5ff
 Author: Vitaly Kuznetsov <vkuznets@redhat.com>
@@ -27,7 +25,8 @@ Date:   Mon Feb 21 15:53:16 2022 +0100
     Message-Id: <20220221145316.576138-2-vkuznets@redhat.com>
     Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
-Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
+(cherry picked from commit d312378e59658473aa91aa15c67ec6200d92e5ff)
+Signed-off-by: Jon Maloy <jmaloy@redhat.com>
 ---
  scripts/kvm/vmxcap | 1 +
  1 file changed, 1 insertion(+)

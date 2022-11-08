@@ -1,19 +1,19 @@
-From 9995a5367d511f8597e4006841853eb9b5888065 Mon Sep 17 00:00:00 2001
+From 905cc8032fc63619efb3f0a8c9754b7190bcc43a Mon Sep 17 00:00:00 2001
 From: Leonardo Bras <leobras@redhat.com>
 Date: Mon, 11 Jul 2022 18:11:11 -0300
-Subject: [PATCH 29/34] QIOChannelSocket: Fix zero-copy flush returning code 1
+Subject: [PATCH 3/9] QIOChannelSocket: Fix zero-copy flush returning code 1
  when nothing sent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Leonardo Brás <leobras@redhat.com>
-RH-MergeRequest: 185: MSG_ZEROCOPY + Multifd @ rhel8.6
-RH-Commit: [29/34] d383ee721a8b57a4c3b70e1307cbf7db9e22d395
-RH-Bugzilla: 2117252
-RH-Acked-by: quintela1 <quintela@redhat.com>
+RH-MergeRequest: 201: Zero-copy-send fixes + improvements
+RH-Commit: [3/8] 1ad707702fa26cd4d0fa1870c21f5f26ae93ff97
+RH-Bugzilla: 2110203
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 RH-Acked-by: Peter Xu <peterx@redhat.com>
+RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 
 If flush is called when no buffer was sent with MSG_ZEROCOPY, it currently
 returns 1. This return code should be used only when Linux fails to use
@@ -61,5 +61,5 @@ index df858da924..cf0d67c51b 100644
          received = recvmsg(sioc->fd, &msg, MSG_ERRQUEUE);
          if (received < 0) {
 -- 
-2.35.3
+2.31.1
 

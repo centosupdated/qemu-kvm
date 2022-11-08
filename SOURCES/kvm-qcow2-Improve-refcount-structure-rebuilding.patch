@@ -1,15 +1,15 @@
-From 3daca05a8f845d2a389a6cf767314bcb72109578 Mon Sep 17 00:00:00 2001
+From be54c6206b0f0a19e0ffe6a058f4f97277027a17 Mon Sep 17 00:00:00 2001
 From: Hanna Reitz <hreitz@redhat.com>
 Date: Tue, 5 Apr 2022 15:46:50 +0200
-Subject: [PATCH 08/11] qcow2: Improve refcount structure rebuilding
+Subject: [PATCH 3/6] qcow2: Improve refcount structure rebuilding
 
 RH-Author: Hanna Reitz <hreitz@redhat.com>
-RH-MergeRequest: 173: qcow2: Improve refcount structure rebuilding
-RH-Commit: [1/4] 586e7a0fc3cb7cc2296b544ffcef34d8395fa74c
-RH-Bugzilla: 2072242
+RH-MergeRequest: 171: qcow2: Improve refcount structure rebuilding
+RH-Commit: [1/4] 0bb78f7735a0730204670ae5ec2e040ad1d23942
+RH-Bugzilla: 1519071
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
-RH-Acked-by: Eric Blake <eblake@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+RH-Acked-by: Eric Blake <eblake@redhat.com>
 
 When rebuilding the refcount structures (when qemu-img check -r found
 errors with refcount = 0, but reference count > 0), the new refcount

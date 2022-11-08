@@ -1,18 +1,16 @@
-From 2abf617accf878bec7f1c0419d5b85c93b0aa426 Mon Sep 17 00:00:00 2001
+From ff4e95d8652dadfed09913c7968514a2a7f36591 Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@rehat.com>
 Date: Thu, 14 Apr 2022 10:38:26 -0400
-Subject: [PATCH 07/11] vhost-vsock: detach the virqueue element in case of
- error
+Subject: [PATCH 2/2] vhost-vsock: detach the virqueue element in case of error
 
 RH-Author: Jon Maloy <jmaloy@redhat.com>
-RH-MergeRequest: 168: vhost-vsock: detach the virqueue element in case of error
-RH-Commit: [1/1] f81a39d26a7165f8b717fdeeb9526081cb73129b (jmaloy/qemu-kvm)
-RH-Bugzilla: 2075639
-RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
-RH-Acked-by: Jason Wang <jasowang@redhat.com>
+RH-MergeRequest: 153: vhost-vsock: detach the virqueue element in case of error
+RH-Commit: [1/1] 024dbc9073fddbe89a8ae8eb201f5bc674bffb64 (jmaloy/qemu-kvm)
+RH-Bugzilla: 2063262
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
 
-Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2075639
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2063262
 Upstream: Merged
 CVE: CVE-2022-26354
 

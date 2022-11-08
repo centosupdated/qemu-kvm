@@ -1,19 +1,19 @@
-From 118f6f61c9ca27bb112d1e39367510d2a45a72fb Mon Sep 17 00:00:00 2001
+From 5fd7af93a06adaddbae719aabbaf912159f4fb28 Mon Sep 17 00:00:00 2001
 From: Leonardo Bras <leobras@redhat.com>
 Date: Wed, 18 May 2022 02:52:25 -0300
-Subject: [PATCH 18/34] QIOChannelSocket: Implement io_writev zero copy flag &
+Subject: [PATCH 18/37] QIOChannelSocket: Implement io_writev zero copy flag &
  io_flush for CONFIG_LINUX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Leonardo Brás <leobras@redhat.com>
-RH-MergeRequest: 185: MSG_ZEROCOPY + Multifd @ rhel8.6
-RH-Commit: [18/34] b7f50e8485dc5e01c69b2070915592b28bdafde6
-RH-Bugzilla: 2117252
-RH-Acked-by: quintela1 <quintela@redhat.com>
-RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
+RH-MergeRequest: 191: MSG_ZEROCOPY + Multifd @ rhel8.7
+RH-Commit: [18/26] 6f65c8c879a5df57213b541d58285b65178f8547
+RH-Bugzilla: 2072049
 RH-Acked-by: Peter Xu <peterx@redhat.com>
+RH-Acked-by: Daniel P. Berrangé <berrange@redhat.com>
+RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 
 For CONFIG_LINUX, implement the new zero copy flag and the optional callback
 io_flush on QIOChannelSocket, but enables it only when MSG_ZEROCOPY

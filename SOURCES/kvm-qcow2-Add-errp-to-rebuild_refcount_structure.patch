@@ -1,15 +1,15 @@
-From 6c475f4bc2c323d75d40eb37386fbb86819791ec Mon Sep 17 00:00:00 2001
+From 552e7c8ae2c6e281a72791aefa1729be86f96642 Mon Sep 17 00:00:00 2001
 From: Hanna Reitz <hreitz@redhat.com>
 Date: Tue, 5 Apr 2022 15:46:52 +0200
-Subject: [PATCH 10/11] qcow2: Add errp to rebuild_refcount_structure()
+Subject: [PATCH 5/6] qcow2: Add errp to rebuild_refcount_structure()
 
 RH-Author: Hanna Reitz <hreitz@redhat.com>
-RH-MergeRequest: 173: qcow2: Improve refcount structure rebuilding
-RH-Commit: [3/4] 95a6b7bb558a9ed35afae3fa9fefd761312ecb3b
-RH-Bugzilla: 2072242
+RH-MergeRequest: 171: qcow2: Improve refcount structure rebuilding
+RH-Commit: [3/4] 9dddd1d21383c4cbd528e5a0d42b0c2a7d87c8f6
+RH-Bugzilla: 1519071
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
-RH-Acked-by: Eric Blake <eblake@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+RH-Acked-by: Eric Blake <eblake@redhat.com>
 
 Instead of fprint()-ing error messages in rebuild_refcount_structure()
 and its rebuild_refcounts_write_refblocks() helper, pass them through an

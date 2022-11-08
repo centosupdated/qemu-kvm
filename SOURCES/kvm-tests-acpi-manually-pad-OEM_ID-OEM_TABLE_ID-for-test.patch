@@ -1,31 +1,39 @@
-From 42554e549e4843f4611be3b48101985adb5f52de Mon Sep 17 00:00:00 2001
-From: Igor Mammedov <imammedo@redhat.com>
-Date: Wed, 12 Jan 2022 08:03:29 -0500
-Subject: [PATCH 07/12] tests: acpi: manually pad OEM_ID/OEM_TABLE_ID for
+From d94b3278c84cf7451489631d804a6b5cbd28a59d Mon Sep 17 00:00:00 2001
+From: Jon Maloy <jmaloy@redhat.com>
+Date: Wed, 30 Mar 2022 14:52:34 -0400
+Subject: [PATCH 13/18] tests: acpi: manually pad OEM_ID/OEM_TABLE_ID for
  test_oem_fields() test
 
-RH-Author: Igor Mammedov <imammedo@redhat.com>
-RH-MergeRequest: 129: acpi: fix QEMU crash when started with SLIC table
-RH-Commit: [5/10] eabc0211172d707e50564cc43060c3c383cdcac2
-RH-Bugzilla: 2059311
-RH-Acked-by: Jon Maloy <jmaloy@redhat.com>
-RH-Acked-by: Gerd Hoffmann <kraxel@redhat.com>
-RH-Acked-by: MST <None>
+RH-Author: Jon Maloy <jmaloy@redhat.com>
+RH-MergeRequest: 141: acpi: fix QEMU crash when started with SLIC table
+RH-Commit: [5/10] 4ec8c738acec178c2f005f189b0c2a77a7af4088 (jmaloy/qemu-kvm)
+RH-Bugzilla: 2062611
+RH-Acked-by: Igor Mammedov <imammedo@redhat.com>
 
-The next commit will revert OEM fields padding with whitespace to
-padding with '\0' as it was before [1]. As result test_oem_fields() will
-fail due to unexpectedly smaller ID sizes read from QEMU ACPI tables.
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2062611
+Upstream: Merged
 
-Pad OEM_ID/OEM_TABLE_ID manually with spaces so that values the test
-puts on QEMU CLI and expected values match.
+commit a849522f726767022203ef2b6c395ea19facb866
+Author: Igor Mammedov <imammedo@redhat.com>
+Date:   Wed Jan 12 08:03:29 2022 -0500
 
-1) 602b458201 ("acpi: Permit OEM ID and OEM table ID fields to be changed")
-Signed-off-by: Igor Mammedov <imammedo@redhat.com>
-Message-Id: <20220112130332.1648664-2-imammedo@redhat.com>
-Reviewed-by: Michael S. Tsirkin <mst@redhat.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+    tests: acpi: manually pad OEM_ID/OEM_TABLE_ID for test_oem_fields() test
+
+    The next commit will revert OEM fields padding with whitespace to
+    padding with '\0' as it was before [1]. As result test_oem_fields() will
+    fail due to unexpectedly smaller ID sizes read from QEMU ACPI tables.
+
+    Pad OEM_ID/OEM_TABLE_ID manually with spaces so that values the test
+    puts on QEMU CLI and expected values match.
+
+    1) 602b458201 ("acpi: Permit OEM ID and OEM table ID fields to be changed")
+    Signed-off-by: Igor Mammedov <imammedo@redhat.com>
+    Message-Id: <20220112130332.1648664-2-imammedo@redhat.com>
+    Reviewed-by: Michael S. Tsirkin <mst@redhat.com>
+    Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+
 (cherry picked from commit a849522f726767022203ef2b6c395ea19facb866)
-Signed-off-by: Igor Mammedov <imammedo@redhat.com>
+Signed-off-by: Jon Maloy <jmaloy@redhat.com>
 ---
  tests/qtest/bios-tables-test.c | 15 ++++++---------
  1 file changed, 6 insertions(+), 9 deletions(-)

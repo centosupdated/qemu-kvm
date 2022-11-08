@@ -1,19 +1,19 @@
-From 849a82a35629d480cdfa451310b77edd5ee00aa4 Mon Sep 17 00:00:00 2001
+From 82637509cc9197ad9d1e1b286a608bf0da04b7b3 Mon Sep 17 00:00:00 2001
 From: David Edmondson <david.edmondson@oracle.com>
 Date: Tue, 21 Dec 2021 09:34:41 +0000
-Subject: [PATCH 28/34] migration: Tally pre-copy, downtime and post-copy bytes
+Subject: [PATCH 2/9] migration: Tally pre-copy, downtime and post-copy bytes
  independently
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Leonardo Brás <leobras@redhat.com>
-RH-MergeRequest: 185: MSG_ZEROCOPY + Multifd @ rhel8.6
-RH-Commit: [28/34] a6e61ae2f016d020b2456be6087aeb7d4b9f9387
-RH-Bugzilla: 2117252
-RH-Acked-by: quintela1 <quintela@redhat.com>
+RH-MergeRequest: 201: Zero-copy-send fixes + improvements
+RH-Commit: [2/8] 7d1bf37a3d93da88da6525d70fc1fce1abb92b83
+RH-Bugzilla: 2110203
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 RH-Acked-by: Peter Xu <peterx@redhat.com>
+RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 
 Provide information on the number of bytes copied in the pre-copy,
 downtime and post-copy phases of migration.
@@ -32,10 +32,10 @@ Signed-off-by: Leonardo Bras <leobras@redhat.com>
  4 files changed, 34 insertions(+), 1 deletion(-)
 
 diff --git a/migration/migration.c b/migration/migration.c
-index c8aa55d2fe..87b4a6c3f9 100644
+index 616c3ff32e..e100b30f00 100644
 --- a/migration/migration.c
 +++ b/migration/migration.c
-@@ -1010,6 +1010,9 @@ static void populate_ram_info(MigrationInfo *info, MigrationState *s)
+@@ -1016,6 +1016,9 @@ static void populate_ram_info(MigrationInfo *info, MigrationState *s)
      info->ram->page_size = page_size;
      info->ram->multifd_bytes = ram_counters.multifd_bytes;
      info->ram->pages_per_second = s->pages_per_second;
@@ -118,5 +118,5 @@ index fe70a0c4b2..c8ec260ab0 100644
  ##
  # @XBZRLECacheStats:
 -- 
-2.35.3
+2.31.1
 

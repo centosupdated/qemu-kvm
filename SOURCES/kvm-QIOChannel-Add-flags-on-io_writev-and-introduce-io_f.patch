@@ -1,19 +1,19 @@
-From dc840cee933cfc1790b7624c88052f6deb43101d Mon Sep 17 00:00:00 2001
+From 7eeec7c008e947bc3e1fed682791092b408852c6 Mon Sep 17 00:00:00 2001
 From: Leonardo Bras <leobras@redhat.com>
 Date: Wed, 18 May 2022 02:52:24 -0300
-Subject: [PATCH 17/34] QIOChannel: Add flags on io_writev and introduce
+Subject: [PATCH 17/37] QIOChannel: Add flags on io_writev and introduce
  io_flush callback
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Leonardo Brás <leobras@redhat.com>
-RH-MergeRequest: 185: MSG_ZEROCOPY + Multifd @ rhel8.6
-RH-Commit: [17/34] 8ebb6301a83816937d7b87709cf906e1a9c16b01
-RH-Bugzilla: 2117252
-RH-Acked-by: quintela1 <quintela@redhat.com>
-RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
+RH-MergeRequest: 191: MSG_ZEROCOPY + Multifd @ rhel8.7
+RH-Commit: [17/26] 7bde4e79fd3f76a6cc84d9cacf50420584ddd35c
+RH-Bugzilla: 2072049
 RH-Acked-by: Peter Xu <peterx@redhat.com>
+RH-Acked-by: Daniel P. Berrangé <berrange@redhat.com>
+RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 
 Add flags to io_writev and introduce io_flush as optional callback to
 QIOChannelClass, allowing the implementation of zero copy writes by

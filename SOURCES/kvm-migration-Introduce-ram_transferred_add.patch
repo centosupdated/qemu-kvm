@@ -1,18 +1,18 @@
-From be7a79cd5eb65f9835593f353220a3fe4fa7f30c Mon Sep 17 00:00:00 2001
+From 030b54f5a2b2c8976370c962e9847af4746ac2c2 Mon Sep 17 00:00:00 2001
 From: David Edmondson <david.edmondson@oracle.com>
 Date: Tue, 21 Dec 2021 09:34:40 +0000
-Subject: [PATCH 27/34] migration: Introduce ram_transferred_add()
+Subject: [PATCH 1/9] migration: Introduce ram_transferred_add()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Leonardo Brás <leobras@redhat.com>
-RH-MergeRequest: 185: MSG_ZEROCOPY + Multifd @ rhel8.6
-RH-Commit: [27/34] fdc6eea0f4cf5ace0a71d981218ce150e98654ff
-RH-Bugzilla: 2117252
-RH-Acked-by: quintela1 <quintela@redhat.com>
+RH-MergeRequest: 201: Zero-copy-send fixes + improvements
+RH-Commit: [1/8] a6545760b0de13d533f6164be0545a6720bb42c7
+RH-Bugzilla: 2110203
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 RH-Acked-by: Peter Xu <peterx@redhat.com>
+RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 
 Replace direct manipulation of ram_counters.transferred with a
 function.
@@ -118,5 +118,5 @@ index 3e208efca7..3e82c4ff46 100644
          ret = qemu_file_get_error(f);
      }
 -- 
-2.35.3
+2.31.1
 

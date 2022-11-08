@@ -1,15 +1,15 @@
-From a5cc7f98669fbde7290fc363cb61dc7bd41718f3 Mon Sep 17 00:00:00 2001
+From d638552d76db0db9e2b6ae90a35f0b451b0cbaf8 Mon Sep 17 00:00:00 2001
 From: Hanna Reitz <hreitz@redhat.com>
 Date: Tue, 5 Apr 2022 15:46:51 +0200
-Subject: [PATCH 09/11] iotests/108: Test new refcount rebuild algorithm
+Subject: [PATCH 4/6] iotests/108: Test new refcount rebuild algorithm
 
 RH-Author: Hanna Reitz <hreitz@redhat.com>
-RH-MergeRequest: 173: qcow2: Improve refcount structure rebuilding
-RH-Commit: [2/4] db808dcc1c5ee9fd901c0800b3fac1348fab246f
-RH-Bugzilla: 2072242
+RH-MergeRequest: 171: qcow2: Improve refcount structure rebuilding
+RH-Commit: [2/4] 2aa8c383f0c88c414f10ade8bd2e8af07c35f35b
+RH-Bugzilla: 1519071
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
-RH-Acked-by: Eric Blake <eblake@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+RH-Acked-by: Eric Blake <eblake@redhat.com>
 
 One clear problem with how qcow2's refcount structure rebuild algorithm
 used to be before "qcow2: Improve refcount structure rebuilding" was

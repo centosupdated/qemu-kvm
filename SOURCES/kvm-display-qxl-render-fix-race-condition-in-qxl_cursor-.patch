@@ -1,21 +1,20 @@
-From 08103b26cb393920410e0a943d35e79bbd9f5ce0 Mon Sep 17 00:00:00 2001
+From abd84f26e0fe0bc9952d91fbd35fb3a7253cfecf Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@rehat.com>
 Date: Wed, 13 Apr 2022 20:54:45 -0400
-Subject: [PATCH 05/11] display/qxl-render: fix race condition in qxl_cursor
+Subject: [PATCH 1/2] display/qxl-render: fix race condition in qxl_cursor
  (CVE-2021-4207)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Jon Maloy <jmaloy@redhat.com>
-RH-MergeRequest: 162: display/qxl-render: fix race condition in qxl_cursor (CVE-2021-4207)
-RH-Commit: [1/1] 055c5a8345ad434a723b8106ba0a7b85fe117547 (jmaloy/qemu-kvm)
-RH-Bugzilla: 2075683
-RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
-RH-Acked-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+RH-MergeRequest: 152: display/qxl-render: fix race condition in qxl_cursor (CVE-2021-4207)
+RH-Commit: [1/1] f05b9a956f2e0ca522b5be127beff813d04b5588 (jmaloy/qemu-kvm)
+RH-Bugzilla: 2040738
+RH-Acked-by: Gerd Hoffmann <kraxel@redhat.com>
 RH-Acked-by: Mauro Matteo Cascella <None>
 
-Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2075683
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2040738
 Upstream: Merged
 CVE: CVE-2021-4207
 

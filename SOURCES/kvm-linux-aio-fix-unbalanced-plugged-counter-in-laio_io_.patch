@@ -1,15 +1,15 @@
-From ad1844e7e2294fa71bc07f9d1da6d10150ba9607 Mon Sep 17 00:00:00 2001
+From 0fbb0c87628bef2cb4d1b7748d67020dde50cdef Mon Sep 17 00:00:00 2001
 From: Stefan Hajnoczi <stefanha@redhat.com>
 Date: Thu, 9 Jun 2022 17:47:11 +0100
 Subject: [PATCH 1/2] linux-aio: fix unbalanced plugged counter in
  laio_io_unplug()
 
 RH-Author: Stefan Hajnoczi <stefanha@redhat.com>
-RH-MergeRequest: 209: linux-aio: fix unbalanced plugged counter in laio_io_unplug()
-RH-Commit: [1/2] 3a73bdb8237cf99c5264a6e1caac632494412953
-RH-Bugzilla: 2109570
+RH-MergeRequest: 199: linux-aio: fix unbalanced plugged counter in laio_io_unplug()
+RH-Commit: [1/2] f518df755090289905898a36922992288688e338
+RH-Bugzilla: 2105410
+RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 RH-Acked-by: Hanna Reitz <hreitz@redhat.com>
-RH-Acked-by: Kevin Wolf <kwolf@redhat.com>
 RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
 
 Every laio_io_plug() call has a matching laio_io_unplug() call. There is

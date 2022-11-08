@@ -1,20 +1,17 @@
-From ba9806fd38f113deb452156fdc644407f061311c Mon Sep 17 00:00:00 2001
+From 10b3a7b56dc9b4c88e503c36c1b13d80bcb7b066 Mon Sep 17 00:00:00 2001
 From: Jason Wang <jasowang@redhat.com>
 Date: Tue, 8 Mar 2022 10:42:51 +0800
-Subject: [PATCH 06/11] virtio-net: fix map leaking on error during receive
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Subject: [PATCH 2/6] virtio-net: fix map leaking on error during receive
 
 RH-Author: Jon Maloy <jmaloy@redhat.com>
-RH-MergeRequest: 165: virtio-net: fix map leaking on error during receive
-RH-Commit: [1/1] f0546c74a5bfd37de473703f6a7c6f8f29fb0831 (jmaloy/qemu-kvm)
-RH-Bugzilla: 2075637
-RH-Acked-by: Mauro Matteo Cascella <None>
-RH-Acked-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-RH-Acked-by: Gerd Hoffmann <kraxel@redhat.com>
+RH-MergeRequest: 154: virtio-net: fix map leaking on error during receive
+RH-Commit: [1/1] 7178b0cd5ce7c89fe476f2e199c9212c8b89327a (jmaloy/qemu-kvm)
+RH-Bugzilla: 2063206
+RH-Acked-by: Jason Wang <None>
+RH-Acked-by: Kevin Wolf <kwolf@redhat.com>
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
 
-Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2075637
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2063206
 Upstream: Merged
 CVE: CVE-2022-26353
 

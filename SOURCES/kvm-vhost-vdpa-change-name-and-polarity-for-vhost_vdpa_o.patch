@@ -1,19 +1,19 @@
-From 073595e503c4f13a7e598bdb83b2ea724d169cbf Mon Sep 17 00:00:00 2001
+From c8cb46fa93a3ccad6f3e183045b270f28eed7b12 Mon Sep 17 00:00:00 2001
 From: Si-Wei Liu <si-wei.liu@oracle.com>
 Date: Fri, 6 May 2022 19:28:17 -0700
-Subject: [PATCH 6/7] vhost-vdpa: change name and polarity for
+Subject: [PATCH 19/24] vhost-vdpa: change name and polarity for
  vhost_vdpa_one_time_request()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RH-Author: Cindy Lu <lulu@redhat.com>
-RH-MergeRequest: 203: vdpa :sync the Multiqueue fixes for vhost-vDPA
-RH-Commit: [6/7] 9ab7ee150e1876a170b56db36e94a5b3bbf09535
-RH-Bugzilla: 2095794
-RH-Acked-by: MST <mst@redhat.com>
+RH-Author: Jason Wang <jasowang@redhat.com>
+RH-MergeRequest: 187: Multiqueue fixes for vhost-vDPA
+RH-Commit: [6/7] 727ab0bb813f073e8cd2f7e68a9acda60c2cb33d
+RH-Bugzilla: 2069946
 RH-Acked-by: Eugenio Pérez <eperezma@redhat.com>
-RH-Acked-by: Jason Wang <jasowang@redhat.com>
+RH-Acked-by: Cindy Lu <lulu@redhat.com>
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
 
 The name vhost_vdpa_one_time_request() was confusing. No
 matter whatever it returns, its typical occurrence had
@@ -27,6 +27,9 @@ This call is applicable to request which performs operation
 only once, before queues are set up, and usually at the beginning
 of the caller function. Document the requirement for it in place.
 
+Conflicts: hw/virtio/vhost-vdpa.c since we don't have shadow virtqueue
+suport.
+
 Signed-off-by: Si-Wei Liu <si-wei.liu@oracle.com>
 Message-Id: <1651890498-24478-7-git-send-email-si-wei.liu@oracle.com>
 Reviewed-by: Michael S. Tsirkin <mst@redhat.com>
@@ -34,7 +37,7 @@ Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
 Acked-by: Jason Wang <jasowang@redhat.com>
 (cherry picked from commit d71b0609fc04217e28d17009f04d74b08be6f466)
-Signed-off-by: Cindy Lu <lulu@redhat.com>
+Signed-off-by: Jason Wang <jasowang@redhat.com>
 ---
  hw/virtio/vhost-vdpa.c | 23 +++++++++++++++--------
  1 file changed, 15 insertions(+), 8 deletions(-)
@@ -119,5 +122,5 @@ index a9be24776a..38bbcb3c18 100644
      }
  
 -- 
-2.31.1
+2.35.3
 

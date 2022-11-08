@@ -1,19 +1,19 @@
-From e7497ea1a0fa4d4a10fb76f3a274df29e487a277 Mon Sep 17 00:00:00 2001
+From 2516a21205e67078cb735e9fd47ba50156c166b7 Mon Sep 17 00:00:00 2001
 From: Leonardo Bras <leobras@redhat.com>
 Date: Mon, 11 Jul 2022 18:11:13 -0300
-Subject: [PATCH 31/34] migration/multifd: Report to user when zerocopy not
+Subject: [PATCH 5/9] migration/multifd: Report to user when zerocopy not
  working
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Leonardo Brás <leobras@redhat.com>
-RH-MergeRequest: 185: MSG_ZEROCOPY + Multifd @ rhel8.6
-RH-Commit: [31/34] 5aa1b4e6cfc23dd8474844ef8ffa9eb996355e20
-RH-Bugzilla: 2117252
-RH-Acked-by: quintela1 <quintela@redhat.com>
+RH-MergeRequest: 201: Zero-copy-send fixes + improvements
+RH-Commit: [5/8] 0b2e23b7f8ae72936e11369cd44ba474ef3b9e8c
+RH-Bugzilla: 2110203
 RH-Acked-by: Dr. David Alan Gilbert <dgilbert@redhat.com>
 RH-Acked-by: Peter Xu <peterx@redhat.com>
+RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 
 Some errors, like the lack of Scatter-Gather support by the network
 interface(NETIF_F_SG) may cause sendmsg(...,MSG_ZEROCOPY) to fail on using
@@ -79,5 +79,5 @@ index c515396a9a..69c3ccb26a 100644
 +
  #endif
 -- 
-2.35.3
+2.31.1
 

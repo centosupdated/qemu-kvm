@@ -1,15 +1,15 @@
-From f663b951b87735bee6b5a4d75b726f609e557f8c Mon Sep 17 00:00:00 2001
+From 676e19198916d7631ba1367646dd08dc72079f88 Mon Sep 17 00:00:00 2001
 From: Hanna Reitz <hreitz@redhat.com>
 Date: Thu, 21 Apr 2022 16:24:35 +0200
-Subject: [PATCH 11/11] iotests/108: Fix when missing user_allow_other
+Subject: [PATCH 6/6] iotests/108: Fix when missing user_allow_other
 
 RH-Author: Hanna Reitz <hreitz@redhat.com>
-RH-MergeRequest: 173: qcow2: Improve refcount structure rebuilding
-RH-Commit: [4/4] cea00f9cb38639d4c51fab13c20311d1737d5ca3
-RH-Bugzilla: 2072242
+RH-MergeRequest: 171: qcow2: Improve refcount structure rebuilding
+RH-Commit: [4/4] 36b70b5378ae7c8084b9e847706f00003abe9c11
+RH-Bugzilla: 1519071
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
-RH-Acked-by: Eric Blake <eblake@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+RH-Acked-by: Eric Blake <eblake@redhat.com>
 
 FUSE exports' allow-other option defaults to "auto", which means that it
 will try passing allow_other as a mount option, and fall back to not
