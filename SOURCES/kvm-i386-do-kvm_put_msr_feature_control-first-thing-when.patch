@@ -1,16 +1,15 @@
-From 1bd939d374ec2e994ff47c84e16fa3bc1323a0fd Mon Sep 17 00:00:00 2001
+From f96220d64a31a4a52b2d132a503048579946f982 Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Thu, 18 Aug 2022 17:01:13 +0200
-Subject: [PATCH 2/2] i386: do kvm_put_msr_feature_control() first thing when
+Subject: [PATCH 3/3] i386: do kvm_put_msr_feature_control() first thing when
  vCPU is reset
 
-RH-Author: Vitaly Kuznetsov <vkuznets@redhat.com>
-RH-MergeRequest: 216: i386: fix 'system_reset' when the VM is in VMX root operation
-RH-Bugzilla: 2116743
-RH-Acked-by: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
-RH-Acked-by: Peter Xu <peterx@redhat.com>
-RH-Commit: [2/2] f838a57f74487eb394794de00006d5d2b9e84344
+RH-Author: Miroslav Rezanina <mrezanin@redhat.com>
+RH-MergeRequest: 219: Synchronize qemu-6.2.0-20.el8.1 build from RHEL 8.7 to RHEL 8.8
+RH-Bugzilla: 2125271
+RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
+RH-Acked-by: Jon Maloy <jmaloy@redhat.com>
+RH-Commit: [2/2] 08e1e67db96801e4a35aa6b60a93b2c2f1641220
 
 kvm_put_sregs2() fails to reset 'locked' CR4/CR0 bits upon vCPU reset when
 it is in VMX root operation. Do kvm_put_msr_feature_control() before
@@ -64,5 +63,5 @@ index 81d729dc40..a06221d3e5 100644
  
      if (level == KVM_PUT_FULL_STATE) {
 -- 
-2.31.1
+2.35.3
 

@@ -1,21 +1,21 @@
-From e3fcb7370760b801f52907ae5bb385cebe2e2e1c Mon Sep 17 00:00:00 2001
+From 4e1bfbe3a0a113fe3cf39336a9d7da4e8c2a21ea Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Mon, 5 Dec 2022 15:32:55 -0500
-Subject: [PATCH 5/6] hw/display/qxl: Avoid buffer overrun in qxl_phys2virt
+Subject: [PATCH 4/5] hw/display/qxl: Avoid buffer overrun in qxl_phys2virt
  (CVE-2022-4144)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Jon Maloy <jmaloy@redhat.com>
-RH-MergeRequest: 242: hw/display/qxl: Have qxl_log_command Return early if no log_cmd handler
-RH-Bugzilla: 2152085
+RH-MergeRequest: 240: hw/display/qxl: Have qxl_log_command Return early if no log_cmd handler
+RH-Bugzilla: 2148545
 RH-Acked-by: Gerd Hoffmann <kraxel@redhat.com>
-RH-Acked-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
-RH-Commit: [4/5] 50e06fe6db196d327a68c7d7f35239404fbb39ee (jmaloy/jons-qemu-kvm)
+RH-Acked-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+RH-Commit: [4/5] afe53f8d9b31c6fd8211fe172173151f3255e67c (jmaloy/jons-qemu-kvm)
 
-BZ: https://bugzilla.redhat.com/show_bug.cgi?id=2152085
+BZ: https://bugzilla.redhat.com/show_bug.cgi?id=2148545
 CVE: CVE-2022-4144
 Upstream: Merged
 

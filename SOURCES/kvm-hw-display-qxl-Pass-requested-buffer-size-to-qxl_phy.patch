@@ -1,21 +1,21 @@
-From ac90823eccd05943a2ece5f7a8a9892d0c44e2a7 Mon Sep 17 00:00:00 2001
+From 0e6bd3911c4971f575aac7e9cd726467b52fe544 Mon Sep 17 00:00:00 2001
 From: Jon Maloy <jmaloy@redhat.com>
 Date: Mon, 5 Dec 2022 15:32:55 -0500
-Subject: [PATCH 4/6] hw/display/qxl: Pass requested buffer size to
+Subject: [PATCH 3/5] hw/display/qxl: Pass requested buffer size to
  qxl_phys2virt()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RH-Author: Jon Maloy <jmaloy@redhat.com>
-RH-MergeRequest: 242: hw/display/qxl: Have qxl_log_command Return early if no log_cmd handler
-RH-Bugzilla: 2152085
+RH-MergeRequest: 240: hw/display/qxl: Have qxl_log_command Return early if no log_cmd handler
+RH-Bugzilla: 2148545
 RH-Acked-by: Gerd Hoffmann <kraxel@redhat.com>
-RH-Acked-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
-RH-Commit: [3/5] 89de533fc1f5cc142cfa0ffd213d8683d009ac54 (jmaloy/jons-qemu-kvm)
+RH-Acked-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+RH-Commit: [3/5] 8e362d67fe7fef9eb457cfb15d75b298fed725c3 (jmaloy/jons-qemu-kvm)
 
-BZ: https://bugzilla.redhat.com/show_bug.cgi?id=2152085
+BZ: https://bugzilla.redhat.com/show_bug.cgi?id=2148545
 CVE: CVE-2022-4144
 Upstream: Merged
 

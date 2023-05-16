@@ -1,15 +1,19 @@
-From c4cc9d30f656acb7fcdc4d3a4b4a9bb0a34aaf7d Mon Sep 17 00:00:00 2001
+From ebf6be5ba316ffda354af5eb1f1241ad6543b3cd Mon Sep 17 00:00:00 2001
 From: Yusuke Okada <okada.yusuke@jp.fujitsu.com>
 Date: Thu, 18 Aug 2022 14:46:19 -0400
-Subject: [PATCH] virtiofsd: use g_date_time_get_microsecond to get subsecond
+Subject: [PATCH 3/3] virtiofsd: use g_date_time_get_microsecond to get
+ subsecond
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
 RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
-RH-MergeRequest: 223: 8.7.z: virtiofsd: use g_date_time_get_microsecond to get subsecond
-RH-Bugzilla: 2132391
-RH-Acked-by: German Maglione <None>
-RH-Acked-by: Jano Tomko <None>
-RH-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
-RH-Commit: [1/1] bf1fe2785996ee9799ae23cc117598517749336c
+RH-MergeRequest: 222: virtiofsd: use g_date_time_get_microsecond to get subsecond
+RH-Bugzilla: 2018885
+RH-Acked-by: Vivek Goyal <None>
+RH-Acked-by: Daniel P. Berrangé <berrange@redhat.com>
+RH-Acked-by: Sergio Lopez <slp@redhat.com>
+RH-Commit: [1/1] da8795576acc7029044a801ef42676d66471a577
 
 The "%f" specifier in g_date_time_format() is only available in glib
 2.65.2 or later. If combined with older glib, the function returns null
@@ -57,5 +61,5 @@ index b3d0674f6d..523d8fbe1e 100644
          fmt = localfmt;
      }
 -- 
-2.31.1
+2.35.3
 

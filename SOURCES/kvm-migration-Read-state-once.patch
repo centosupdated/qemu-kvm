@@ -1,15 +1,16 @@
-From 70d9e1e5940c9680f574124fe8cc02e4ce97f790 Mon Sep 17 00:00:00 2001
+From 34eae2d7ef928a7e0e10cc30fe76839c005998eb Mon Sep 17 00:00:00 2001
 From: "Dr. David Alan Gilbert" <dgilbert@redhat.com>
 Date: Wed, 13 Apr 2022 12:33:29 +0100
-Subject: [PATCH] migration: Read state once
+Subject: [PATCH 07/11] migration: Read state once
 
 RH-Author: Dr. David Alan Gilbert <dgilbert@redhat.com>
-RH-MergeRequest: 252: migration: Read state once
-RH-Bugzilla: 2168217
-RH-Acked-by: Stefano Garzarella <sgarzare@redhat.com>
+RH-MergeRequest: 249: migration: Read state once
+RH-Bugzilla: 2074205
 RH-Acked-by: Peter Xu <peterx@redhat.com>
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
+RH-Acked-by: Jon Maloy <jmaloy@redhat.com>
 RH-Acked-by: quintela1 <quintela@redhat.com>
-RH-Commit: [1/1] 3f707ccf62e5ac2973f7e8816c50cc48e0bd646c
+RH-Commit: [1/1] 9aa47b492a646fce4e66ebd9b7d7a85286d16051
 
 The 'status' field for the migration is updated normally using
 an atomic operation from the migration thread.

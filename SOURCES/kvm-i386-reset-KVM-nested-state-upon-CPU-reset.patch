@@ -1,15 +1,14 @@
-From 4ad00e318f8afbee0e455cfbb6bc693c808d87f3 Mon Sep 17 00:00:00 2001
+From 46e54544c3480658111d6f111d6c265dcea2e19b Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Thu, 18 Aug 2022 17:01:12 +0200
-Subject: [PATCH 1/2] i386: reset KVM nested state upon CPU reset
+Subject: [PATCH 2/3] i386: reset KVM nested state upon CPU reset
 
-RH-Author: Vitaly Kuznetsov <vkuznets@redhat.com>
-RH-MergeRequest: 216: i386: fix 'system_reset' when the VM is in VMX root operation
-RH-Bugzilla: 2116743
-RH-Acked-by: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
-RH-Acked-by: Peter Xu <peterx@redhat.com>
-RH-Commit: [1/2] 20d2dabeda74b8cd5135228980a2414e66dc64f3
+RH-Author: Miroslav Rezanina <mrezanin@redhat.com>
+RH-MergeRequest: 219: Synchronize qemu-6.2.0-20.el8.1 build from RHEL 8.7 to RHEL 8.8
+RH-Bugzilla: 2125271
+RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
+RH-Acked-by: Jon Maloy <jmaloy@redhat.com>
+RH-Commit: [1/2] de4db7bceb6baaf69aec8b0ae9aa8887aa869e15
 
 Make sure env->nested_state is cleaned up when a vCPU is reset, it may
 be stale after an incoming migration, kvm_arch_put_registers() may
@@ -91,5 +90,5 @@ index bd439e56ad..81d729dc40 100644
  }
  
 -- 
-2.31.1
+2.35.3
 
